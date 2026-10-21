@@ -14,7 +14,7 @@ export function Footer({ navigation, ui }: { navigation: NavItem[]; ui: Content[
   return (
     <>
       {/* ── Closing CTA ─────────────────────────────────────────────── */}
-      <section className="bg-deep text-on-deep">
+      <section className="bg-deep text-on-deep" data-analytics-area="footer_cta">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 px-6 py-16 md:flex-row md:items-end md:justify-between md:py-20 lg:px-10">
           <div className="max-w-2xl">
             <p className="type-eyebrow text-accent-on-deep">{f.eyebrow}</p>
@@ -33,7 +33,7 @@ export function Footer({ navigation, ui }: { navigation: NavItem[]; ui: Content[
       </section>
 
       {/* ── Footer ──────────────────────────────────────────────────── */}
-      <footer className="border-t border-line bg-surface text-ink">
+      <footer className="border-t border-line bg-surface text-ink" data-analytics-area="footer">
         <div className="mx-auto w-full max-w-7xl px-6 py-16 lg:px-10">
           <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-3 lg:grid-cols-[1.4fr_repeat(5,1fr)]">
             <div className="col-span-2 md:col-span-3 lg:col-span-1">

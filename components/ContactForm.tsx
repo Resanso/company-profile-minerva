@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ActionButton } from "@/components/ui/action";
 import type { Content } from "@/data/content";
+import { currentLanguage, track } from "@/lib/analytics";
 
 const FIELD =
   "w-full border border-line bg-surface px-4 py-3 text-[0.9375rem] text-ink placeholder:text-ink-subtle focus:border-accent focus:outline-none";
@@ -37,6 +38,7 @@ export function ContactForm({ t }: { t: Content["ui"]["contact"] }) {
 
       if (response.ok) {
         setSubmitStatus("success");
+        track("generate_lead", { form: "contact", language: currentLanguage() });
         setFormData({ name: "", email: "", company: "", phone: "", message: "" });
       } else {
         setSubmitStatus("error");

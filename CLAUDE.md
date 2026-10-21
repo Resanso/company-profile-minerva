@@ -104,6 +104,14 @@ ADA-style line-art engine. `primitives.tsx`: projection (`useIso`), `IsoStage`, 
 - Logo: `public/brand/future-tech-logo.png` (transparent) and `future-tech-logo-on-dark.png` (white wordmark) via `FutureTechMark` (`onDark`, size with a height class).
 - `public/pilot/Pilot2.jpeg` (home hero) is retouched: a university logo on a jacket sleeve was removed. It and `Pilot.jpeg` are saved upright (EXIF applied) at web size; the originals are in git history.
 
+## Analytics (Google Analytics 4)
+
+- `components/Analytics.tsx` (in `app/[lang]/layout.tsx`) loads GA4 via `next/script`, **production only**. ID from `NEXT_PUBLIC_GA_ID`, falling back to `G-Z33MD36LG2` (`lib/analytics.ts`).
+- `request_briefing_click`: sent automatically for any click on a link to `/contact` (one delegated listener; no per-button wiring). Params: `cta_location` (nearest `data-analytics-area` — `header`, `mobile_menu`, `hero`, `footer_cta`, `footer` — else the section id, else the page path), `cta_text`, `language`.
+- `generate_lead`: sent by `ContactForm` on a successful submit. Params: `form`, `language`.
+- Traffic is GA4's automatic `page_view` (client-side navigations via enhanced measurement).
+- To test without touching the live property: `NEXT_DIST_DIR=.next-verify NEXT_PUBLIC_GA_ID=G-TEST000000 pnpm build`, then `NEXT_DIST_DIR=.next-verify npx next start -p 3100` and inspect `window.dataLayer`. `NEXT_DIST_DIR` also lets a production build run beside `next dev`.
+
 ## Dead / legacy code
 
 Not imported anywhere: `components/Lanyard.tsx` (+ `components/card.glb`, `lanyard.png`; the only user of three/R3F/rapier/meshline), `components/ErrorBoundary.tsx`, `components/ui/contact.tsx`, `components/ui/contact-professional.tsx`, and therefore `ui/button`, `ui/checkbox`, `ui/input`, `ui/label`, `ui/textarea`. Lint errors in the repo come only from these. Also unused: `public/3d-model/*` (~138 MB), `public/*.json`, `public/compro-dashboard.gif`, `public/diagram.png`, `public/images/icon*.png`, `.history/`. `global.d.ts` has a stray broken line from an old Vite setup.

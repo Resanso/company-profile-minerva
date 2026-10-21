@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  /* Optional build output folder, so a production build can run beside `next dev` (which owns .next). */
+  distDir: process.env.NEXT_DIST_DIR || ".next",
+
   /* Security Headers */
   async headers() {
     return [

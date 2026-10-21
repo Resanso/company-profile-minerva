@@ -33,7 +33,7 @@ export function HomeHero({ t }: { t: Content["ui"]["home"]["hero"] }) {
   const [active, setActive] = useAutoStep(t.layers.length, STEP_MS, inView);
 
   return (
-    <section id="home" ref={ref} className="relative isolate overflow-hidden bg-deep text-white">
+    <section id="home" ref={ref} data-analytics-area="hero" className="relative isolate overflow-hidden bg-deep text-white">
       <motion.img
         aria-hidden
         src="/pilot/Pilot2.jpeg"

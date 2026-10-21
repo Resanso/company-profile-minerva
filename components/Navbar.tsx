@@ -88,7 +88,7 @@ export function Navbar({
   const openItem = openIndex === null ? null : navigation[openIndex];
 
   return (
-    <header className="sticky top-0 z-50" onMouseLeave={scheduleClose}>
+    <header className="sticky top-0 z-50" onMouseLeave={scheduleClose} data-analytics-area="header">
       {/* Utility strip */}
       <div className="hidden bg-deep text-on-deep md:block">
         <div className="mx-auto flex max-w-7xl items-center justify-end gap-8 px-6 py-2 text-[0.8125rem] lg:px-10">
@@ -334,7 +334,10 @@ function MobileSheet({
   const [expanded, setExpanded] = useState<number | null>(null);
 
   return (
-    <div className="absolute inset-x-0 top-full h-[100dvh] animate-rise overflow-y-auto border-t border-line bg-surface pb-48 lg:hidden">
+    <div
+      data-analytics-area="mobile_menu"
+      className="absolute inset-x-0 top-full h-[100dvh] animate-rise overflow-y-auto border-t border-line bg-surface pb-48 lg:hidden"
+    >
       <nav aria-label="Main" className="flex flex-col">
         {navigation.map((item, i) => {
           const open = expanded === i;

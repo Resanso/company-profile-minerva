@@ -5,6 +5,7 @@ import "../globals.css";
 import { generateMetadata as buildMetadata, getOrganizationSchema } from "@/lib/seo";
 import { isLocale, locales, localeNames } from "@/lib/i18n";
 import { getContent } from "@/data/content";
+import { Analytics } from "@/components/Analytics";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -56,7 +57,10 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
