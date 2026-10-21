@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { locales, localeNames, type Locale } from '@/lib/i18n';
 
 export const siteConfig = {
   name: 'Future Tech',
@@ -30,14 +31,20 @@ export function generateMetadata({
   description,
   image = '/og-image.jpg',
   noIndex = false,
+  lang = 'en',
+  path = '',
 }: {
   title?: string;
   description?: string;
   image?: string;
   noIndex?: boolean;
+  lang?: Locale;
+  /** Path after the locale segment, e.g. "/projects". Drives canonical and hreflang. */
+  path?: string;
 }): Metadata {
   const pageTitle = title ? `${title} | ${siteConfig.name}` : siteConfig.title;
   const pageDescription = description || siteConfig.description;
+  const pageUrl = `${siteConfig.url}/${lang}${path}`;
 
   return {
     title: pageTitle,
@@ -51,8 +58,8 @@ export function generateMetadata({
     // OpenGraph
     openGraph: {
       type: 'website',
-      locale: 'en_US',
-      url: siteConfig.url,
+      locale: localeNames[lang].og,
+      url: pageUrl,
       title: pageTitle,
       description: pageDescription,
       siteName: siteConfig.name,
@@ -86,7 +93,10 @@ export function generateMetadata({
     },
 
     alternates: {
-      canonical: siteConfig.url,
+      canonical: pageUrl,
+      languages: Object.fromEntries(
+        locales.map((l) => [localeNames[l].htmlLang, `${siteConfig.url}/${l}${path}`]),
+      ),
     },
 
     // Verification (add your codes when available)
@@ -108,7 +118,7 @@ export function getOrganizationSchema() {
     name: siteConfig.name,
     description: siteConfig.description,
     url: siteConfig.url,
-    logo: `${siteConfig.url}/brand/future-tech-logo-reference.png`,
+    logo: `${siteConfig.url}/brand/future-tech-logo.png`,
     email: 'minervaenergyid@gmail.com',
     telephone: '+62-822-1725-7007',
     address: {
@@ -149,7 +159,7 @@ export function getProductSchema(product: {
     offers: {
       '@type': 'Offer',
       availability: 'https://schema.org/InStock',
-      url: `${siteConfig.url}/product/${product.id}`,
+      url: `${siteConfig.url}/en/product/${product.id}`,
     },
   };
 }

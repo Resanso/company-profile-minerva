@@ -1,41 +1,110 @@
-import { industries } from "@/data/profile";
-import { Section, SectionHeader, Lattice, Cell } from "@/components/ui/section";
+import { ArrowRight } from "lucide-react";
+import type { Content } from "@/data/content";
+import { Link } from "@/components/ui/link";
+import { Section, SectionHeader } from "@/components/ui/section";
+import { RevealGroup, RevealItem } from "@/components/motion";
+import { SceneLoop } from "@/components/iso/SceneLoop";
+import { cn } from "@/lib/utils";
 
 /**
  * Company profile page 10 — Industries & Use Cases. One platform, six
- * operating environments. Each cell follows Industry → Problem → Capability
- * rather than a logo wall, per the brief's design principle for this page.
+ * operating environments, each card leading with an animated scene of that
+ * environment and its operational problem, then into /industries/[slug] for
+ * depth. Industries where a project already runs link straight to it.
+ *
+ * The whole card is clickable via a stretched title link; the "proven here"
+ * link sits above it (z-10) so links never nest.
  */
-export function IndustriesSection() {
-  return (
-    <Section id="industries" tone="alt">
-      <SectionHeader
-        eyebrow="Industries & use cases"
-        title="Applied across industrial environments"
-        lead="One industrial intelligence platform, adaptable across different physical operating environments."
-      />
+export function IndustriesSection({
+  c,
+  header = true,
+  exclude,
+  tone = "alt",
+}: {
+  c: Content;
+  /** The /industries page supplies its own hero, so it hides this header. */
+  header?: boolean;
+  /** Slug to leave out (the current industry on a detail page). */
+  exclude?: string;
+  tone?: "light" | "alt";
+}) {
+  const t = c.ui.industriesPage;
+  const items = c.industries.filter((i) => i.slug !== exclude);
 
-      <Lattice cols={3} className="mt-16">
-        {industries.map((industry) => (
-          <Cell key={industry.index}>
-            <p className="type-eyebrow text-accent">{industry.index}</p>
-            <h3 className="mt-5 text-xl">{industry.name}</h3>
-            <p className="mt-4 text-sm leading-relaxed text-ink-muted">
-              {industry.problem}
-            </p>
-            <ul className="mt-6 flex flex-wrap gap-2 border-t border-line pt-6">
-              {industry.capability.map((cap) => (
-                <li
-                  key={cap}
-                  className="border border-line px-2.5 py-1 text-xs text-ink"
-                >
-                  {cap}
-                </li>
-              ))}
-            </ul>
-          </Cell>
-        ))}
-      </Lattice>
+  return (
+    <Section id="industries" tone={tone}>
+      {header && (
+        <SectionHeader
+          eyebrow={c.ui.home.industries.eyebrow}
+          title={c.ui.home.industries.title}
+          lead={c.ui.home.industries.lead}
+        />
+      )}
+
+      <RevealGroup className={cn("grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3", header && "mt-16")}>
+        {items.map((industry) => {
+          const proven = (industry.projectSlugs ?? [])
+            .map((slug) => c.projects.find((p) => p.slug === slug))
+            .filter((p) => p !== undefined);
+
+          return (
+            <RevealItem key={industry.slug} className="h-full">
+              <article className="group relative flex h-full flex-col border border-line bg-surface transition-colors hover:border-ink-strong">
+                <div className="relative aspect-[16/9] overflow-hidden bg-[#0b111a]">
+                  <SceneLoop
+                    kind="industry"
+                    id={industry.slug}
+                    steps={4}
+                    iso={c.ui.iso}
+                    interval={2600}
+                    className="h-full w-full"
+                  />
+                  <p className="type-eyebrow absolute left-0 top-0 bg-surface px-3 py-2 text-[0.6875rem] text-accent">
+                    {industry.index}
+                  </p>
+                </div>
+
+                <div className="flex flex-1 flex-col p-6 md:p-8">
+                  <h3 className="text-xl">
+                    <Link
+                      href={`/industries/${industry.slug}`}
+                      className="after:absolute after:inset-0 focus-visible:outline-none"
+                    >
+                      {industry.name}
+                    </Link>
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-muted">{industry.problem}</p>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {industry.capability.slice(0, 3).map((cap) => (
+                      <li key={cap} className="border border-line px-2.5 py-1 text-xs text-ink">
+                        {cap}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-auto flex flex-col gap-4 pt-8">
+                    {proven.map((p) => (
+                      <Link
+                        key={p.slug}
+                        href={`/projects/${p.slug}`}
+                        className="relative z-10 inline-flex items-center gap-2 self-start text-sm text-accent-green transition-colors hover:text-accent-green-hover"
+                      >
+                        <span aria-hidden className="h-2 w-2 bg-accent-green" />
+                        <span className="type-eyebrow">{t.proven}</span>
+                        <span className="text-ink-strong">· {p.shortTitle}</span>
+                      </Link>
+                    ))}
+                    <span className="flex items-center gap-2 text-[0.9375rem] font-semibold text-accent">
+                      {c.ui.industry.explore}
+                      <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </div>
+              </article>
+            </RevealItem>
+          );
+        })}
+      </RevealGroup>
     </Section>
   );
 }

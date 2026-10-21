@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/components/ui/link";
 import { ArrowRight } from "lucide-react";
 
 interface ProductCardProps {
@@ -11,6 +11,7 @@ interface ProductCardProps {
    *  assets that read as blue tiles on a light surface. The numbered index
    *  below carries the same ordering without importing a foreign style. */
   icon?: string;
+  learnMore: string;
 }
 
 /**
@@ -22,6 +23,7 @@ export function ProductCard({
   title,
   oneLiner,
   keyFeatures,
+  learnMore,
 }: ProductCardProps) {
   return (
     <Link
@@ -51,7 +53,7 @@ export function ProductCard({
       </ul>
 
       <span className="mt-auto flex items-center gap-2 pt-8 text-[0.9375rem] font-semibold text-accent">
-        Learn more
+        {learnMore}
         <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
       </span>
     </Link>

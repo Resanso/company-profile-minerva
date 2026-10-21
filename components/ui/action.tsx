@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/components/ui/link";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
@@ -11,9 +11,11 @@ import { cn } from "@/lib/utils";
  *   outline — secondary action on a light band
  *   onDeep  — outlined action sitting on the deep navy band
  *   quiet   — inline text action with an arrow
+ *
+ * Pressing nudges the action down 1px — tactile feedback without scaling.
  */
 const action = cva(
-  "inline-flex items-center justify-center gap-2 rounded-none text-[1.0625rem] font-semibold leading-none transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 rounded-none text-[1.0625rem] font-semibold leading-none transition-[color,background-color,border-color,transform] duration-150 active:translate-y-px disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {

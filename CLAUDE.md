@@ -1,122 +1,116 @@
 # Future Tech / MINERVA — Company Profile Site
 
-Codebase knowledge for working in this repo. Last surveyed 2026-10-21 (commit `42df2c4`).
+Codebase knowledge for working in this repo. Last updated 2026-10-21.
 
 ## What this is
 
-A marketing / company-profile website for **Future Tech** (legal entity: PT Teknologi Industri Futuristik, Tangerang, NIB 1000000011214730) and its flagship product **MINERVA — Industrial Intelligence Platform** (digital twin + industrial AI). Audience is B2B/enterprise: industrial decision makers, strategic partners (Ericsson etc.), government/SOE, investors.
+A bilingual (English / Bahasa Indonesia) multi-page company-profile website for **Future Tech** (legal entity: PT Teknologi Industri Futuristik, Tangerang, NIB 1000000011214730) and its flagship product **MINERVA — Industrial Intelligence Platform** (digital twin + industrial AI). Audience is B2B/enterprise: industrial decision makers, strategic partners (Ericsson etc.), government/SOE, investors.
 
-The content and page order are driven by **`Final Brief — Future Tech Company Profile Redesign (1).md`** (≈1100 lines, repo root). Read its §13 "Non-negotiables" before changing copy. Key ones:
+Content direction comes from **`Final Brief — Future Tech Company Profile Redesign (1).md`** (repo root). Read its §13 "Non-negotiables" before changing copy. Key ones:
 
-- MINERVA is the centrepiece of the technology narrative, but Future Tech (company) and MINERVA (product) are kept separate — company sections must not make MINERVA-specific claims.
-- Ericsson Hackathon 2025 win and the aluminium/smelting pilot must be clearly visible.
+- MINERVA is the centrepiece of the technology narrative, but Future Tech (company) and MINERVA (product) are kept separate.
+- Ericsson Hackathon 2025 win and the aluminium plant pilot must be clearly visible.
 - **Never fabricate quantitative impact.** Distinguish PoC / pilot / implementation / deployment.
 - 5G is an enabler, not the company's identity. AI is a capability, not the whole positioning.
-- FMCG and Ports & Logistics must appear in industries.
-- Ecosystem/partners: Ericsson + other *validated* partners only.
+- Ecosystem/partners: Ericsson + other *validated* partners only; every partner shows its relationship label.
 
-`README.md` is outdated (old "MINERVA" branding, references `public/minerva-logo.png` which doesn't exist). Trust the code and the brief over it.
+The company vision (Future Tech Industries — deep tech for security, food and resource systems; `visionMission` in `data/*/about.ts`) is deliberately broader than the site. **Decision (Oct 2026): the site keeps its industrial-intelligence positioning**; the broader vision appears only on `/about`. Don't add security/food/climate industries or copy elsewhere unless asked.
+
+Structure and layout follow **siemens.com** (hub home page, mega menu, depth on sub-pages); motion follows **hire.ada4career.com** (quiet rises, blur-in words, live dots, step walkthrough).
+
+Project facts (aluminium plant, IntegrateX use cases, team bios) come from the IntegrateX proposal PDF at `../../GMF Use Case/Future Tech MINERVA Project IntegrateX Impactto Komdigi Ericsson.pdf`. Budget figures are intentionally never shown.
+
+`README.md` is outdated. Trust the code, this file and the brief.
 
 ## Stack
 
-- **Next.js 16.0.7** (App Router, RSC), **React 19.2**, **TypeScript 5** (strict), path alias `@/*` → repo root (no `src/`).
-- **Tailwind CSS 4** via `@tailwindcss/postcss`; design tokens live in `app/globals.css` under `@theme inline` (no `tailwind.config`). `tw-animate-css` imported.
-- shadcn/ui config in `components.json` (style new-york, neutral, lucide icons). `cn()` in `lib/utils.ts` (clsx + tailwind-merge). `class-variance-authority` for variants.
-- **Prisma 6** + PostgreSQL (NeonDB) — only for contact-form submissions. `postinstall` runs `prisma generate`.
-- Three.js / R3F / drei / rapier / meshline are installed but only used by the **unused** `components/Lanyard.tsx`.
-- `motion` installed (check usage before relying on it).
-- Fonts: Inter (body, `--font-inter`) and Orbitron (all headings + `type-*` utilities, `--font-orbitron`), via `next/font/google` in `app/layout.tsx`.
-- Both `package-lock.json` and `pnpm-lock.yaml` exist. Scripts: `dev`, `build`, `start`, `lint` (eslint 9 flat config). No test suite.
+- **Next.js 16.0.7** (App Router, RSC, Turbopack), **React 19.2**, **TypeScript 5** strict, alias `@/*` → repo root.
+- **Tailwind CSS 4** via `@tailwindcss/postcss`; tokens in `app/globals.css` under `@theme inline` (no tailwind.config).
+- **motion** (`motion/react`) for animation. **lucide-react** icons. `cn()` in `lib/utils.ts`; `class-variance-authority` for `Action` variants.
+- **Prisma 6** + PostgreSQL (Neon), only for contact submissions.
+- Fonts: Inter (body) + Orbitron (headings, `type-*`), via `next/font/google` in `app/[lang]/layout.tsx`.
+- Use **pnpm** (`pnpm-lock.yaml` is the newer lockfile). Scripts: `dev`, `build`, `start`, `lint`. No test suite.
+- Don't run `pnpm build` while `pnpm dev` is running: they share `.next` and the dev server starts returning 404s. Stop dev (or `rm -rf .next`) first.
 
 ## Environment
 
-`.env*` is gitignored. Required vars:
-- `DATABASE_URL`, `DIRECT_URL` — Postgres (Neon). `prisma.config.ts` loads `dotenv/config`.
-- Optional: `NEXT_PUBLIC_SITE_URL` (defaults to `https://minerva-energy.com`), `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`.
+`.env*` is gitignored. Needs `DATABASE_URL`, `DIRECT_URL` (Neon). `prisma generate` (postinstall) fails without `DATABASE_URL`; any placeholder URL works because it doesn't connect — without it `next build` fails type-checking `scripts/test-db.ts`. Optional: `NEXT_PUBLIC_SITE_URL` (default `https://minerva-energy.com`), `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`.
 
-`scripts/test-db.ts` checks the DB connection and prints recent submissions (run with a TS runner, e.g. `npx tsx scripts/test-db.ts`).
+## Routing & i18n
 
-## Routes (`app/`)
+- Locales: `en`, `id` (`lib/i18n.ts`). Every page lives under `app/[lang]/`. `app/[lang]/layout.tsx` is the **root layout** (sets `<html lang>`, fonts, JSON-LD); there is no `app/layout.tsx`.
+- Retired URLs redirect in `next.config.ts` (`/integratex`, `/[lang]/projects/integratex-asset-tracking` → forklift PoC). Redirects run before the proxy.
+- **`proxy.ts`** (Next 16's renamed middleware) redirects any un-prefixed path to `/<locale>/...` using the `NEXT_LOCALE` cookie, then `Accept-Language`, then `en`. It skips `/api`, `/_next` and files with extensions.
+- **Write internal hrefs unprefixed** (`/projects`) in data and components, and render them with `Link` from `@/components/ui/link` (or `Action`), which adds the current locale. Use `next/link` only for the language toggle.
+- The language toggle (`Navbar` → `LanguageToggle`) swaps the locale segment and sets the cookie.
+- Static generation: `generateStaticParams` for locales, project slugs and product ids. Unknown values go to `notFound()` (don't add `dynamicParams = false` — it caused spurious 404s in dev).
 
-| Route | File | Notes |
-|---|---|---|
-| `/` | `app/page.tsx` | The whole company profile as one long page (see order below). |
-| `/integratex` | `app/integratex/page.tsx` | Project IntegrateX — Use Case 02 (forklift safety, Ericsson Private 5G at GMF AeroAsia). Renders `UseCase2Section` from `data/use-case-2.ts`. Linked from the timeline entry's `href`. |
-| `/portofolio` (sic, misspelled — keep URL) | `app/portofolio/page.tsx` | Hackathon 2025 win article, **in Indonesian**, sourced from kumparanTECH. Claimed results are explicitly labelled as unverified. |
-| `/product/[id]` | `app/product/[id]/page.tsx` | 4 MINERVA capability pages, statically generated from `data/products.ts`; video at `/videos/feat-{id}.mp4`. `params` is a Promise (Next 16). |
-| `/blog` | `app/blog/page.tsx` | "Coming soon" placeholder. |
-| `POST /api/contact` | `app/api/contact/route.ts` | Validates + sanitizes (`lib/validation.ts`), in-memory rate limit 5/hour/IP, writes `ContactSubmission` via Prisma. DB errors are logged and **still return 200**. `GET` returns API info. |
+### Routes (`app/[lang]/(site)/` — the route group adds Navbar + Footer + `MotionProvider`)
 
-Also `error.tsx`, `not-found.tsx`, `loading.tsx`, and `icon.png` / `apple-icon.png` / `favicon.ico` in `app/`.
+| Path | Content |
+|---|---|
+| `/` | Hub: `HomeHero` (plant photo + live MINERVA layer panel) → latest-project strip → partners → press strip → **Proven in the field** (project cards) → technology tabs → MINERVA spotlight → industries → news → explore tiles |
+| `/technology` | Hero with the isometric 7-stage chain scene → challenge (03) → principles, interactive chain, foundation (04–05) → implementation (08) → applications (09) |
+| `/minerva` | MINERVA full section (architecture diagram + capability cards) → projects running it |
+| `/product/[id]` | 4 capability pages (video `/videos/feat-{id}.mp4`) |
+| `/projects` | Project cards → capability × project matrix → hackathon recognition |
+| `/projects/[slug]` | Case study: stage + highlights → facts + challenge → objectives → **walkthrough** → solution-fit table → capabilities/stack/partners → scope note → gallery → more projects |
+| `/industries` | 6 industry cards (looping isometric scene, problem, chips, "Proven here") → applications |
+| `/industries/[slug]` | Industry depth: summary + scene → challenges → problem → capability → how → assets & data sources + use cases → proof (projects) or "where to start" + PoC-to-deployment path → other industries |
+| `/about` | Who we are → vision/mission + closing statement (13) → why Future Tech (12) → team → ecosystem & recognition (11) |
+| `/news` | News & milestones (replaced the old roadmap — past/current events only, no targets) → press coverage (`#media`) |
+| `/contact` | Contact details + form (`ContactForm`, posts to `/api/contact`) |
+| `/portofolio` (sic, kept for old links) | Hackathon 2025 article, EN/ID, + hackathon press coverage |
+| `/blog` | Placeholder, `noindex` |
 
-Each subpage composes `<Navbar />` + content + `<Footer />` itself (no shared layout chrome beyond `app/layout.tsx`).
+`POST /api/contact` (`app/api/contact/route.ts`): validates + sanitizes (`lib/validation.ts`), in-memory 5/hour/IP rate limit, writes `ContactSubmission` via Prisma. DB errors are logged and **still return 200**.
 
-## Home page section order (`app/page.tsx`)
+## Content model (`data/`)
 
-Follows the brief's page numbering. Anchor ids matter — `Navbar`, `SectionNav`, and `Footer` link to them.
+- `data/en/*.ts` — English source of truth: `ui.ts` (all interface copy), `about.ts` (vision/mission, team), `partners.ts` (partners + ecosystem, `Relationship` labels), `products.ts` (4 capabilities + `minervaArchitecture`), `profile.ts` (who we are, challenge, implementation stages, applications, industries, why us), `technology.ts` (flow stages, foundation, principles, home `technologyTopics`), `projects.ts` (projects, `capabilities`, `hackathonRecognition`), `news.ts`, `hackathon.ts` (article).
+- `data/id/*.ts` — Indonesian. `data/id/localize.ts` copies each English record and overrides only text fields by slug/id/index, so structural fields (slugs, stages, hrefs, images, capability ids) stay single-sourced; a missing translation throws at load.
+- `data/content.ts` — `enContent`, `type Content`, `getContent(lang)`, `getProject(lang, slug)`. `idContent` is typed `Content`, so a missing key is a compile error.
+- `data/en/industries.ts` — 6 industries with depth fields (summary, challenges, approach, assets, useCases, firstStep). Describes how the platform applies; claims nothing beyond linked projects.
+- `data/press.ts` — verified press coverage (hackathon 2025 + GSIH launch Aug 2026), shared by both locales (original headlines). Media call the team **"Future of Tech"**. Only add an article after opening it and confirming the mention.
+- `data/navigation.ts` — `buildNavigation(content)` drives the mega menu, mobile menu and footer.
+- **`ui.ts` must contain strings only** (it is passed to client components). Templates use `{placeholder}`; fill with `fill()` from `lib/i18n.ts`.
+- Pages get content with `pageContext(params)` and metadata with `pageMetadata(lang, path, title, desc)` from `lib/page.ts` (canonical + hreflang via `lib/seo.ts`).
+- **Adding copy:** add to `data/en/...`, then the same key to `data/id/...` — `tsc` tells you what is missing.
 
-1. Cover `#home` — background video `/videos/video-dashboard.mp4` + `bg-deep/75` scrim (inline in page.tsx)
-2. `PartnersBar` (Ericsson, Impactto — `data/partners.ts`, logos grayscale)
-3. `SectionNav` (sticky in-page tabs with IntersectionObserver)
-4. `WhoWeAreSection` `#who-we-are` (02)
-5. `ChallengeSection` (03)
-6. `TechnologySection` `#technology` (04–05): principles lattice, interactive 7-stage chain (client state), 6 foundation layers, "5G is an enabler" note
-7. `MinervaFlagshipSection` `#product` (06): sub-brand zone, overrides `--color-accent` locally, 4 `ProductCard`s (desktop grid / mobile snap rail)
-8. Proof `#portfolio` (07) — inline in page.tsx; hackathon photo, links to `/portofolio`
-9. `ImplementationSection` `#implementation` (08): architecture chain + pilot photos
-10. Impact `#applications` (09) — inline; `impactMetrics` from `data/products.ts`. **These numbers have no source; a code comment says to treat them as indicative only.** Don't add more unsourced numbers.
-11. `IndustriesSection` `#industries` (10)
-12. `TimelineSection` `#timeline` — roadmap from `data/timeline.ts`, uses `components/ui/timeline.tsx`
-13. `WhyFutureTechSection` `#why-us` (12)
-14. Vision `#about` (13) — inline; `data/about.ts`
-15. `TeamSection` (hard-coded members in the component; one member intentionally hidden)
-16. `Footer` — contains the `#contact` section + form (client component posting to `/api/contact`) and the legal footer
+### Projects (the industrial proof)
 
-If you add/rename a section id, update `SECTIONS` in `components/SectionNav.tsx`, `NAV_LINKS` in `components/Navbar.tsx`, and the Explore list in `components/Footer.tsx`.
+`data/en/projects.ts`: `aluminium-processing-plant` (Pilot — 10 assets, 90 days of data) and `integratex-forklift-safety` (PoC at GMF AeroAsia on Ericsson Private 5G — **only Use Case 02 went ahead, on one forklift**, "PoC implemented · Oct 2026"). Use Case 01 (engine/APU stand tracking) did not happen — don't reintroduce it. Describe the PoC's objectives, not results, until there is a PoC report. Highlight values must stay short (one number/word) to fit the card grid; put words in the label.
 
-## Content lives in `data/`
+## Design system (`app/globals.css`, `components/ui/section.tsx`)
 
-Copy is kept out of components where possible:
-- `profile.ts` — Who We Are, Industrial Challenge, implementation stages, industries (6), Why Future Tech. Company voice only.
-- `technology.ts` — flow stages (7), foundation layers (6), principles (3). Intentionally non-quantitative.
-- `products.ts` — 4 MINERVA capabilities, `impactMetrics`, unused `morePotentialImpact`.
-- `timeline.ts` — roadmap entries; optional `href` makes an entry link to a detail page, `images` adds a photo grid.
-- `use-case-2.ts` — IntegrateX Use Case 02 (source: IntegrateX PDF pp. 13–18; budget intentionally omitted).
-- `partners.ts`, `about.ts`.
+- Square corners, no shadows, no decorative gradients, nothing scales on hover; elevation = 1px hairlines.
+- Colour tokens: `surface`, `surface-alt`, `surface-sunken`, `deep` (#0f1720), `deep-soft`, `ink`/`ink-strong`/`ink-muted`/`ink-subtle`, `on-deep`/`on-deep-muted`, `accent` (MINERVA red), `accent-on-deep`, `accent-green` (used for **Pilot** stage), `line`/`line-strong`/`line-on-deep`, `minerva-*`.
+- Type utilities: `type-display`, `type-headline`, `type-title`, `type-stat`, `type-lead`, `type-eyebrow`; `rule-accent(-on-deep)`, `lattice`, `scrollbar-hide`, `font-minerva`, `shimmer`.
+- Primitives: `Section`, `Band`, `Eyebrow`, `SectionHeader`, `Lattice` + `Cell`, `Stat` (section.tsx); `PageHero` (page-hero.tsx); `Action`/`ActionButton` (action.tsx — press nudges 1px); `Link` (link.tsx).
+- Stage chips: `StageBadge` in `components/projects/ProjectCard.tsx` — Pilot = solid green, PoC = outlined red + live dot.
 
-## Design system (`app/globals.css` + `components/ui/section.tsx`)
+## Motion (`components/motion/index.tsx`)
 
-"Enterprise industrial" (AVEVA / Siemens) look. Rules stated in the CSS header and followed throughout:
-- **Square corners** (all `--radius-*` = 0), **no shadows**, no decorative gradients/glow, nothing scales on hover. Elevation = 1px hairlines.
-- Colour tokens (use these Tailwind names, not raw hex): `surface`, `surface-alt`, `surface-sunken`, `deep` (#0f1720 navy), `deep-soft`, `ink`, `ink-strong`, `ink-muted`, `ink-subtle`, `on-deep`, `on-deep-muted`, `accent` (MINERVA red #d32f2f), `accent-hover`, `accent-soft`, `accent-on-deep`, `accent-green*`, `line`, `line-strong`, `line-on-deep`, plus `minerva-red-*/green-*/navy/slate-1..4`. shadcn bridge tokens (`primary`, `border`, `ring`, `destructive`…) are mapped onto these.
-- Type utilities: `type-display`, `type-headline`, `type-title`, `type-stat`, `type-lead`, `type-eyebrow`; `rule-accent` / `rule-accent-on-deep` add the red|green underline bar; `lattice` / `lattice-on-deep` hairline grid; `scrollbar-hide`; `font-minerva`.
-- `scroll-padding-top` in `html` must match sticky header height (9rem mobile, 11.5rem ≥ md).
+`MotionProvider` (reducedMotion="user"), `useAutoStep`, `Reveal`, `RevealGroup` + `RevealItem` (stagger; `as="li"` for lists; **`surface="bg-…"` for items on a lattice** so the background doesn't fade and expose grey lattice lines), `BlurWords`, `CountUp` (skips values like "5G"), `LiveDot`, `DrawLine`, `EASE_OUT`. CSS: `animate-rise`, `.shimmer`, `pulse-travel` keyframes. Rule: quiet and functional — only live/in-progress states loop; everything respects reduced motion.
 
-Layout primitives (`components/ui/section.tsx`): `Section` (tone `light | alt | deep`, padded, max-w-7xl container), `Band` (full-bleed), `Eyebrow`, `SectionHeader` (`align="center" | "start"`, tone-aware), `Lattice` + `Cell` (hairline grid), `Stat` (has `source` prop — use it for any figure).
+Signature interactions: `HomeHero` (photo push-in + MINERVA layer panel with rail pulse and per-layer mini visuals), mega menu panel rise, `TechnologyTabs` (shared-layout indicator), chain detail cross-fade (`TechnologySection`), `MinervaArchitecture` (connector pulses), `ProjectWalkthrough` (auto-advancing steps with counter + progress, pauses on hover/focus/off-screen).
 
-Buttons/links: `components/ui/action.tsx` → `Action` (link; `external` opens new tab) and `ActionButton`, variants `solid | accent | outline | onDeep | quiet`, sizes `md | sm`. Prefer these over `components/ui/button.tsx`.
+## Isometric scenes (`components/iso/`)
 
-Brand marks: `components/brand/FutureTechMark.tsx` (`/brand/future-tech-logo-reference.png`) and `MinervaMark.tsx` (`/logo/minerva.png`), both cropped via `next/image` inside a fixed box.
+ADA-style line-art engine. `primitives.tsx`: projection (`useIso`), `IsoStage`, `Box`, `Wire` (twin), `Zone` (floor / dashed geofence), `Signal`, `Packet`, `Tag`, `Pin`, `Screen`, `Person`, `Cone`; every element takes a `state` (hidden → on → hl → alert) so chapters drive the drawing. `scenes.tsx`: `HeroScene` (7-stage chain), `projectScenes[slug]` (step count = project pipeline length), `industryScenes[slug]` (4 chapters via `makeIndustryScene`). `SceneLoop` plays a scene on a loop while on screen (cards, heroes); `ProjectWalkthrough` syncs a project scene to its step list. Pin labels come from `ui.iso`.
 
-Conventions seen in code: section components are named exports in PascalCase files (except `timeline-section.tsx`); plain `<img>` with `eslint-disable-next-line @next/next/no-img-element` is common; `"use client"` only where state is needed (Navbar, SectionNav, TechnologySection, Footer, error). British spelling in copy ("optimisation", "contextualised"). Comments explain *why* and reference brief page numbers.
+## Brand & media
+
+- Logo: `public/brand/future-tech-logo.png` (transparent) and `future-tech-logo-on-dark.png` (white wordmark) via `FutureTechMark` (`onDark`, size with a height class).
+- `public/pilot/Pilot2.jpeg` (home hero) is retouched: a university logo on a jacket sleeve was removed. It and `Pilot.jpeg` are saved upright (EXIF applied) at web size; the originals are in git history.
 
 ## Dead / legacy code
 
-Not imported anywhere (safe to ignore, check before deleting):
-- `components/Lanyard.tsx` (+ `components/card.glb`, `components/lanyard.png`) — old 3D physics team cards; the only user of three/R3F/rapier/meshline.
-- `components/ErrorBoundary.tsx`
-- `components/ui/contact.tsx`, `components/ui/contact-professional.tsx` (old contact forms) and therefore `ui/checkbox`, `ui/input`, `ui/label`, `ui/textarea`, `ui/button` are effectively unused.
-- `data/products.ts` → `morePotentialImpact`; `Product.icon` (intentionally not rendered, see `ProductCard.tsx` comment).
-- `public/3d-model/*`, `public/*.json` (simulation/notification/product data), `public/compro-dashboard.gif`, `public/diagram.png`, `public/images/icon*.png` — leftovers from an earlier site.
-- `.history/` — VS Code Local History snapshots (gitignored but some files are tracked). Ignore.
-- `global.d.ts` contains a stray broken line (`-src / vite - env.d.ts;`) and a fallback `declare module "three"` shim — legacy from a Vite setup.
+Not imported anywhere: `components/Lanyard.tsx` (+ `components/card.glb`, `lanyard.png`; the only user of three/R3F/rapier/meshline), `components/ErrorBoundary.tsx`, `components/ui/contact.tsx`, `components/ui/contact-professional.tsx`, and therefore `ui/button`, `ui/checkbox`, `ui/input`, `ui/label`, `ui/textarea`. Lint errors in the repo come only from these. Also unused: `public/3d-model/*` (~138 MB), `public/*.json`, `public/compro-dashboard.gif`, `public/diagram.png`, `public/images/icon*.png`, `.history/`. `global.d.ts` has a stray broken line from an old Vite setup.
 
-## Known gaps / gotchas
+## Known gaps
 
-- `lib/seo.ts` OG image defaults to `/og-image.jpg`, which **doesn't exist** in `public/`.
-- `WhoWeAreSection` and `MinervaFlagshipSection` comments mention "Barlow" font and Future Tech "blue" accent — outdated; the accent is now red and headings are Orbitron.
-- Contact email/phone (`minervaenergyid@gmail.com`, +62 822-1725-7007) are hard-coded in Navbar, Footer and `lib/seo.ts`; the office address differs slightly between Footer (Sukapura, Dayeuhkolot) and the JSON-LD schema (Bojongsoang); legal address is Tangerang.
-- Rate limiting is in-memory (resets per server instance; not effective on serverless).
-- `sanitizeString` HTML-escapes before storing, so DB rows contain entities like `&#x27;`.
-- Security headers are set globally in `next.config.ts` (HSTS, X-Frame-Options SAMEORIGIN, etc.).
-- Site URL default and social handles in `lib/seo.ts` still use the old "minerva-energy" naming.
+- `/og-image.jpg` (default OG image in `lib/seo.ts`) doesn't exist.
+- Contact email/phone hard-coded in `ContactForm`, `Footer`, `lib/seo.ts`; JSON-LD address differs slightly from the footer.
+- Rate limiting is in-memory; `sanitizeString` HTML-escapes before storing.
+- No sitemap/robots routes yet.

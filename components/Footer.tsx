@@ -1,285 +1,49 @@
-"use client";
-
-import { useState } from "react";
-import Link from "next/link";
-import { ActionButton } from "@/components/ui/action";
-import { SectionHeader } from "@/components/ui/section";
+import { Link } from "@/components/ui/link";
+import { Action } from "@/components/ui/action";
 import { FutureTechMark } from "@/components/brand/FutureTechMark";
+import type { NavItem } from "@/data/navigation";
+import type { Content } from "@/data/content";
 
-const FIELD =
-  "w-full border border-line bg-surface px-4 py-3 text-[0.9375rem] text-ink placeholder:text-ink-subtle focus:border-accent focus:outline-none";
-
-const LABEL = "mb-2 block text-sm font-medium text-ink-strong";
-
-export function Footer() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    company: "",
-    phone: "",
-    message: "",
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">(
-    "idle",
-  );
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setSubmitStatus("idle");
-
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-
-      if (response.ok) {
-        setSubmitStatus("success");
-        setFormData({ name: "", email: "", company: "", phone: "", message: "" });
-      } else {
-        setSubmitStatus("error");
-      }
-    } catch {
-      setSubmitStatus("error");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
+/**
+ * Site footer: a closing call to action on the deep band, then the sitemap
+ * (generated from the same navigation data as the mega menu) and the legal
+ * entity block.
+ */
+export function Footer({ navigation, ui }: { navigation: NavItem[]; ui: Content["ui"] }) {
+  const f = ui.footer;
   return (
     <>
-      {/* ── Contact ─────────────────────────────────────────────────── */}
-      <section id="contact" className="bg-surface-alt py-20 md:py-28">
-        <div className="mx-auto w-full max-w-7xl px-6 lg:px-10">
-          <SectionHeader
-            eyebrow="Contact"
-            title="Start a conversation about your operation"
-            lead="Tell us what you run and what you are trying to improve. We will come back with whether the platform is a fit — and where it is not."
-            align="start"
-          />
-
-          <div className="mt-16 grid grid-cols-1 gap-x-16 gap-y-14 lg:grid-cols-2">
-            {/* Details */}
-            <div>
-              <dl className="border-t border-line">
-                <div className="grid grid-cols-1 gap-1 border-b border-line py-6 sm:grid-cols-[8rem_1fr]">
-                  <dt className="type-eyebrow text-ink-subtle">Email</dt>
-                  <dd>
-                    <a
-                      href="mailto:minervaenergyid@gmail.com"
-                      className="text-ink transition-colors hover:text-accent"
-                    >
-                      minervaenergyid@gmail.com
-                    </a>
-                  </dd>
-                </div>
-
-                <div className="grid grid-cols-1 gap-1 border-b border-line py-6 sm:grid-cols-[8rem_1fr]">
-                  <dt className="type-eyebrow text-ink-subtle">Phone</dt>
-                  <dd>
-                    <a
-                      href="tel:+6282217257007"
-                      className="text-ink transition-colors hover:text-accent"
-                    >
-                      +62 822-1725-7007
-                    </a>
-                  </dd>
-                </div>
-
-                <div className="grid grid-cols-1 gap-1 border-b border-line py-6 sm:grid-cols-[8rem_1fr]">
-                  <dt className="type-eyebrow text-ink-subtle">Office</dt>
-                  <dd className="text-ink-muted">
-                    Jl. Telekomunikasi No.1, Sukapura
-                    <br />
-                    Dayeuhkolot, Kabupaten Bandung
-                    <br />
-                    Jawa Barat 40257, Indonesia
-                  </dd>
-                </div>
-              </dl>
-            </div>
-
-            {/* Form */}
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="name" className={LABEL}>
-                    Name
-                  </label>
-                  <input
-                    id="name"
-                    className={FIELD}
-                    required
-                    value={formData.name}
-                    onChange={(e) =>
-                      setFormData({ ...formData, name: e.target.value })
-                    }
-                  />
-                </div>
-                <div>
-                  <label htmlFor="company" className={LABEL}>
-                    Company
-                  </label>
-                  <input
-                    id="company"
-                    className={FIELD}
-                    value={formData.company}
-                    onChange={(e) =>
-                      setFormData({ ...formData, company: e.target.value })
-                    }
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="email" className={LABEL}>
-                    Email
-                  </label>
-                  <input
-                    id="email"
-                    type="email"
-                    className={FIELD}
-                    required
-                    value={formData.email}
-                    onChange={(e) =>
-                      setFormData({ ...formData, email: e.target.value })
-                    }
-                  />
-                </div>
-                <div>
-                  <label htmlFor="phone" className={LABEL}>
-                    Phone
-                  </label>
-                  <input
-                    id="phone"
-                    className={FIELD}
-                    value={formData.phone}
-                    onChange={(e) =>
-                      setFormData({ ...formData, phone: e.target.value })
-                    }
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="message" className={LABEL}>
-                  What would you like to discuss?
-                </label>
-                <textarea
-                  id="message"
-                  rows={5}
-                  className={FIELD}
-                  required
-                  value={formData.message}
-                  onChange={(e) =>
-                    setFormData({ ...formData, message: e.target.value })
-                  }
-                />
-              </div>
-
-              {submitStatus === "success" && (
-                <p className="border-l-2 border-accent bg-accent-soft px-4 py-3 text-sm text-ink">
-                  Thank you — your message has been sent. We will be in touch.
-                </p>
-              )}
-              {submitStatus === "error" && (
-                <p className="border-l-2 border-destructive bg-destructive/5 px-4 py-3 text-sm text-ink">
-                  Something went wrong. Please try again, or email us directly.
-                </p>
-              )}
-
-              <ActionButton
-                type="submit"
-                variant="accent"
-                disabled={isSubmitting}
-              >
-                {isSubmitting ? "Sending…" : "Send message"}
-              </ActionButton>
-            </form>
+      {/* ── Closing CTA ─────────────────────────────────────────────── */}
+      <section className="bg-deep text-on-deep">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 px-6 py-16 md:flex-row md:items-end md:justify-between md:py-20 lg:px-10">
+          <div className="max-w-2xl">
+            <p className="type-eyebrow text-accent-on-deep">{f.eyebrow}</p>
+            <p className="type-headline mt-5 text-on-deep">{f.title}</p>
+            <p className="type-lead mt-6 text-on-deep-muted">{f.lead}</p>
+          </div>
+          <div className="flex shrink-0 flex-col gap-4 sm:flex-row">
+            <Action href="/contact" variant="accent">
+              {ui.common.requestBriefing}
+            </Action>
+            <Action href="/projects" variant="onDeep">
+              {f.seeProjects}
+            </Action>
           </div>
         </div>
       </section>
 
       {/* ── Footer ──────────────────────────────────────────────────── */}
-      <footer className="bg-surface text-ink">
-        <div className="mx-auto w-full max-w-7xl px-6 py-20 lg:px-10">
-          <div className="grid grid-cols-1 gap-12 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
-            <div>
-              <FutureTechMark tone="dark" showTagline />
-              <p className="mt-6 max-w-sm leading-relaxed text-ink-muted">
-                Future Tech builds industrial intelligence systems that
-                connect physical assets, operational data, digital twins and
-                AI.
-              </p>
-
-            </div>
-
-            <nav>
-              <p className="type-eyebrow text-accent">Explore</p>
-              <ul className="mt-5 space-y-3 text-[0.9375rem]">
-                {[
-                  { href: "/#technology", label: "Technology" },
-                  { href: "/#product", label: "MINERVA" },
-                  { href: "/#portfolio", label: "Proof" },
-                  { href: "/#industries", label: "Industries" },
-                  { href: "/#about", label: "Vision" },
-                ].map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      className="text-ink-muted transition-colors hover:text-ink-strong"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <div>
-              <p className="type-eyebrow text-accent">Get in touch</p>
-              <ul className="mt-5 space-y-3 text-[0.9375rem] text-ink-muted">
-                <li>
-                  <a
-                    href="mailto:minervaenergyid@gmail.com"
-                    className="transition-colors hover:text-ink-strong"
-                  >
-                    minervaenergyid@gmail.com
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="tel:+6282217257007"
-                    className="transition-colors hover:text-ink-strong"
-                  >
-                    +62 822-1725-7007
-                  </a>
-                </li>
-                <li>
-                  <Link
-                    href="/#contact"
-                    className="transition-colors hover:text-ink-strong"
-                  >
-                    Request a briefing
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <p className="type-eyebrow text-accent">Company</p>
-              <address className="mt-5 not-italic text-[0.9375rem] leading-relaxed text-ink-muted">
+      <footer className="border-t border-line bg-surface text-ink">
+        <div className="mx-auto w-full max-w-7xl px-6 py-16 lg:px-10">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-3 lg:grid-cols-[1.4fr_repeat(5,1fr)]">
+            <div className="col-span-2 md:col-span-3 lg:col-span-1">
+              <FutureTechMark className="h-20" />
+              <address className="mt-6 not-italic text-sm leading-relaxed text-ink-muted">
                 <span className="font-medium text-ink-strong">
                   PT TEKNOLOGI INDUSTRI FUTURISTIK
                 </span>
                 <br />
-                Perseroan Perorangan
-                <br />
-                Tangerang, Indonesia
+                {f.legalForm}
                 <br />
                 NIB: 1000000011214730
                 <br />
@@ -289,13 +53,47 @@ export function Footer() {
                 >
                   minervaenergyid@gmail.com
                 </a>
+                <br />
+                <a href="tel:+6282217257007" className="transition-colors hover:text-ink-strong">
+                  +62 822-1725-7007
+                </a>
               </address>
             </div>
+
+            {navigation.map((item) => (
+              <nav key={item.href} aria-label={item.label}>
+                <Link href={item.href} className="type-eyebrow text-accent hover:text-accent-hover">
+                  {item.label}
+                </Link>
+                <ul className="mt-5 space-y-3 text-sm">
+                  {item.groups[0].links.slice(0, 6).map((link) => (
+                    <li key={link.href + link.label}>
+                      <Link
+                        href={link.href}
+                        className="text-ink-muted transition-colors hover:text-ink-strong"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
           </div>
 
-          <div className="mt-16 border-t border-line pt-8 text-sm text-ink-muted">
-            © {new Date().getFullYear()} PT Teknologi Industri Futuristik
-            (Future Tech). All rights reserved.
+          <div className="mt-16 flex flex-col gap-4 border-t border-line pt-8 text-sm text-ink-muted md:flex-row md:justify-between">
+            <p>
+              © {new Date().getFullYear()} PT Teknologi Industri Futuristik (Future Tech).{" "}
+              {f.rights}
+            </p>
+            <div className="flex gap-6">
+              <Link href="/news" className="hover:text-ink-strong">
+                {ui.common.news}
+              </Link>
+              <Link href="/contact" className="hover:text-ink-strong">
+                {ui.common.contactUs}
+              </Link>
+            </div>
           </div>
         </div>
       </footer>

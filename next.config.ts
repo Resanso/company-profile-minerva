@@ -40,6 +40,23 @@ const nextConfig: NextConfig = {
     ];
   },
 
+  /*
+   * Retired URLs. Redirects run before proxy.ts, so locale-less paths are
+   * matched here too. Use Case 01 (engine & APU stand tracking) never went
+   * ahead; its page and the old /integratex page point to the forklift PoC.
+   */
+  async redirects() {
+    return [
+      { source: "/integratex", destination: "/en/projects/integratex-forklift-safety", permanent: true },
+      { source: "/:lang(en|id)/integratex", destination: "/:lang/projects/integratex-forklift-safety", permanent: true },
+      {
+        source: "/:lang(en|id)/projects/integratex-asset-tracking",
+        destination: "/:lang/projects/integratex-forklift-safety",
+        permanent: true,
+      },
+    ];
+  },
+
   /* Image Optimization */
   images: {
     formats: ['image/avif', 'image/webp'],

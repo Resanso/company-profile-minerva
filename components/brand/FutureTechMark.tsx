@@ -1,37 +1,26 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
+/**
+ * Future Tech logo (mark + wordmark + tagline), from the transparent master.
+ * `onDark` swaps to the variant with a white wordmark for the deep band.
+ * Size it with a height class; width follows the 344×190 aspect ratio.
+ */
 export function FutureTechMark({
-  tone = "light",
-  showWordmark = true,
-  showTagline = false,
+  onDark = false,
   className,
 }: {
-  tone?: "light" | "dark";
-  showWordmark?: boolean;
-  showTagline?: boolean;
+  onDark?: boolean;
   className?: string;
 }) {
   return (
-    <span
-      className={cn(
-        "relative inline-flex overflow-hidden bg-white",
-        showTagline ? "h-[5.5rem] w-52" : "h-10 w-28",
-        className,
-      )}
-      data-tone={tone}
-    >
-      <Image
-        src="/brand/future-tech-logo-reference.png"
-        alt={showWordmark ? "Future Tech" : "Future Tech logo"}
-        width={612}
-        height={408}
-        className={cn(
-          showTagline
-            ? "absolute left-1/2 top-1/2 w-52 max-w-none -translate-x-1/2 -translate-y-1/2"
-            : "h-full w-full scale-200 object-contain",
-        )}
-      />
-    </span>
+    <Image
+      src={onDark ? "/brand/future-tech-logo-on-dark.png" : "/brand/future-tech-logo.png"}
+      alt="Future Tech"
+      width={344}
+      height={190}
+      priority
+      className={cn("h-11 w-auto", className)}
+    />
   );
 }
