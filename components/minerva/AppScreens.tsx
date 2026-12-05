@@ -11,6 +11,8 @@ const SCREENS = {
     { src: "/minerva/argus-map.webp", pos: "object-left-top" },
     { src: "/minerva/argus-zone.webp", pos: "object-center" },
     { src: "/minerva/argus-alerts.webp", pos: "object-left-top" },
+    { src: "/minerva/argus-alert-detail.webp", pos: "object-left-top" },
+    { src: "/minerva/argus-recording.webp", pos: "object-center" },
     { src: "/minerva/argus-cabin.webp", pos: "object-center" },
   ],
   flux: [

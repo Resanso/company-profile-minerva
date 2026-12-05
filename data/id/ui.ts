@@ -257,6 +257,8 @@ export const ui: Content["ui"] = {
         "Peta lokasi live dengan zona geofence",
         "Forklift masuk zona terlarang: peringatan muncul",
         "Alert centre dengan snapshot kabin",
+        "Setiap alert tercatat dengan waktu deteksi, diterima, dan tampil",
+        "Rekaman kejadian dengan status detektor di setiap frame",
         "Kamera kabin di forklift",
       ],
     },

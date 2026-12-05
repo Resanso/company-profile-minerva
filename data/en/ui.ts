@@ -262,6 +262,8 @@ export const ui = {
         "Live site map with geofenced zones",
         "Forklift enters a restricted zone: alert raised",
         "Alert centre with the cabin snapshot",
+        "Every alert logged with detection, receipt and display times",
+        "Event recording with detector status on every frame",
         "Cabin camera on the forklift",
       ],
     },
