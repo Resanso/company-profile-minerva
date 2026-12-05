@@ -69,13 +69,14 @@ export function buildNavigation(c: Content): NavItem[] {
           title: n.minerva.platform,
           links: [
             { label: n.minerva.overview, href: "/minerva" },
-            { label: n.minerva.architecture, href: "/minerva#architecture" },
+            { label: n.minerva.today, href: "/minerva#today" },
+            { label: n.minerva.posture, href: "/minerva#data" },
             { label: n.minerva.inTheField, href: "/minerva#in-the-field" },
           ],
         },
         {
           title: n.minerva.capabilities,
-          links: c.products.map((p) => ({ label: p.title, href: `/product/${p.id}` })),
+          links: c.minervaApps.map((a) => ({ label: `${a.name} · ${a.tagline}`, href: `/minerva#${a.id}` })),
         },
       ],
     },

@@ -5,6 +5,7 @@ import { WhyFutureTechSection } from "@/components/WhyFutureTechSection";
 import { EcosystemSection } from "@/components/EcosystemSection";
 import { FutureTechMark } from "@/components/brand/FutureTechMark";
 import { MissionPillars } from "@/components/about/MissionPillars";
+import { ProfileHistory, ValuesRows } from "@/components/about/ProfileHistory";
 import { MinervaMark } from "@/components/brand/MinervaMark";
 import { BlurWords, Reveal, RevealGroup, RevealItem } from "@/components/motion";
 
@@ -14,8 +15,8 @@ export async function generateMetadata({ params }: LangParams) {
 }
 
 /**
- * About — the company, not the product: who we are (brief page 02), vision
- * (13), why Future Tech (12), the team, and the ecosystem (11).
+ * About — the company, not the product: who we are, profile and history,
+ * vision and mission, values, why Future Tech, the team, and the ecosystem.
  */
 export default async function AboutPage({ params }: LangParams) {
   const { c } = await pageContext(params);
@@ -48,6 +49,8 @@ export default async function AboutPage({ params }: LangParams) {
           </Lattice>
         </RevealGroup>
       </Section>
+
+      <ProfileHistory c={c} />
 
       {/* ── Vision ───────────────────────────────────────────────── */}
       <Section id="vision" tone="deep">
@@ -85,6 +88,8 @@ export default async function AboutPage({ params }: LangParams) {
         </Reveal>
       </Section>
 
+      <ValuesRows c={c} />
+
       <WhyFutureTechSection c={c} />
 
       {/* ── Team ─────────────────────────────────────────────────── */}
@@ -98,7 +103,7 @@ export default async function AboutPage({ params }: LangParams) {
                 <img
                   src={member.image}
                   alt={member.name}
-                  className="h-full w-full object-cover object-top grayscale transition-[filter] duration-500 group-hover:grayscale-0"
+                  className="h-full w-full object-cover object-top"
                 />
               </div>
               <h3 className="mt-6 text-lg">{member.name}</h3>

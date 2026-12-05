@@ -47,6 +47,8 @@ export function Footer({ navigation, ui }: { navigation: NavItem[]; ui: Content[
                 <br />
                 NIB: 2109260026016
                 <br />
+                Kota Tangerang, Banten
+                <br />
                 <a
                   href="mailto:minervaenergyid@gmail.com"
                   className="transition-colors hover:text-ink-strong"

@@ -1,8 +1,8 @@
 import type { Locale } from "@/lib/i18n";
 import { ui } from "@/data/en/ui";
-import { visionMission, team } from "@/data/en/about";
+import { visionMission, team, profile, history, values } from "@/data/en/about";
 import { partners, ecosystem } from "@/data/en/partners";
-import { products, minervaArchitecture } from "@/data/en/products";
+import { minerva, minervaApps, argus, flux, dataPosture } from "@/data/en/products";
 import {
   whoWeAre,
   industrialChallenge,
@@ -13,7 +13,7 @@ import {
 } from "@/data/en/profile";
 import { industries } from "@/data/en/industries";
 import { flowStages, foundationLayers, technologyPrinciples, technologyTopics } from "@/data/en/technology";
-import { projects, capabilities, hackathonRecognition } from "@/data/en/projects";
+import { projects, capabilities, capabilityMaturity, hackathonRecognition } from "@/data/en/projects";
 import { news } from "@/data/en/news";
 import { hackathonArticle } from "@/data/en/hackathon";
 import { idContent } from "@/data/id";
@@ -27,10 +27,16 @@ export const enContent = {
   ui,
   visionMission,
   team,
+  profile,
+  history,
+  values,
   partners,
   ecosystem,
-  products,
-  minervaArchitecture,
+  minerva,
+  minervaApps,
+  argus,
+  flux,
+  dataPosture,
   whoWeAre,
   industrialChallenge,
   implementationStages,
@@ -44,6 +50,7 @@ export const enContent = {
   technologyTopics,
   projects,
   capabilities,
+  capabilityMaturity,
   hackathonRecognition,
   news,
   hackathonArticle,

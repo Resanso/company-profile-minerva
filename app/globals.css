@@ -28,23 +28,26 @@
   --color-surface-alt: #f1f5f9;
   --color-surface-sunken: #e2e8f0;
 
-  /* Deep band — Industrial Dark (#0f1720) from MINERVA brandkit */
-  --color-deep: #0f1720;
-  --color-deep-soft: #1e293b;
+  /* Deep band — navy from the Dec 2026 company profile ("Industrial Editorial") */
+  --color-deep: #07182c;
+  --color-deep-soft: #0f2742;
 
   /* ---- Ink ------------------------------------------------------------- */
-  --color-ink: #0f1720;
-  --color-ink-strong: #020617;
-  --color-ink-muted: #64748b;
-  --color-ink-subtle: #94a3b8;
+  --color-ink: #07182c;
+  --color-ink-strong: #020c18;
+  --color-ink-muted: #5b6b7f;
+  --color-ink-subtle: #8a99ab;
   --color-on-deep: #ffffff;
-  --color-on-deep-muted: #cbd5e1;
+  --color-on-deep-muted: #c3cfdc;
 
-  /* ---- Accent (Primary - Red: Energy, Action, Performance) ------------- */
-  --color-accent: #d32f2f;
-  --color-accent-hover: #b71c1c;
-  --color-accent-soft: #f8d5d5;
-  --color-accent-on-deep: #ef5350;
+  /* ---- Accent — Future Tech blues. MINERVA red/green (minerva-*) are for
+     product UI only, never as site accents. ------------------------------ */
+  --color-accent: #01357e;        /* forge blue */
+  --color-accent-hover: #07182c;
+  --color-accent-soft: #dbe7f5;
+  --color-accent-on-deep: #0ed5c4; /* teal */
+  --color-signal: #0873bf;        /* signal blue */
+  --color-teal: #0ed5c4;          /* annotation dots */
 
   /* ---- Secondary Accent (Primary - Green: Optimization, Growth, Reliability) */
   --color-accent-green: #2e7d32;
@@ -55,7 +58,7 @@
   /* ---- Lines ----------------------------------------------------------- */
   --color-line: #cbd5e1;
   --color-line-strong: #94a3b8;
-  --color-line-on-deep: #334155;
+  --color-line-on-deep: #1d3552;
 
   /* ---- Type ------------------------------------------------------------ */
   --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
@@ -240,7 +243,7 @@
     width: 8.5rem;
     height: 3px;
     margin-top: 1.5rem;
-    background: linear-gradient(90deg, var(--color-minerva-red) 0%, var(--color-minerva-red) 50%, var(--color-minerva-green) 50%, var(--color-minerva-green) 100%);
+    background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-accent) 50%, var(--color-signal) 50%, var(--color-signal) 100%);
   }
 
   .rule-accent-on-deep::after {
@@ -249,7 +252,7 @@
     width: 8.5rem;
     height: 3px;
     margin-top: 1.5rem;
-    background: linear-gradient(90deg, var(--color-minerva-red) 0%, var(--color-minerva-red) 50%, var(--color-minerva-green) 50%, var(--color-minerva-green) 100%);
+    background: linear-gradient(90deg, var(--color-signal) 0%, var(--color-signal) 50%, var(--color-teal) 50%, var(--color-teal) 100%);
   }
 
   /* Hairline grid: children sit on a 1px ruled lattice with no gaps. */

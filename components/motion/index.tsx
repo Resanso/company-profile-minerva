@@ -63,12 +63,16 @@ const itemVariants: Variants = {
 export function RevealGroup({
   children,
   className,
+  as = "div",
 }: {
   children: React.ReactNode;
   className?: string;
+  /** Render as the list itself, so RevealItem as="li" children stay valid HTML. */
+  as?: "div" | "ol" | "ul";
 }) {
+  const Tag = as === "ol" ? motion.ol : as === "ul" ? motion.ul : motion.div;
   return (
-    <motion.div
+    <Tag
       className={className}
       variants={groupVariants}
       initial="hidden"
@@ -76,7 +80,7 @@ export function RevealGroup({
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
     >
       {children}
-    </motion.div>
+    </Tag>
   );
 }
 
@@ -85,9 +89,11 @@ export function RevealItem({
   className,
   as = "div",
   surface,
+  style,
 }: {
   children: React.ReactNode;
   className?: string;
+  style?: React.CSSProperties;
   /** Render as a list item when the group is an <ol>/<ul>. */
   as?: "div" | "li";
   /**
@@ -108,7 +114,7 @@ export function RevealItem({
     );
   }
   return (
-    <Tag className={className} variants={itemVariants}>
+    <Tag className={className} style={style} variants={itemVariants}>
       {children}
     </Tag>
   );

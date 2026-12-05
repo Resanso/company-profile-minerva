@@ -82,11 +82,11 @@ export function ContactForm({ t }: { t: Content["ui"]["contact"] }) {
           <div className="grid grid-cols-1 gap-1 border-b border-line py-6 sm:grid-cols-[8rem_1fr]">
             <dt className="type-eyebrow text-ink-subtle">{t.office}</dt>
             <dd className="text-ink-muted">
-              Jl. Telekomunikasi No.1, Sukapura
+              Jl. Cempaka I Blok C2 No. 10, Poris Gaga
               <br />
-              Dayeuhkolot, Kabupaten Bandung
+              Cipondoh, Kota Tangerang
               <br />
-              Jawa Barat 40257, Indonesia
+              Banten, Indonesia
             </dd>
           </div>
         </dl>

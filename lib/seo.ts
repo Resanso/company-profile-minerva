@@ -3,8 +3,8 @@ import { locales, localeNames, type Locale } from '@/lib/i18n';
 
 export const siteConfig = {
   name: 'Future Tech',
-  title: 'Future Tech — Industrial Intelligence for the Physical World',
-  description: 'Future Tech builds industrial intelligence systems that connect physical assets, industrial data, digital twins, and AI. MINERVA, its flagship platform, is the winner of the 2025 Hackathon powered by Ericsson & Qualcomm.',
+  title: 'Future Tech — Engineering intelligence into industrial operations',
+  description: 'Engineering intelligence into industrial operations. Future Tech designs, integrates and delivers systems that link equipment, people and vehicles on site to data, digital twins and analytics. MINERVA, its platform, took #1 at the Ericsson Hackathon 2025.',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://minerva-energy.com',
   author: 'Future Tech',
   keywords: [
@@ -123,10 +123,9 @@ export function getOrganizationSchema() {
     telephone: '+62-823-1287-2177',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Jl. Telekomunikasi No. 1, Terusan Buahbatu, Bojongsoang',
-      addressLocality: 'Bandung',
-      addressRegion: 'Jawa Barat',
-      postalCode: '40257',
+      streetAddress: 'Jl. Cempaka I Blok C2 No. 10, Poris Gaga, Cipondoh',
+      addressLocality: 'Kota Tangerang',
+      addressRegion: 'Banten',
       addressCountry: 'ID',
     },
     sameAs: [
@@ -134,32 +133,5 @@ export function getOrganizationSchema() {
       'https://linkedin.com/company/minerva-energy',
       'https://twitter.com/minervaenergy',
     ],
-  };
-}
-
-/**
- * Structured data for product (JSON-LD)
- */
-export function getProductSchema(product: {
-  id: number;
-  title: string;
-  oneLiner: string;
-  icon: string;
-}) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: product.title,
-    description: product.oneLiner,
-    image: `${siteConfig.url}${product.icon}`,
-    brand: {
-      '@type': 'Organization',
-      name: siteConfig.name,
-    },
-    offers: {
-      '@type': 'Offer',
-      availability: 'https://schema.org/InStock',
-      url: `${siteConfig.url}/en/product/${product.id}`,
-    },
   };
 }

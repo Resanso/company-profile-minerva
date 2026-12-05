@@ -12,7 +12,8 @@ export async function generateMetadata({ params }: LangParams) {
 
 /**
  * Hackathon 2025 article (URL kept as /portofolio for existing links).
- * Claimed results are labelled as the team's unverified claims.
+ * No results from the hackathon pitch are shown: the only figures the site
+ * may show are the IntegrateX KPI logbook results.
  */
 export default async function HackathonWinnerPage({ params }: LangParams) {
   const { lang, c } = await pageContext(params);
@@ -60,20 +61,6 @@ export default async function HackathonWinnerPage({ params }: LangParams) {
         <Reveal>
           <p className="leading-relaxed text-ink">{a.problem}</p>
         </Reveal>
-
-        {/* Claimed results — labelled as team claims, not verified figures. */}
-        <section className="mt-14">
-          <h2 className="type-title font-light">{a.claimsTitle}</h2>
-          <RevealGroup className="mt-8 border-t border-line">
-            {a.claims.map(([label, value]) => (
-              <RevealItem key={label} className="grid grid-cols-[1fr_auto] gap-6 border-b border-line py-5">
-                <span className="text-ink-muted">{label}</span>
-                <span className="font-medium text-ink-strong">{value}</span>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-          <p className="mt-5 text-sm text-ink-subtle">{a.claimsNote}</p>
-        </section>
 
         {/* Other winners */}
         <section className="mt-16">

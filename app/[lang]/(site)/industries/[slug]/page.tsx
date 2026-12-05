@@ -5,6 +5,7 @@ import { fill } from "@/lib/i18n";
 import { PageHero } from "@/components/ui/page-hero";
 import { Section, SectionHeader, Eyebrow } from "@/components/ui/section";
 import { Action } from "@/components/ui/action";
+import { MaturityBadge } from "@/components/MaturityBadge";
 import { SceneLoop } from "@/components/iso/SceneLoop";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { IndustriesSection } from "@/components/IndustriesSection";
@@ -63,7 +64,11 @@ export default async function IndustryPage({ params }: Params) {
           />
         }
       >
-        <ul className="mt-10 flex flex-wrap gap-2">
+        <div className="mt-10 flex flex-wrap items-center gap-4">
+          <MaturityBadge level={industry.status} c={c} tone="deep" />
+          <span className="text-sm text-on-deep">{industry.application}</span>
+        </div>
+        <ul className="mt-6 flex flex-wrap gap-2">
           {industry.capability.map((cap) => (
             <li key={cap} className="border border-line-on-deep px-3 py-1.5 text-xs text-on-deep-muted">
               {cap}
@@ -136,7 +141,7 @@ export default async function IndustryPage({ params }: Params) {
             <RevealGroup className="mt-8 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-3">
               {industry.useCases.map((u) => (
                 <RevealItem key={u.title} surface="bg-surface" className="p-6">
-                  <span aria-hidden className="block h-0.5 w-8 bg-accent-green" />
+                  <span aria-hidden className="block h-0.5 w-8 bg-signal" />
                   <h3 className="mt-5 text-lg">{u.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-ink-muted">{u.description}</p>
                 </RevealItem>

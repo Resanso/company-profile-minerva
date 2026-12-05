@@ -6,6 +6,8 @@ import { Section, SectionHeader, Lattice, Cell, Eyebrow } from "@/components/ui/
 import { Action } from "@/components/ui/action";
 import { ProjectCard, StageBadge } from "@/components/projects/ProjectCard";
 import { ProjectWalkthrough } from "@/components/projects/ProjectWalkthrough";
+import { ProjectRecord } from "@/components/projects/ProjectRecord";
+import { AnnotatedImage } from "@/components/AnnotatedImage";
 import { CountUp, Reveal, RevealGroup, RevealItem } from "@/components/motion";
 
 type Params = { params: Promise<{ lang: string; slug: string }> };
@@ -120,6 +122,8 @@ export default async function ProjectPage({ params }: Params) {
         </div>
       </Section>
 
+      <ProjectRecord project={project} c={c} />
+
       {/* ── Objectives ───────────────────────────────────────────── */}
       <Section tone="alt">
         <SectionHeader eyebrow={project.objectivesLabel} title={project.shortTitle} align="start" />
@@ -132,7 +136,7 @@ export default async function ProjectPage({ params }: Params) {
             {project.objectives.map((item) => (
               <RevealItem key={item.title} surface="bg-surface">
                 <Cell className="h-full">
-                  <span aria-hidden className="block h-0.5 w-8 bg-accent-green" />
+                  <span aria-hidden className="block h-0.5 w-8 bg-signal" />
                   <h3 className="mt-6 text-lg">{item.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-ink-muted">{item.description}</p>
                 </Cell>
@@ -145,9 +149,28 @@ export default async function ProjectPage({ params }: Params) {
       {/* ── How it works ─────────────────────────────────────────── */}
       <Section tone="light">
         <SectionHeader eyebrow={t.howItWorks} title={t.howItWorksTitle} align="start" />
-        <Reveal className="mt-12">
-          <ProjectWalkthrough slug={project.slug} steps={project.pipeline} label={t.howItWorks} iso={c.ui.iso} />
-        </Reveal>
+        {project.howItWorks ? (
+          <>
+            <Reveal className="mt-12">
+              <AnnotatedImage image={project.howItWorks} />
+            </Reveal>
+            <RevealGroup as="ol" className="mt-14 grid grid-cols-1 gap-x-10 md:grid-cols-2 lg:grid-cols-3">
+              {project.pipeline.map((step) => (
+                <RevealItem as="li" key={step.step} className="grid grid-cols-[3.5rem_1fr] gap-x-4 border-t border-line py-6">
+                  <span className="font-orbitron text-3xl leading-none text-accent">{step.step}</span>
+                  <div>
+                    <h3 className="text-lg text-ink-strong">{step.label}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">{step.description}</p>
+                  </div>
+                </RevealItem>
+              ))}
+            </RevealGroup>
+          </>
+        ) : (
+          <Reveal className="mt-12">
+            <ProjectWalkthrough slug={project.slug} steps={project.pipeline} label={t.howItWorks} iso={c.ui.iso} />
+          </Reveal>
+        )}
       </Section>
 
       {/* ── Solution fit ─────────────────────────────────────────── */}
@@ -208,17 +231,42 @@ export default async function ProjectPage({ params }: Params) {
               ))}
             </ul>
           </RevealItem>
-          {project.partners.length > 0 && (
+          {project.built ? (
             <RevealItem>
-              <Eyebrow>{t.partners}</Eyebrow>
+              <Eyebrow>{t.built}</Eyebrow>
               <ul className="mt-6 border-t border-line">
-                {project.partners.map((p) => (
-                  <li key={p} className="border-b border-line py-3 text-ink-strong">
-                    {p}
+                {project.built.map((b) => (
+                  <li key={b} className="border-b border-line py-3 text-sm text-ink-strong">
+                    {b}
                   </li>
                 ))}
               </ul>
+              {project.handedOver && (
+                <>
+                  <Eyebrow className="mt-10">{t.handedOver}</Eyebrow>
+                  <ul className="mt-6 border-t border-line">
+                    {project.handedOver.map((h) => (
+                      <li key={h} className="border-b border-line py-3 text-sm text-ink-strong">
+                        {h}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
             </RevealItem>
+          ) : (
+            project.partners.length > 0 && (
+              <RevealItem>
+                <Eyebrow>{t.partners}</Eyebrow>
+                <ul className="mt-6 border-t border-line">
+                  {project.partners.map((p) => (
+                    <li key={p} className="border-b border-line py-3 text-ink-strong">
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              </RevealItem>
+            )
           )}
         </RevealGroup>
 

@@ -17,10 +17,18 @@ export const news: NewsItem[] = [
   {
     date: "26 November 2026",
     category: "Project IntegrateX",
-    title: "Forklift safety PoC on Private 5G for GMF AeroAsia",
+    title: "Forklift safety PoC implemented on Ericsson Private 5G",
     description:
-      "MINERVA forklift safety monitoring — AI cameras, geofencing and real-time alerts — implemented on one forklift over Ericsson Private 5G at the Garuda Spark Innovation Hub, Biomedical Campus BSD, under the Komdigi × Garuda Spark IntegrateX program, with Future Tech as main contractor for Use Case 2.",
+      "Demo Day at Garuda Spark Innovation Hub, Biomedical Campus BSD. ARGUS, our AI camera and geofencing system, ran on one forklift over Ericsson Private 5G for GMF AeroAsia's IntegrateX Use Case 2, with Future Tech as main contractor. Every KPI group in the final logbook passed; documentation v1.0 was handed over on 30 November.",
     href: "/projects/integratex-forklift-safety",
+  },
+  {
+    date: "21 September 2026",
+    category: "Company",
+    title: "PT Teknologi Industri Futuristik registered",
+    description:
+      "The team behind MINERVA incorporates as PT Teknologi Industri Futuristik (NIB 2109260026016), headquartered in Kota Tangerang, Banten. Its first contract, as main contractor for IntegrateX Use Case 2, follows on 9 November.",
+    href: "/about#profile",
   },
   {
     date: "26 August 2026",
@@ -35,7 +43,7 @@ export const news: NewsItem[] = [
     category: "Recognition",
     title: "MINERVA wins Hackathon 2025 — Ericsson & Qualcomm",
     description:
-      "First place among 50+ teams at the hackathon organised by Ericsson and Qualcomm with Kemenperin and Komdigi.",
+      "#1 of 50+ teams at the hackathon organised by Ericsson and Qualcomm with Kemenperin and Komdigi. The team was then called “Future of Tech”.",
     href: "/portofolio",
     image: { src: "/hackathon-winner.JPG", alt: "The Future Tech team after winning Hackathon 2025" },
   },

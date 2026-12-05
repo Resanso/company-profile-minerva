@@ -162,8 +162,8 @@ export interface TechnologyTopic {
   href: string;
   /** A project (data/en/projects.ts) where this capability is in use — only when it really is. */
   projectSlug?: string;
-  /** A MINERVA capability page (data/en/products.ts id). */
-  productId: number;
+  /** The MINERVA application that carries this capability. */
+  app: "argus" | "flux";
 }
 
 export const technologyTopics: TechnologyTopic[] = [
@@ -174,7 +174,7 @@ export const technologyTopics: TechnologyTopic[] = [
     description:
       "Assets and processes represented digitally and kept synchronised with the plant — the shared reference that analytics, simulation and operators all read from.",
     href: "/technology#foundation",
-    productId: 1,
+    app: "flux",
   },
   {
     id: "industrial-ai",
@@ -183,7 +183,7 @@ export const technologyTopics: TechnologyTopic[] = [
     description:
       "Machine learning, anomaly detection and predictive analytics applied to data that is already mapped to assets and processes — so every output is attributable.",
     href: "/technology#foundation",
-    productId: 3,
+    app: "flux",
   },
   {
     id: "computer-vision",
@@ -193,7 +193,7 @@ export const technologyTopics: TechnologyTopic[] = [
       "Camera feeds analysed at the edge for operator condition, pedestrians and obstacles, with alerts raised in real time.",
     href: "/technology#applications",
     projectSlug: "integratex-forklift-safety",
-    productId: 4,
+    app: "argus",
   },
   {
     id: "connectivity",
@@ -203,7 +203,7 @@ export const technologyTopics: TechnologyTopic[] = [
       "PLCs, sensors and IoT gateways on fixed equipment; Private 5G for connectivity and network-based positioning of assets that move.",
     href: "/technology#chain",
     projectSlug: "integratex-forklift-safety",
-    productId: 1,
+    app: "argus",
   },
   {
     id: "ai-agent",
@@ -212,6 +212,6 @@ export const technologyTopics: TechnologyTopic[] = [
     description:
       "A conversational interface over operational data, so knowledge is reachable without navigating the full system.",
     href: "/minerva#architecture",
-    productId: 4,
+    app: "flux",
   },
 ];

@@ -2,7 +2,7 @@ import { pageContext, pageMetadata, type LangParams } from "@/lib/page";
 import { PageHero } from "@/components/ui/page-hero";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { ProjectCard, RecognitionCard } from "@/components/projects/ProjectCard";
-import { CapabilityMatrix } from "@/components/projects/CapabilityMatrix";
+import { MaturityTable } from "@/components/projects/MaturityTable";
 import { RevealGroup, RevealItem } from "@/components/motion";
 
 export async function generateMetadata({ params }: LangParams) {
@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: LangParams) {
 /**
  * Projects hub — the proof that the platform works outside the lab: the
  * projects and the external recognition in one row, then the capability
- * matrix.
+ * maturity table.
  */
 export default async function ProjectsPage({ params }: LangParams) {
   const { c } = await pageContext(params);
@@ -46,7 +46,7 @@ export default async function ProjectsPage({ params }: LangParams) {
       <Section id="capabilities" tone="light">
         <SectionHeader eyebrow={t.matrixEyebrow} title={t.matrixTitle} lead={t.matrixLead} align="start" />
         <div className="mt-14">
-          <CapabilityMatrix c={c} />
+          <MaturityTable c={c} />
         </div>
       </Section>
 

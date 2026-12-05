@@ -4,13 +4,14 @@ import { Link } from "@/components/ui/link";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { RevealGroup, RevealItem } from "@/components/motion";
 import { SceneLoop } from "@/components/iso/SceneLoop";
+import { MaturityBadge } from "@/components/MaturityBadge";
 import { cn } from "@/lib/utils";
 
 /**
- * Company profile page 10 — Industries & Use Cases. One platform, six
- * operating environments, each card leading with an animated scene of that
- * environment and its operational problem, then into /industries/[slug] for
- * depth. Industries where a project already runs link straight to it.
+ * Sectors (company profile Dec 2026). Five sectors, each graded honestly:
+ * proven in a project, working prototype, or target sector. A target sector
+ * must never suggest a project exists. Industries where a project already
+ * runs link straight to it.
  *
  * The whole card is clickable via a stretched title link; the "proven here"
  * link sits above it (z-10) so links never nest.
@@ -65,7 +66,8 @@ export function IndustriesSection({
                 </div>
 
                 <div className="flex flex-1 flex-col p-6 md:p-8">
-                  <h3 className="text-xl">
+                  <MaturityBadge level={industry.status} c={c} className="self-start" />
+                  <h3 className="mt-5 text-xl">
                     <Link
                       href={`/industries/${industry.slug}`}
                       className="after:absolute after:inset-0 focus-visible:outline-none"
@@ -73,6 +75,7 @@ export function IndustriesSection({
                       {industry.name}
                     </Link>
                   </h3>
+                  <p className="mt-2 text-sm font-medium text-ink-strong">{industry.application}</p>
                   <p className="mt-3 text-sm leading-relaxed text-ink-muted">{industry.problem}</p>
                   <ul className="mt-5 flex flex-wrap gap-2">
                     {industry.capability.slice(0, 3).map((cap) => (
@@ -87,9 +90,9 @@ export function IndustriesSection({
                       <Link
                         key={p.slug}
                         href={`/projects/${p.slug}`}
-                        className="relative z-10 inline-flex items-center gap-2 self-start text-sm text-accent-green transition-colors hover:text-accent-green-hover"
+                        className="relative z-10 inline-flex items-center gap-2 self-start text-sm text-accent transition-colors hover:text-accent-hover"
                       >
-                        <span aria-hidden className="h-2 w-2 bg-accent-green" />
+                        <span aria-hidden className="h-2 w-2 bg-accent" />
                         <span className="type-eyebrow">{t.proven}</span>
                         <span className="text-ink-strong">· {p.shortTitle}</span>
                       </Link>

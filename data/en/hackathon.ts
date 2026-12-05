@@ -1,7 +1,7 @@
 /**
- * Hackathon 2025 article (/portofolio). Source: kumparanTECH. The claimed
- * results are the team's own statements at the competition and are labelled
- * as unverified on the page.
+ * Hackathon 2025 article (/portofolio). Source: kumparanTECH. CONFIDENTIAL:
+ * the figures the team quoted at the competition came from the founding
+ * team's 2024 research and must never be shown or linked to MINERVA.
  */
 export const hackathonArticle = {
   metaTitle: "Future Tech wins Hackathon 2025 by Ericsson & Qualcomm",
@@ -18,14 +18,6 @@ export const hackathonArticle = {
   quoteBy: "Future Tech team representative",
   problem:
     "MINERVA addresses a major problem in Indonesian manufacturing: the sector accounts for 46% of national energy consumption, yet much of it still runs manually and inefficiently.",
-  claimsTitle: "Results claimed from the Medan implementation",
-  claims: [
-    ["Reject rate", "12% → 3%"],
-    ["Energy consumption", "−11%"],
-    ["Carbon emissions", "−41%"],
-  ] as [string, string][],
-  claimsNote:
-    "These figures are the team's claims as reported at the time of the competition and have not been independently verified.",
   othersTitle: "Other winners",
   others: [
     {

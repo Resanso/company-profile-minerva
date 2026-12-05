@@ -1,93 +1,84 @@
 /**
- * Relationship labels follow the brief's list (page 11). A logo or a name
- * must never imply a relationship that does not actually exist — pick the
- * label that matches the real arrangement.
+ * Partners and ecosystem (company profile Dec 2026, §3.8). Every logo keeps
+ * its relationship label: a logo or a name must never imply more than the
+ * real arrangement. Logos render in grayscale. IntegrateX has no logo, so its
+ * name is set as text. Logo-use permission is still to be confirmed with each
+ * organisation.
  */
-export type Relationship =
-  | "Technology partner"
-  | "Program partner"
-  | "Pilot"
-  | "PoC"
-  | "Customer"
-  | "Competition"
-  | "Recognition"
-  | "Investor";
 
 export interface Partner {
   name: string;
-  logo: string;
-  relationship: Relationship;
-  /** Relationship context shown on hover / screen readers. */
-  role: string;
-  /** Tailwind height class — wordmarks and stacked marks need different heights to look balanced. */
+  /** Omit to set the name as text (no logo available). */
+  logo?: string;
+  /** Relationship label, always shown. */
+  label: string;
+  /** Tailwind height class: stacked marks need more height than wordmarks. */
   heightClass: string;
 }
 
-export const partners: Partner[] = [
-  {
-    name: "Ericsson",
-    logo: "/partners/ericsson.png",
-    relationship: "Technology partner",
-    role: "Private 5G connectivity — Project IntegrateX",
-    heightClass: "h-12 md:h-14",
-  },
-  {
-    name: "Impactto",
-    logo: "/partners/impactto.png",
-    relationship: "Program partner",
-    role: "Program partner — Project IntegrateX",
-    heightClass: "h-6 md:h-8",
-  },
-];
+const logos = {
+  ericsson: { logo: "/partners/ericsson.svg", heightClass: "h-10" },
+  qualcomm: { logo: "/partners/qualcomm.svg", heightClass: "h-5" },
+  kemenperin: { logo: "/partners/kemenperin.svg", heightClass: "h-9" },
+  komdigi: { logo: "/partners/komdigi.svg", heightClass: "h-10" },
+  garudaspark: { logo: "/partners/garudaspark.svg", heightClass: "h-8" },
+  impactto: { logo: "/partners/impactto.png", heightClass: "h-6" },
+  gmf: { logo: "/partners/gmf.png", heightClass: "h-6" },
+};
 
-export interface EcosystemEntry {
-  name: string;
-  relationship: Relationship;
-  detail: string;
-  href?: string;
-}
+/** Logo strip (home). One entry per organisation. */
+export const partners: Partner[] = [
+  { name: "Ericsson", ...logos.ericsson, label: "Hackathon organiser · Private 5G in the PoC" },
+  { name: "Qualcomm", ...logos.qualcomm, label: "Hackathon organiser" },
+  { name: "Kemenperin", ...logos.kemenperin, label: "Hackathon organiser" },
+  { name: "Komdigi", ...logos.komdigi, label: "Hackathon organiser" },
+  { name: "Garuda Spark Innovation Hub", ...logos.garudaspark, label: "Showcase · PoC test site" },
+  { name: "IntegrateX", heightClass: "h-6", label: "Programme, Use Case 2" },
+  { name: "Impactto", ...logos.impactto, label: "Contracting party" },
+  { name: "GMF AeroAsia", ...logos.gmf, label: "Use-case owner" },
+];
 
 export interface EcosystemGroup {
   title: string;
-  entries: EcosystemEntry[];
+  detail: string;
+  href?: string;
+  partners: Partner[];
 }
 
-/** Technology Ecosystem & Recognition (page 11). */
+/** Ecosystem & recognition (/about), grouped by what actually happened. */
 export const ecosystem: EcosystemGroup[] = [
   {
-    title: "Technology ecosystem",
-    entries: partners.map((partner) => ({
-      name: partner.name,
-      relationship: partner.relationship,
-      detail: partner.role,
-    })),
+    title: "Ericsson Hackathon 2025",
+    detail: "#1 of 50+ teams, with the first version of MINERVA · 14 November 2025, Jakarta",
+    href: "/portofolio",
+    partners: [
+      { name: "Ericsson", ...logos.ericsson, label: "Organiser, Ericsson Hackathon 2025" },
+      { name: "Qualcomm", ...logos.qualcomm, label: "Organiser, Ericsson Hackathon 2025" },
+      { name: "Kemenperin", ...logos.kemenperin, label: "Organiser, Ericsson Hackathon 2025" },
+      { name: "Komdigi", ...logos.komdigi, label: "Organiser, Ericsson Hackathon 2025" },
+    ],
   },
   {
-    title: "Recognition",
-    entries: [
+    title: "Garuda Spark Innovation Hub",
+    detail: "MINERVA shown at Ericsson’s 5G Innovation Center at the hub’s launch · 26 August 2026, BSD City",
+    href: "/news#media",
+    partners: [
       {
-        name: "Hackathon 2025 — Ericsson & Qualcomm",
-        relationship: "Competition",
-        detail: "Winner with MINERVA · 14 November 2025, Jakarta",
-        href: "/portofolio",
-      },
-      {
-        name: "Ericsson 5G Innovation Center — Garuda Spark Innovation Hub",
-        relationship: "Recognition",
-        detail: "MINERVA presented as a featured solution at the hub’s launch · 26 August 2026, BSD City",
-        href: "/news#media",
+        name: "Garuda Spark Innovation Hub · Ericsson",
+        ...logos.garudaspark,
+        label: "Showcase at the 5G Innovation Center, Aug 2026; PoC test site",
       },
     ],
   },
   {
-    title: "Industrial validation",
-    entries: [
-      {
-        name: "GMF AeroAsia — Project IntegrateX",
-        relationship: "PoC",
-        detail: "Forklift safety monitoring on Ericsson Private 5G · PoC implemented 26 Nov 2026, Biomedical Campus BSD",
-        href: "/projects/integratex-forklift-safety",
-      },
+    title: "IntegrateX Use Case 2",
+    detail: "Forklift safety PoC implemented 26 November 2026, Biomedical Campus BSD",
+    href: "/projects/integratex-forklift-safety",
+    partners: [
+      { name: "IntegrateX programme", heightClass: "h-6", label: "Programme for Use Case 2" },
+      { name: "Impactto", ...logos.impactto, label: "Contracting party" },
+      { name: "GMF AeroAsia", ...logos.gmf, label: "Use-case owner, IntegrateX UC-2" },
+      { name: "Ericsson", ...logos.ericsson, label: "Private 5G network in the PoC" },
     ],
   },
 ];

@@ -13,9 +13,16 @@ const text: Record<string, NewsText> = {
   "/projects/integratex-forklift-safety": {
     date: "26 November 2026",
     category: "Project IntegrateX",
-    title: "PoC keselamatan forklift di atas Private 5G untuk GMF AeroAsia",
+    title: "PoC keselamatan forklift diimplementasikan di Ericsson Private 5G",
     description:
-      "Pemantauan keselamatan forklift MINERVA — kamera AI, geofencing, dan peringatan real-time — diimplementasikan pada satu forklift melalui Ericsson Private 5G di Garuda Spark Innovation Hub, Biomedical Campus BSD, dalam program IntegrateX Komdigi × Garuda Spark, dengan Future Tech sebagai main contractor Use Case 2.",
+      "Demo Day di Garuda Spark Innovation Hub, Biomedical Campus BSD. ARGUS, sistem kamera AI dan geofencing kami, berjalan pada satu forklift melalui Ericsson Private 5G untuk IntegrateX Use Case 2 milik GMF AeroAsia, dengan Future Tech sebagai main contractor. Semua kelompok KPI dalam logbook akhir lulus; dokumentasi v1.0 diserahkan pada 30 November.",
+  },
+  "/about#profile": {
+    date: "21 September 2026",
+    category: "Perusahaan",
+    title: "PT Teknologi Industri Futuristik resmi terdaftar",
+    description:
+      "Tim di balik MINERVA berbadan hukum sebagai PT Teknologi Industri Futuristik (NIB 2109260026016), berkantor pusat di Kota Tangerang, Banten. Kontrak pertamanya, sebagai main contractor IntegrateX Use Case 2, menyusul pada 9 November.",
   },
   "/news#media": {
     date: "26 Agustus 2026",
@@ -29,7 +36,7 @@ const text: Record<string, NewsText> = {
     category: "Pengakuan",
     title: "MINERVA juara Hackathon 2025 — Ericsson & Qualcomm",
     description:
-      "Juara pertama dari 50+ tim dalam hackathon yang diselenggarakan oleh Ericsson dan Qualcomm bersama Kemenperin dan Komdigi.",
+      "Peringkat #1 dari 50+ tim dalam hackathon yang diselenggarakan oleh Ericsson dan Qualcomm bersama Kemenperin dan Komdigi. Saat itu tim masih bernama “Future of Tech”.",
     imageAlt: "Tim Future Tech setelah menjuarai Hackathon 2025",
   },
 };

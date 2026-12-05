@@ -6,7 +6,7 @@ import { DrawLine, RevealGroup, RevealItem, Reveal } from "@/components/motion";
 
 /**
  * Company profile page 08 — Industrial Implementation. Shows the real
- * deployment architecture end to end, paired with the MINERVA dashboard — the brief is explicit that this
+ * deployment architecture end to end, paired with a photo from the IntegrateX trial — the brief is explicit that this
  * page should prove the technology exists beyond the lab. The chain draws in
  * step by step as it scrolls into view.
  */
@@ -59,9 +59,10 @@ export function ImplementationSection({ c }: { c: Content }) {
             <div className="col-span-2 aspect-[16/10] overflow-hidden bg-surface-sunken">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/compro-dashboard.gif"
-                alt="MINERVA dashboard"
+                src="/demoday/edge-unit.jpg"
+                alt={t.imageAlt}
                 className="h-full w-full object-cover"
+                loading="lazy"
               />
             </div>
             <div className="col-span-2 flex flex-col justify-center border border-line px-6 py-6">

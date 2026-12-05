@@ -52,6 +52,11 @@ const nextConfig: NextConfig = {
     return [
       { source: "/integratex", destination: "/en/projects/integratex-forklift-safety", permanent: true },
       { source: "/:lang(en|id)/integratex", destination: "/:lang/projects/integratex-forklift-safety", permanent: true },
+      // Sector list follows the Dec 2026 company profile.
+      { source: "/:lang(en|id)/industries/mining-smelting", destination: "/:lang/industries/mining-metals", permanent: true },
+      { source: "/:lang(en|id)/industries/fmcg", destination: "/:lang/industries/manufacturing", permanent: true },
+      // MINERVA capability pages were replaced by the ARGUS / FLUX sections.
+      { source: "/:lang(en|id)/product/:id", destination: "/:lang/minerva", permanent: true },
       {
         source: "/:lang(en|id)/projects/integratex-asset-tracking",
         destination: "/:lang/projects/integratex-forklift-safety",

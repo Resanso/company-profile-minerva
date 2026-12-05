@@ -38,7 +38,7 @@ function st(step: number, from: number, hl: number[] = [], alert: number[] = [])
   return "on";
 }
 
-/* ── Shared plant: metals processing floor ─────────────────────────── */
+/* ── Shared plant: a generic process floor ──────────────────────────── */
 
 type PlantStates = {
   plant: IsoState;
@@ -49,9 +49,9 @@ type PlantStates = {
   twinAlert?: boolean;
 };
 
-const FURNACE = { x: 2, y: 2, w: 4, d: 4, h: 3 };
-const CASTING = { x: 7, y: 3, w: 8, d: 1.6, h: 1.1 };
-const HOMOG = { x: 10, y: 8, w: 4, d: 3, h: 2.4 };
+const UNIT_A = { x: 2, y: 2, w: 4, d: 4, h: 3 };
+const UNIT_B = { x: 7, y: 3, w: 8, d: 1.6, h: 1.1 };
+const UNIT_C = { x: 10, y: 8, w: 4, d: 3, h: 2.4 };
 const PLC = { x: 2, y: 10, w: 1.6, d: 1, h: 3.2 };
 const EDGE = { x: 6, y: 12, w: 2, d: 1.5, h: 1.2 };
 const SENSORS: [number, number, number][] = [
@@ -68,20 +68,20 @@ function Plant({ s }: { s: PlantStates }) {
   return (
     <>
       <Zone x={0} y={0} w={20} d={18} state="on" />
-      <Box {...FURNACE} state={s.plant} />
+      <Box {...UNIT_A} state={s.plant} />
       <Box x={3.3} y={3.3} z={3} w={1.4} d={1.4} h={2} state={s.plant} />
-      <Box {...CASTING} state={s.plant} />
+      <Box {...UNIT_B} state={s.plant} />
       {[8.2, 10.4, 12.6].map((x) => (
         <Box key={x} x={x} y={3.4} z={1.1} w={1.2} d={0.8} h={0.35} state={s.plant} />
       ))}
-      <Box {...HOMOG} state={s.plant} />
+      <Box {...UNIT_C} state={s.plant} />
       <Box {...PLC} state={s.plc} />
       <Box {...EDGE} state={s.edge} />
       {SENSORS.map(sensorBox)}
       {/* Digital twin: a wireframe of the plant floating above it. */}
-      <Wire {...FURNACE} z={TWIN_Z} state={s.twinAlert ? "alert" : s.twin} />
-      <Wire {...CASTING} z={TWIN_Z} state={s.twin} />
-      <Wire {...HOMOG} z={TWIN_Z} state={s.twin} />
+      <Wire {...UNIT_A} z={TWIN_Z} state={s.twinAlert ? "alert" : s.twin} />
+      <Wire {...UNIT_B} z={TWIN_Z} state={s.twin} />
+      <Wire {...UNIT_C} z={TWIN_Z} state={s.twin} />
     </>
   );
 }
@@ -117,73 +117,32 @@ export function HeroScene({ step, t, label }: { step: number; t: IsoText; label:
       {step === 2 && (
         <>
           <Packet from={tower} to={top(EDGE)} />
-          {[FURNACE, CASTING, HOMOG].map((b, i) => (
+          {[UNIT_A, UNIT_B, UNIT_C].map((b, i) => (
             <Tag key={i} from={top(b)} to={top(EDGE)} />
           ))}
         </>
       )}
       {(step === 3 || step === 4) &&
-        [FURNACE, CASTING, HOMOG].map((b, i) => <Packet key={i} from={top(b)} to={[b.x + b.w / 2, b.y + b.d / 2, TWIN_Z]} delay={i * 0.3} />)}
-      {step === 4 && <Packet from={top(HOMOG, TWIN_Z)} to={[13.5, 15.3, 2]} />}
+        [UNIT_A, UNIT_B, UNIT_C].map((b, i) => <Packet key={i} from={top(b)} to={[b.x + b.w / 2, b.y + b.d / 2, TWIN_Z]} delay={i * 0.3} />)}
+      {step === 4 && <Packet from={top(UNIT_C, TWIN_Z)} to={[13.5, 15.3, 2]} />}
       {step === 6 && (
         <>
           <Packet from={[13.5, 15.3, 2]} to={[9.25, 16.75, 1.8]} />
-          <Packet from={[9.25, 16.75, 1.8]} to={top(FURNACE)} delay={0.8} />
+          <Packet from={[9.25, 16.75, 1.8]} to={top(UNIT_A)} delay={0.8} />
         </>
       )}
 
       <Pin x={tower[0]} y={tower[1]} z={tower[2]} text={t.connectivity} side="left" state={step === 1 ? "on" : "hidden"} />
       <Pin {...xyz(top(EDGE))} text={t.edge} state={step === 2 ? "on" : "hidden"} />
-      <Pin {...xyz(top(CASTING, TWIN_Z))} text={t.twin} state={step === 3 ? "on" : "hidden"} />
+      <Pin {...xyz(top(UNIT_B, TWIN_Z))} text={t.twin} state={step === 3 ? "on" : "hidden"} />
       <Pin x={13.5} y={15.3} z={3.2} text="MINERVA" state={step === 4 ? "on" : "hidden"} />
-      <Pin {...xyz(top(FURNACE, TWIN_Z))} text={t.anomaly} side="left" state={step === 5 ? "alert" : "hidden"} />
+      <Pin {...xyz(top(UNIT_A, TWIN_Z))} text={t.anomaly} side="left" state={step === 5 ? "alert" : "hidden"} />
       <Pin x={9.25} y={16.75} z={2} text={t.operator} side="left" state={step === 6 ? "on" : "hidden"} />
     </IsoStage>
   );
 }
 
 const xyz = ([x, y, z]: [number, number, number]) => ({ x, y, z });
-
-/* ── Metals processing scene (5-step pipeline) ──────────── */
-
-function AluminiumScene({ step, t, label }: { step: number; t: IsoText; label: string }) {
-  return (
-    <IsoStage s={11} ox={330} oy={95} label={label} className="h-full w-full">
-      <Plant
-        s={{
-          plant: st(step, 0, []),
-          plc: st(step, 0, [0]),
-          sensors: st(step, 0, [0]),
-          edge: st(step, 0, [0, 1]),
-          twin: st(step, 2, [2, 3]),
-        }}
-      />
-      <Screen x={11} y={15} w={5} h={3.2} state={st(step, 3, [3, 4])} />
-      <Person x={9} y={16.5} state={st(step, 0, [4])} />
-
-      {step === 0 && (
-        <>
-          {SENSORS.map((sp, i) => (
-            <Packet key={i} from={sp} to={top(PLC)} delay={i * 0.4} />
-          ))}
-          <Packet from={top(PLC)} to={top(EDGE)} delay={0.6} />
-        </>
-      )}
-      {step === 1 && [FURNACE, CASTING, HOMOG].map((b, i) => <Tag key={i} from={top(b)} to={top(EDGE)} />)}
-      {step === 2 &&
-        [FURNACE, CASTING, HOMOG].map((b, i) => <Packet key={i} from={top(b)} to={[b.x + b.w / 2, b.y + b.d / 2, TWIN_Z]} delay={i * 0.3} />)}
-      {step === 3 && <Packet from={top(HOMOG, TWIN_Z)} to={[13.5, 15.3, 2]} />}
-      {step === 4 && <Packet from={[13.5, 15.3, 2]} to={[9.25, 16.75, 1.8]} />}
-
-      <Pin {...xyz(top(PLC))} text={t.sensors} side="left" state={step === 0 ? "on" : "hidden"} />
-      <Pin {...xyz(top(FURNACE))} text={t.furnace} side="left" state={step === 1 ? "on" : "hidden"} />
-      <Pin {...xyz(top(CASTING))} text={t.casting} state={step === 1 ? "on" : "hidden"} />
-      <Pin {...xyz(top(CASTING, TWIN_Z))} text={t.twin} state={step === 2 ? "on" : "hidden"} />
-      <Pin x={13.5} y={15.3} z={3.2} text="MINERVA" state={step === 3 ? "on" : "hidden"} />
-      <Pin x={9.25} y={16.75} z={2} text={t.operator} side="left" state={step === 4 ? "on" : "hidden"} />
-    </IsoStage>
-  );
-}
 
 /* ── Project: IntegrateX forklift safety (6-step pipeline) ─────────── */
 
@@ -196,7 +155,7 @@ function Forklift({ x, y, state, sensors }: { x: number; y: number; state: IsoSt
       <Box x={x + 2.2} y={y + 0.1} w={0.25} d={1.2} h={2.6} state={state} />
       <Box x={x + 2.45} y={y + 0.25} z={0.1} w={1.4} d={0.2} h={0.1} state={state} />
       <Box x={x + 2.45} y={y + 0.95} z={0.1} w={1.4} d={0.2} h={0.1} state={state} />
-      {/* 5G tracker on the guard, cabin + forward cameras */}
+      {/* Edge kit on the guard, cabin + forward cameras */}
       <Box x={x + 0.6} y={y + 0.5} z={2.3} w={0.4} d={0.4} h={0.25} state={sensors} />
       <Box x={x + 1.4} y={y + 0.5} z={1.9} w={0.25} d={0.4} h={0.25} state={sensors} />
       <Box x={x + 2.2} y={y + 0.5} z={2.6} w={0.3} d={0.4} h={0.2} state={sensors} />
@@ -282,7 +241,6 @@ export const projectScenes: Record<
   string,
   (props: { step: number; t: IsoText; label: string }) => React.ReactElement
 > = {
-  "metals-processing": AluminiumScene,
   "integratex-forklift-safety": ForkliftScene,
 };
 
@@ -385,7 +343,7 @@ function ConveyorFlow({ y, z, from, to, size = 0.8 }: { y: number; z: number; fr
   );
 }
 
-const PLANT_ASSETS: BoxSpec[] = [FURNACE, CASTING, HOMOG];
+const PROCESS_UNITS: BoxSpec[] = [UNIT_A, UNIT_B, UNIT_C];
 
 /** Scene per industry slug (4 chapters each). */
 export const industryScenes: Record<
@@ -413,8 +371,8 @@ export const industryScenes: Record<
     alert: 1,
     extra: () => <ConveyorFlow y={7.7} z={0.9} from={2.4} to={13} />,
   }),
-  "mining-smelting": makeIndustryScene({
-    assets: PLANT_ASSETS,
+  "mining-metals": makeIndustryScene({
+    assets: PROCESS_UNITS,
     decor: [
       { x: 3.3, y: 3.3, z: 3, w: 1.4, d: 1.4, h: 2 },
       PLC,
@@ -468,26 +426,6 @@ export const industryScenes: Record<
     gateway: { x: 17.5, y: 13, h: 5 },
     screen: { x: 8, y: 14, w: 5, h: 3 },
     alert: 1,
-  }),
-  fmcg: makeIndustryScene({
-    assets: [
-      { x: 2, y: 3, w: 3, d: 2.4, h: 2.4 },
-      { x: 7, y: 3, w: 3, d: 2.4, h: 2.2 },
-      { x: 12, y: 3, w: 3, d: 2.4, h: 2 },
-    ],
-    decor: [
-      { x: 1, y: 7, w: 15, d: 1.2, h: 0.9 },
-      { x: 15, y: 10, w: 2, d: 2, h: 1.1 },
-    ],
-    sensors: [
-      [3.2, 3.9, 2.4],
-      [8.2, 3.9, 2.2],
-      [13.2, 3.9, 2],
-    ],
-    gateway: { x: 17.5, y: 13, h: 5 },
-    screen: { x: 6, y: 13, w: 5, h: 3 },
-    alert: 0,
-    extra: () => <ConveyorFlow y={7.25} z={0.9} from={1.4} to={15} size={0.6} />,
   }),
   "ports-logistics": makeIndustryScene({
     assets: [

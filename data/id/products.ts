@@ -1,113 +1,98 @@
 import type { Content } from "@/data/content";
-import { products as enProducts, minervaArchitecture as enArchitecture } from "@/data/en/products";
-import { localize } from "@/data/id/localize";
+import { argus as enArgus, flux as enFlux, dataPosture as enPosture } from "@/data/en/products";
 
-export const products: Content["products"] = localize(enProducts, (p) => p.id, {
-  1: {
-    title: "Dashboard Digital Twin Interaktif",
-    oneLiner:
-      "Replika visual real-time dari lantai pabrik Anda untuk kesadaran operasional yang menyeluruh.",
-    keyFeatures: [
-      "Sinkronisasi langsung dengan sensor IoT dan peralatan produksi",
-      "Visualisasi 3D interaktif atas mesin, alur kerja, dan aliran material",
-      "Pemantauan terpadu di berbagai lini produksi dan fasilitas",
-      "Simulasi skenario untuk menguji perubahan proses sebelum diterapkan",
-    ],
-    useCases: [
-      "Pemantauan lantai pabrik dan deteksi anomali secara real-time",
-      "Pengawasan operasional jarak jauh untuk manufaktur multi-lokasi",
-      "Pelatihan operator baru dengan replika lingkungan digital",
-      "Perbaikan proses secara kolaboratif melalui analisis what-if interaktif",
-    ],
-  },
-  2: {
-    title: "Optimasi & Simulasi Energi Berbasis AI",
-    oneLiner:
-      "AI agent otonom yang terus-menerus mengoptimalkan konsumsi energi di seluruh proses industri.",
-    keyFeatures: [
-      "Penyeimbangan beban cerdas di seluruh mesin dan jadwal produksi",
-      "Agent optimasi otonom yang beradaptasi dengan perubahan kondisi",
-      "Prakiraan kebutuhan energi secara prediktif untuk perencanaan sumber daya yang proaktif",
-      "Engine simulasi multi-skenario untuk mengevaluasi strategi efisiensi",
-    ],
-    useCases: [
-      "Mengurangi pemborosan energi pada operasi manufaktur dengan konsumsi tinggi",
-      "Mengoptimalkan penjadwalan mesin untuk meminimalkan biaya beban puncak",
-      "Mengidentifikasi bottleneck proses yang boros energi",
-      "Mendukung target keberlanjutan melalui pengelolaan sumber daya yang cerdas",
-    ],
-  },
-  3: {
-    title: "Analisis Prediktif & Preskriptif",
-    oneLiner:
-      "Prakiraan berbasis AI yang memprediksi kegagalan dan merekomendasikan tindakan korektif yang optimal.",
-    keyFeatures: [
-      "Sistem peringatan dini untuk degradasi peralatan dan potensi kegagalan",
-      "Prediksi penyimpangan kualitas untuk menjaga standar output yang konsisten",
-      "Rekomendasi preskriptif dengan alternatif tindakan yang diurutkan berdasarkan prioritas",
-      "Pembelajaran berkelanjutan dari pola historis dan umpan balik operasional",
-    ],
-    useCases: [
-      "Mencegah downtime tak terencana melalui predictive maintenance",
-      "Menjaga konsistensi kualitas produk di setiap batch produksi",
-      "Mengoptimalkan jadwal pemeliharaan berdasarkan kondisi aktual peralatan",
-      "Mengurangi limbah akibat cacat produk melalui intervensi proses sejak dini",
-    ],
-  },
-  4: {
-    title: "Tanya AI Agent untuk Insight Cepat",
-    oneLiner:
-      "Asisten AI berbahasa alami yang dilatih dengan data pabrik Anda untuk kecerdasan operasional seketika.",
-    keyFeatures: [
-      "Antarmuka percakapan untuk menelusuri data sensor dan metrik produksi",
-      "Analisis tren dan penjelasan anomali secara otomatis",
-      "Insight kontekstual dari pola operasional historis",
-      "Sintesis pengetahuan dari berbagai sumber data dan sistem",
-    ],
-    useCases: [
-      "Troubleshooting cepat saat terjadi masalah produksi",
-      "Mempercepat serah terima shift dengan ringkasan yang dihasilkan AI",
-      "Membekali operator dengan akses instan ke pengetahuan teknis",
-      "Mengurangi waktu yang dihabiskan untuk menavigasi antarmuka dashboard yang kompleks",
-    ],
-  },
-});
+/** Indonesian MINERVA copy. Images, maturity and annotation positions stay single-sourced in data/en. */
 
-const pillarText: Record<string, { title: string; description: string; output: string }> = {
-  "Digital Twin": {
-    title: "Digital Twin",
-    description: "Model langsung dari aset dan proses, tersinkronisasi dengan pabrik.",
-    output: "Kecerdasan Aset",
-  },
-  "Industrial AI": {
-    title: "AI Industri",
-    description: "Prediksi, deteksi anomali, dan optimasi pada data yang telah dikontekstualisasi.",
-    output: "Kecerdasan Prediktif",
-  },
-  "AI Agent": {
-    title: "AI Agent",
-    description: "Akses ke data dan insight pabrik dengan bahasa alami.",
-    output: "Kecerdasan Keputusan",
+export const minerva: Content["minerva"] = {
+  title: "MINERVA: satu lapisan intelijen operasional untuk lokasi industri.",
+  summary:
+    "MINERVA adalah platform intelijen industri yang dikembangkan oleh Future Tech. Platform ini menghubungkan aset, data operasional, digital twin dan analitik dalam satu lapisan, serta membawa aplikasi untuk masalah industri yang spesifik. Tampilan di situs ini memakai data demo.",
+  today: [
+    { label: "Platform web dengan 3D twin, peringatan dan asisten AI", maturity: "prototype" },
+    { label: "Alert centre yang dipakai di IntegrateX Use Case 2", maturity: "proven" },
+    { label: "ARGUS edge kit untuk keselamatan forklift", maturity: "proven" },
+    { label: "Modul prediktif, energi dan AI FLUX", maturity: "prototype" },
+    { label: "Backend dan integrasi dengan sistem produksi", maturity: "development" },
+  ],
+};
+
+const argusNotes = [
+  "Kamera kabin memantau pengemudi: kantuk, distraksi dan penggunaan ponsel",
+  "Speaker kabin membunyikan alarm langsung di forklift",
+  "Operator tetap memegang kendali",
+];
+
+export const argus: Content["argus"] = {
+  ...enArgus,
+  tagline: "Intelijen visual untuk operasi yang lebih aman.",
+  summary:
+    "ARGUS mengubah kamera dan positioning menjadi peringatan keselamatan real-time untuk kendaraan dan manusia. ARGUS dibangun dan diuji di IntegrateX Use Case 2.",
+  image: { ...enArgus.image, alt: "Operator di kabin forklift, dengan kamera kabin dan speaker ARGUS terlihat" },
+  tested: [
+    "Kantuk, distraksi dan penggunaan ponsel oleh pengemudi",
+    "Peringatan zona terlarang dan zona eksklusi",
+    "Alarm kabin plus alert centre",
+    "Setiap kejadian dikonfirmasi, ditangani dan dicatat",
+    "Rekaman kejadian dapat diambil kembali",
+  ],
+  inDevelopment: ["Indoor positioning untuk hangar dan pabrik", "Tampilan armada multi-kendaraan", "Jenis kendaraan tambahan"],
+  whereItFits:
+    "Forklift dan kendaraan berat di hangar, gudang, smelter, tambang dan pelabuhan, di mana pun manusia dan mesin berbagi area kerja.",
+  photo: {
+    ...enArgus.photo,
+    alt: "Operator di kabin forklift saat uji coba IntegrateX",
+    annotations: enArgus.photo.annotations.map((a, i) => ({ ...a, text: argusNotes[i] })),
   },
 };
 
-const sourceText: Record<string, string> = {
-  PLC: "PLC",
-  Sensors: "Sensor",
-  IoT: "IoT",
-  Cameras: "Kamera",
-  "5G": "5G",
+const fluxCaps = [
+  { title: "Live 3D twin", text: "Setiap unit dalam tata letak pabrik dengan status, kondisi dan pembacaan utama secara live.", alt: "Live 3D twin FLUX, data demo" },
+  { title: "Simulasi", text: "Uji pengaturan di twin sebelum mengubah lini sebenarnya, dibandingkan dengan praktik saat ini.", alt: "Mode simulasi FLUX pada twin, data demo" },
+  { title: "Verifikasi otonom", text: "Jalankan lini di twin dan cocokkan hasil simulasi dengan data sensor nyata." },
+  { title: "Predictive maintenance", text: "Skor kondisi per unit dan komponen, dengan perkiraan jadwal servis berikutnya.", alt: "Panel predictive maintenance dan analisis preskriptif FLUX, data demo" },
+  { title: "Analisis preskriptif", text: "Apa yang terjadi, mengapa, dan tindakan yang disarankan, ditulis untuk ditinjau engineer." },
+  { title: "Optimasi energi", text: "Bandingkan yield, energi per batch baik dan CO₂e dengan praktik saat ini sebelum mengubah lini. Nilai disembunyikan di sini.", alt: "Laporan simulasi FLUX dengan nilai diburamkan" },
+  { title: "Tanya agen AI", text: "Pertanyaan dalam bahasa sehari-hari dijawab dari data pabrik, dengan tindakan yang diurutkan dan dapat dijelaskan.", alt: "Ask MINERVA AI menjawab mesin mana yang perlu perhatian, data demo" },
+];
+
+const fluxNotes = [
+  "Setiap unit menampilkan pembacaan live-nya",
+  "Warna cincin menunjukkan berjalan, perawatan atau gangguan",
+  "Mode monitoring, simulasi dan otonom",
+  "Tanyakan kondisi pabrik dalam bahasa sehari-hari",
+];
+
+export const flux: Content["flux"] = {
+  ...enFlux,
+  tagline: "Intelijen proses untuk operasi logam.",
+  summary:
+    "Dalam peleburan dan pengolahan logam, penyimpangan berbiaya mahal, dan data yang dibutuhkan untuk melihatnya lebih awal tersebar di banyak sistem. FLUX menyatukan seluruh proses dalam satu live digital twin yang dipakai bersama oleh tim proses.",
+  image: { ...enFlux.image, alt: "Live 3D twin FLUX dengan data demo dan nama unit yang digeneralisasi" },
+  status: "Dalam pengembangan. Data demo dan nama unit yang digeneralisasi; tidak ada klaim angka kinerja.",
+  capabilities: enFlux.capabilities.map((cap, i) => {
+    const t = fluxCaps[i];
+    return {
+      ...cap,
+      title: t.title,
+      text: t.text,
+      ...("image" in cap && cap.image ? { image: { ...cap.image, alt: t.alt ?? cap.image.alt } } : {}),
+    };
+  }) as Content["flux"]["capabilities"],
+  twin: {
+    ...enFlux.twin,
+    alt: "Live 3D twin FLUX dengan data demo dan nama unit yang digeneralisasi",
+    annotations: enFlux.twin.annotations.map((a, i) => ({ ...a, text: fluxNotes[i] })),
+  },
 };
 
-export const minervaArchitecture: Content["minervaArchitecture"] = {
-  pillars: enArchitecture.pillars.map((pillar) => {
-    const t = pillarText[pillar.title];
-    if (!t) throw new Error(`[data/id] Missing Indonesian translation for pillar "${pillar.title}"`);
-    return { ...pillar, ...t };
-  }),
-  dataLayer: {
-    title: "Lapisan Data Industri",
-    description: "Time series, hierarki aset, dan konteks proses dalam satu model.",
-  },
-  sources: enArchitecture.sources.map((source) => sourceText[source] ?? source),
-};
+export const minervaApps: Content["minervaApps"] = [argus, flux];
+
+const posture = [
+  { title: "Read-only secara default", text: "Sistem kami membaca dari peralatan dan kamera. Tidak ada yang ditulis balik ke sistem kendali." },
+  { title: "Bekerja di edge", text: "Deteksi dan alarm tetap berjalan secara lokal di perangkat, dekat dengan aset." },
+  { title: "Lokasi data", text: "Saat ini di-hosting di cloud; opsi on-premise dapat dikonfigurasi dan divalidasi dalam pilot." },
+  { title: "Data Anda tetap milik Anda", text: "Data operasional dan hasil turunannya milik klien; Future Tech memiliki platformnya." },
+  { title: "Jujur soal sertifikasi", text: "Future Tech belum memegang sertifikasi ISO 27001 maupun IEC 62443." },
+];
+
+export const dataPosture: Content["dataPosture"] = enPosture.map((_, i) => posture[i]);

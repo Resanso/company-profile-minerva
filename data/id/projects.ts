@@ -10,6 +10,7 @@ import type { Project } from "@/data/en/projects";
 import {
   projects as enProjects,
   capabilities as enCapabilities,
+  capabilityMaturity as enCapabilityMaturity,
   hackathonRecognition as enHackathonRecognition,
 } from "@/data/en/projects";
 import { localize } from "@/data/id/localize";
@@ -45,10 +46,18 @@ type ProjectText = Pick<
   | "techStack"
   | "partners"
   | "scopeNote"
+  | "built"
+  | "handedOver"
 > & {
   imageAlt?: string;
   /** Alt texts for `gallery`, in the same order as the English source. */
   galleryAlts?: string[];
+  /** Party roles, in the same order as the English source. */
+  partyRoles?: string[];
+  /** Timeline labels and dates, in order. */
+  timeline?: { date: string; label: string }[];
+  results?: { summary: string; measured: string[]; footnote: string };
+  howItWorks?: { alt: string; notes: string[] };
 };
 
 const integrateXScopeNote =
@@ -56,82 +65,146 @@ const integrateXScopeNote =
 
 const text: Record<string, ProjectText> = {
   "integratex-forklift-safety": {
-    program: "Project IntegrateX · Ericsson Private 5G",
-    title: "Pemantauan keselamatan forklift berbasis 5G dengan kamera AI & geofencing",
-    shortTitle: "Keselamatan forklift & geofencing",
+    program: "IntegrateX Use Case 2 · Main contractor",
+    title: "Kamera AI dan geofencing untuk keselamatan forklift, di atas Ericsson Private 5G",
+    shortTitle: "Keselamatan forklift · ARGUS",
     sector: "Penerbangan & MRO",
     site: "Garuda Spark Innovation Hub, Biomedical Campus BSD · use case untuk GMF AeroAsia",
-    status: "PoC terimplementasi · 26 Nov 2026",
+    status: "PoC diimplementasikan · 26 Nov 2026",
     summary:
-      "Forklift dan orang-orang di sekitarnya dipantau secara real-time: posisi dan zona terlarang melalui Private 5G, kondisi pengemudi dan bahaya di sekitar melalui edge AI pada dua kamera, serta peringatan begitu risiko terdeteksi.",
+      "Dalam program inovasi IntegrateX, Future Tech merancang, membangun dan membuktikan sistem yang memantau pengemudi dan zona di sekitar forklift, membunyikan alarm di kabin dan mencatat setiap kejadian di alert centre MINERVA. Proof of concept berjalan pada satu forklift di Garuda Spark Innovation Hub, Biomedical Campus BSD, di atas Ericsson Private 5G.",
     highlights: [
-      { label: "Forklift terpasang", value: "1" },
-      { label: "Stream kamera AI", value: "2" },
-      { label: "Demo day PoC", value: "26 Nov" },
+      { label: "Kelompok KPI lulus (satu dengan catatan)", value: "8/8" },
+      { label: "Forklift, dengan operator sungguhan", value: "1" },
+      { label: "Kamera: kabin dan depan", value: "2" },
     ],
     facts: [
-      { label: "Tahap", value: "PoC terimplementasi · 26 Nov 2026" },
-      { label: "Lokasi PoC", value: "Garuda Spark Innovation Hub, Biomedical Campus BSD" },
-      { label: "Pemilik use case", value: "GMF AeroAsia, MRO penerbangan" },
+      { label: "Tahap", value: "PoC diimplementasikan · 26 Nov 2026" },
       { label: "Peran Future Tech", value: "Main contractor, IntegrateX Use Case 2" },
+      { label: "Pemilik use case", value: "GMF AeroAsia" },
+      { label: "Lokasi uji", value: "Garuda Spark Innovation Hub, Biomedical Campus BSD" },
+      { label: "Jaringan", value: "Ericsson Private 5G" },
       { label: "Ruang lingkup", value: "1 forklift" },
-      { label: "Konektivitas", value: "Ericsson Private 5G" },
-      { label: "Program", value: "IntegrateX Komdigi × Garuda Spark, untuk Impactto" },
+    ],
+    imageAlt: "ARGUS edge kit, speaker kabin dan kamera terpasang di forklift uji",
+    galleryAlts: [
+      "Operator di kabin, dengan kamera kabin dan speaker terlihat",
+      "Menguji deteksi kamera kabin dengan tangan",
+      "Operator memeriksa peringatan di ponsel",
+      "Edge unit dan antena di pelindung atas forklift",
+      "Kamera depan terpasang di tiang forklift",
+      "Forklift uji dan operator pada Demo Day",
+      "Layar Demo Day IntegrateX untuk GMF AeroAsia",
+      "Future Tech melakukan presentasi pada Demo Day",
     ],
     challenges: [
       {
-        title: "Visibilitas forklift yang terbatas",
-        description:
-          "Lokasi dan pergerakan forklift tidak terlihat secara berkelanjutan di seluruh area operasional, sehingga sulit memantau posisinya di dalam zona yang telah ditentukan.",
+        title: "Kendaraan bergerak di antara manusia",
+        description: "Forklift berbagi area dengan teknisi, dan situasi berisiko hanya terlihat jika kebetulan ada yang mengawasi.",
       },
       {
-        title: "Pemantauan keselamatan real-time yang terbatas",
-        description:
-          "Kondisi operator dan bahaya di sekitarnya tidak dipantau secara berkelanjutan, sehingga deteksi dini atas kantuk, distraksi, pejalan kaki, dan hambatan menjadi terbatas.",
+        title: "Kondisi pengemudi tidak terpantau",
+        description: "Kantuk, distraksi dan penggunaan ponsel di kabin tidak dipantau, sehingga tidak ada peringatan dini.",
       },
       {
-        title: "Pengawasan yang reaktif dan terfragmentasi",
-        description:
-          "Pemantauan bergantung pada observasi manual, sementara informasi operasional dan keselamatan tetap terfragmentasi, sehingga membatasi intervensi proaktif.",
+        title: "Pengawasan yang terpecah",
+        description: "Pemantauan bergantung pada observasi manual, dan kejadian keselamatan tidak tercatat dalam bentuk yang bisa ditinjau.",
       },
     ],
     objectivesLabel: "Tujuan PoC",
     objectives: [
-      { title: "Pelacakan forklift real-time", description: "Lokasi, pergerakan, dan zona operasi terlarang melalui perangkat pelacak yang terhubung 5G." },
-      { title: "Pemantauan keselamatan berbasis AI", description: "Mendeteksi kantuk, distraksi, dan perilaku berisiko, serta pejalan kaki dan hambatan." },
-      { title: "Peringatan keselamatan real-time", description: "Peringatan otomatis kepada pengemudi dan command center ketika kondisi berisiko terdeteksi." },
-      { title: "Baseline data keselamatan & dampak", description: "Data event yang terstruktur untuk dibandingkan dengan insiden historis." },
+      { title: "Memantau pengemudi", description: "Mendeteksi kantuk, distraksi dan penggunaan ponsel dari kamera kabin." },
+      { title: "Memantau zona", description: "Memberi peringatan saat forklift memasuki zona terlarang atau zona eksklusi." },
+      { title: "Peringatan di kabin dan pusat", description: "Membunyikan alarm di forklift dan menampilkannya di alert centre MINERVA." },
+      { title: "Mencatat setiap kejadian", description: "Mengonfirmasi, menangani dan merekam setiap peringatan, dengan rekaman yang dapat diambil kembali." },
     ],
     pipeline: [
-      { step: "01", label: "Tangkap", description: "Edge kit di forklift dan dua kamera (kabin dan menghadap ke depan) menangkap lokasi, kondisi pengemudi, dan lingkungan sekitar." },
-      { step: "02", label: "Hubungkan", description: "Data dari forklift yang bergerak ditransmisikan melalui Private 5G." },
-      { step: "03", label: "Tentukan posisi", description: "Positioning di perangkat menentukan lokasi dan kedekatan dengan zona terlarang." },
-      { step: "04", label: "Proses", description: "Edge AI menganalisis rekaman kamera untuk mendeteksi kantuk, distraksi, pejalan kaki, dan hambatan." },
-      { step: "05", label: "Visualisasikan", description: "MINERVA menggabungkan posisi, status, dan event keselamatan ke dalam tampilan command center." },
-      { step: "06", label: "Bertindak", description: "Peringatan dikirim ke pengemudi dan command center ketika kondisi berisiko terdeteksi." },
+      { step: "01", label: "Tangkap", description: "Kamera kabin memantau pengemudi; kamera depan memantau bahaya." },
+      { step: "02", label: "Deteksi", description: "Unit edge AI di forklift menjalankan deteksi langsung di perangkat." },
+      { step: "03", label: "Posisi", description: "Positioning di perangkat dan logika zona terlarang memeriksa lokasi forklift." },
+      { step: "04", label: "Alarm", description: "Speaker kabin membunyikan alarm secara lokal, tanpa perlu jaringan." },
+      { step: "05", label: "Hubungkan", description: "Kejadian dikirim melalui Ericsson Private 5G ke MINERVA." },
+      { step: "06", label: "Bertindak", description: "Operator mengonfirmasi, menangani dan mencatat setiap peringatan di alert centre." },
     ],
     techStack: [
+      "ARGUS edge kit",
+      "Kamera kabin & depan",
+      "Edge AI dengan alarm kabin lokal",
+      "Positioning di perangkat & logika zona",
       "Ericsson Private 5G",
-      "MINERVA Safety Edge kit",
-      "Kamera AI kabin & menghadap ke depan",
-      "Edge AI / computer vision",
-      "Geofencing & logika event",
-      "Dashboard command center MINERVA",
+      "Alert centre MINERVA",
     ],
-    partners: ["Ericsson", "Impactto", "GMF AeroAsia"],
+    partners: ["GMF AeroAsia", "Impactto", "Ericsson", "Garuda Spark Innovation Hub"],
     scopeNote: integrateXScopeNote,
+    partyRoles: [
+      "Main contractor, Use Case 2: desain, pembangunan, pengujian, dokumentasi",
+      "Pemilik use case",
+      "Mitra program IntegrateX dan pihak pengontrak",
+      "Jaringan Private 5G untuk transport data",
+      "Lokasi uji, Biomedical Campus BSD",
+    ],
+    timeline: [
+      { date: "9 Nov", label: "Perjanjian ditandatangani" },
+      { date: "19 Nov", label: "Uji Private 5G" },
+      { date: "23–25 Nov", label: "Pengujian internal" },
+      { date: "26 Nov", label: "Demo Day · PoC diimplementasikan" },
+      { date: "30 Nov", label: "Dokumentasi v1.0" },
+    ],
+    results: {
+      summary: "Kesimpulan logbook KPI akhir, IntegrateX UC-2, Garuda Spark Innovation Hub BSD, November 2026.",
+      measured: [
+        "Kesiapan jaringan",
+        "Konektivitas data posisi",
+        "Pelacakan pergerakan",
+        "Deteksi kondisi pengemudi",
+        "Peringatan diterima di kabin dan dashboard",
+        "Waktu pengiriman peringatan",
+        "Peringatan zona terlarang dan zona eksklusi",
+        "Rekaman kejadian dapat diambil kembali",
+      ],
+      footnote: "* K3 lulus dengan catatan. Angka sesuai yang tercatat di logbook akhir.",
+    },
+    built: [
+      "Kamera kabin untuk kondisi pengemudi, kamera depan untuk bahaya",
+      "Unit edge AI dengan alarm dan speaker kabin lokal",
+      "Positioning di perangkat dan logika zona terlarang",
+      "Tautan data melalui Ericsson Private 5G",
+      "Alert centre MINERVA: konfirmasi, tangani dan catat setiap kejadian",
+    ],
+    handedOver: ["Desain solusi dan teknis", "Skenario dan hasil pengujian", "Manual pengguna", "Dokumentasi teknis"],
+    howItWorks: {
+      alt: "Pelindung atas forklift uji dengan edge unit, speaker kabin dan kamera",
+      notes: [
+        "Speaker kabin: alarm lokal, tanpa perlu jaringan",
+        "Menjalankan deteksi AI di perangkat dan terhubung ke private 5G",
+        "Kamera kabin di tiang, menghadap pengemudi",
+      ],
+    },
   },
 };
 
 export const projects: Content["projects"] = enProjects.map((project) => {
   const t = text[project.slug];
   if (!t) throw new Error(`[data/id] Missing Indonesian translation for project "${project.slug}"`);
-  const { imageAlt, galleryAlts, ...fields } = t;
+  const { imageAlt, galleryAlts, partyRoles, timeline, results, howItWorks, ...fields } = t;
   return {
     ...project,
     ...fields,
     image: project.image && { ...project.image, alt: imageAlt ?? project.image.alt },
     gallery: project.gallery?.map((g, i) => ({ ...g, alt: galleryAlts?.[i] ?? g.alt })),
+    parties: project.parties?.map((p, i) => ({ ...p, role: partyRoles?.[i] ?? p.role })),
+    timeline: project.timeline?.map((m, i) => ({ ...m, ...timeline?.[i] })),
+    results: project.results && {
+      ...project.results,
+      summary: results?.summary ?? project.results.summary,
+      footnote: results?.footnote ?? project.results.footnote,
+      rows: project.results.rows.map((r, i) => ({ ...r, measured: results?.measured[i] ?? r.measured })),
+    },
+    howItWorks: project.howItWorks && {
+      ...project.howItWorks,
+      alt: howItWorks?.alt ?? project.howItWorks.alt,
+      annotations: project.howItWorks.annotations.map((a, i) => ({ ...a, text: howItWorks?.notes[i] ?? a.text })),
+    },
   };
 });
 
@@ -140,7 +213,31 @@ export const hackathonRecognition: Content["hackathonRecognition"] = {
   ...enHackathonRecognition,
   title: "Juara, Hackathon 2025 — Ericsson & Qualcomm",
   description:
-    "MINERVA meraih juara pertama dari 50+ tim dalam hackathon yang diselenggarakan oleh Ericsson dan Qualcomm bersama Kemenperin dan Komdigi.",
+    "MINERVA meraih peringkat #1 dari 50+ tim dalam hackathon yang diselenggarakan oleh Ericsson dan Qualcomm bersama Kemenperin dan Komdigi.",
   date: "14 November 2025, Jakarta",
   image: { ...enHackathonRecognition.image, alt: "Tim Future Tech setelah menjuarai Hackathon 2025" },
 };
+
+const maturityNames: Record<string, string> = {
+  "Computer vision & edge AI": "Computer vision & edge AI",
+  "Positioning & geofencing": "Positioning & geofencing",
+  "Private 5G & industrial networks": "Private 5G & jaringan industri",
+  "Equipment & process data integration": "Integrasi data peralatan & proses",
+  "Digital twin": "Digital twin",
+  "Process data model": "Model data proses",
+  "Real-time alerts & operator dashboard": "Peringatan real-time & dashboard operator",
+  "Predictive & prescriptive analytics": "Analitik prediktif & preskriptif",
+  "Energy optimisation": "Optimasi energi",
+  "AI assistant for plant data": "Asisten AI untuk data pabrik",
+  "Systems engineering, testing, documentation, handover": "Rekayasa sistem, pengujian, dokumentasi, serah terima",
+};
+
+/** Layer names (Sense, Connect…) stay in English, as in the company profile. */
+export const capabilityMaturity: Content["capabilityMaturity"] = enCapabilityMaturity.map((g) => ({
+  ...g,
+  items: g.items.map((item) => {
+    const name = maturityNames[item.name];
+    if (!name) throw new Error(`[data/id] Missing Indonesian translation for capability "${item.name}"`);
+    return { ...item, name };
+  }),
+}));

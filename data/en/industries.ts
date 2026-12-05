@@ -1,5 +1,6 @@
 /**
- * Industries (brief page 10) with depth for /industries/[slug].
+ * Industries (brief page 10) with depth for /industries/[slug]. Five sectors,
+ * graded honestly per the Dec 2026 company profile (FMCG is no longer listed).
  *
  * Industry → operational problem → MINERVA capability, per the brief. These
  * pages describe how the platform applies — they claim no deployments,
@@ -18,10 +19,20 @@ export interface IndustryApproach {
   how: string;
 }
 
+/**
+ * Honest grading (handover §3.7): "proven" = a project ran here; "prototype"
+ * = a working prototype exists for it; "target" = no project yet — the page
+ * must not suggest one exists.
+ */
+export type SectorStatus = "proven" | "prototype" | "target";
+
 export interface Industry {
   index: string;
   slug: string;
   name: string;
+  status: SectorStatus;
+  /** One-line application, as in the profile's "Where we apply" table. */
+  application: string;
   /** One-line operational problem (cards). */
   problem: string;
   capability: string[];
@@ -42,6 +53,8 @@ export const industries: Industry[] = [
     index: "01",
     slug: "manufacturing",
     name: "Manufacturing",
+    status: "target",
+    application: "Line visibility, quality deviations, energy",
     problem: "Production variance and unplanned downtime erode throughput.",
     capability: ["Production Intelligence", "Digital Twin", "Predictive Maintenance", "Process Optimization"],
     summary:
@@ -101,70 +114,74 @@ export const industries: Industry[] = [
   },
   {
     index: "02",
-    slug: "mining-smelting",
-    name: "Mining & Smelting",
-    problem: "Heavy equipment runs continuously with little room for surprises.",
-    capability: ["Asset Intelligence", "Equipment Monitoring", "Energy Optimization"],
+    slug: "mining-metals",
+    name: "Mining & metals",
+    status: "prototype",
+    application: "Process intelligence for smelting and refining (FLUX)",
+    problem: "In smelting and metals processing a deviation is expensive, and the data to see it early is spread across systems.",
+    capability: ["Digital Twin", "Predictive Maintenance", "Energy Optimization"],
     projectSlugs: [],
     summary:
-      "Smelters, casthouses and processing plants run hot, continuous and energy-intensive processes on heavy equipment. MINERVA turns equipment and process signals into a live digital twin with analytics on top, so deviations are seen before they become stoppages.",
+      "Smelters, refineries and processing plants run hot, continuous and energy-intensive processes. MINERVA FLUX, a working prototype on demo data, puts the whole process into one live digital twin that process teams share, with predictive, energy and AI modules on top.",
     challenges: [
       {
         title: "Continuous, high-stakes equipment",
-        description: "Furnaces, casting lines and homogenisers run around the clock; an unplanned stop is expensive and slow to recover from.",
+        description: "Process units run around the clock; an unplanned stop is expensive and slow to recover from.",
       },
       {
         title: "Energy intensity",
-        description: "Energy is one of the largest operating costs, but it is rarely attributed to the specific equipment and process states that drive it.",
+        description: "Energy is one of the largest operating costs, but it is rarely attributed to the specific units and process states that drive it.",
       },
       {
-        title: "Harsh, distributed sites",
-        description: "Heat, dust and distance make manual inspection hard and data acquisition uneven across the site.",
+        title: "Data in separate systems",
+        description: "Process values, lab results and shift notes live apart, so building one view takes hours of manual work.",
       },
     ],
     approach: [
       {
-        capability: "Equipment Monitoring",
-        problem: "Equipment health seen only on inspection rounds.",
-        how: "Continuous acquisition from PLCs and sensors on furnaces, casting and handling equipment.",
+        capability: "Digital Twin",
+        problem: "No shared, live view of the process.",
+        how: "Every unit placed in the plant layout with its live status, health and key readings.",
       },
       {
-        capability: "Asset Intelligence",
-        problem: "Signals without context.",
-        how: "Tags mapped to assets and process stages, so every reading belongs to a specific machine and condition.",
+        capability: "Predictive Maintenance",
+        problem: "Failures found after they happen.",
+        how: "A health score per unit and component, with the next predicted service date.",
       },
       {
         capability: "Energy Optimization",
-        problem: "Energy measured at the plant level only.",
-        how: "Consumption attributed to equipment and process states to show where efficiency work pays off.",
+        problem: "Settings changed on the real line to see what happens.",
+        how: "Compare yield, energy per good batch and CO₂e on the twin with current practice before changing the line.",
       },
     ],
-    assets: ["Furnaces", "Casting lines", "Homogenisers", "Ladle & handling equipment", "PLC cabinets", "Temperature & current sensors", "Energy meters", "Process logs"],
+    assets: ["Process units", "PLC cabinets", "Temperature & current sensors", "Energy meters", "Lab results", "Shift logs"],
     useCases: [
       {
-        title: "Casthouse digital twin",
-        description: "A live model of furnaces and casting equipment, synchronised with the plant floor.",
+        title: "Process digital twin",
+        description: "A live model of the process units, shared by the process team.",
       },
       {
-        title: "Equipment condition monitoring",
-        description: "Early indication of abnormal behaviour on critical, continuously running equipment.",
+        title: "Predictive & prescriptive maintenance",
+        description: "What happened, why, and the recommended action, written for engineers to review.",
       },
       {
-        title: "Energy attribution",
-        description: "Energy use broken down by equipment and process state to target efficiency improvements.",
+        title: "Energy optimisation",
+        description: "Test settings on the twin and compare with current practice before changing the line.",
       },
     ],
-    firstStep: "Start small: a defined group of production assets connected through existing PLCs, a digital twin of that area, and analytics on its operational history.",
+    firstStep: "Start with a discovery: one process area, one owner, one problem, and a review of historical data before anything is built.",
   },
   {
     index: "03",
     slug: "aviation-mro",
     name: "Aviation & MRO",
+    status: "proven",
+    application: "Forklift and vehicle safety in hangars (ARGUS)",
     problem: "Safety and asset visibility depend on what people can see on the floor.",
     capability: ["Asset Tracking", "Operational Intelligence", "AI-assisted Operations"],
     projectSlugs: ["integratex-forklift-safety"],
     summary:
-      "Hangars and workshops move people, ground equipment and high-value parts through tight, safety-critical spaces. MINERVA's forklift safety PoC at GMF AeroAsia, on Ericsson Private 5G, combines positioning, geofencing and AI cameras for exactly this environment.",
+      "Hangars and workshops move people, ground equipment and high-value parts through tight, safety-critical spaces. MINERVA ARGUS was proven in IntegrateX Use Case 2 for GMF AeroAsia: AI cameras, on-board positioning and restricted-zone alerts on a real forklift, over Ericsson Private 5G.",
     challenges: [
       {
         title: "Mobile equipment among people",
@@ -188,7 +205,7 @@ export const industries: Industry[] = [
       {
         capability: "Asset Tracking",
         problem: "Position of mobile equipment unknown.",
-        how: "5G network-based positioning and geofenced restricted zones, without GPS or Wi-Fi.",
+        how: "On-board positioning and restricted-zone logic, with alerts in the cabin and in the alert centre.",
       },
       {
         capability: "Operational Intelligence",
@@ -196,7 +213,7 @@ export const industries: Industry[] = [
         how: "Positions, status and safety events consolidated in a MINERVA command center with real-time alerts.",
       },
     ],
-    assets: ["Forklifts & ground equipment", "Cabin & forward-facing cameras", "5G trackers", "Private 5G network", "Edge AI compute", "Hangar & apron zones", "Maintenance records"],
+    assets: ["Forklifts & ground equipment", "Cabin & forward-facing cameras", "Private 5G network", "Edge AI compute", "Hangar & apron zones", "Maintenance records"],
     useCases: [
       {
         title: "Forklift safety monitoring",
@@ -211,12 +228,14 @@ export const industries: Industry[] = [
         description: "Live location and movement history of equipment that has no fixed home on the floor.",
       },
     ],
-    firstStep: "Start with one piece of mobile equipment in one operating area — as in the GMF AeroAsia PoC — and validate detection, positioning and alert delivery before scaling to a fleet.",
+    firstStep: "Start with one piece of mobile equipment in one operating area — as in IntegrateX Use Case 2 — and validate detection, positioning and alert delivery before scaling to a fleet.",
   },
   {
     index: "04",
     slug: "energy-utilities",
-    name: "Energy & Utilities",
+    name: "Energy & utilities",
+    status: "target",
+    application: "Asset condition monitoring and early warning",
     problem: "Equipment failure is expensive to predict without contextualised data.",
     capability: ["Equipment Monitoring", "Energy Intelligence", "Predictive Analytics"],
     summary:
@@ -271,64 +290,10 @@ export const industries: Industry[] = [
   },
   {
     index: "05",
-    slug: "fmcg",
-    name: "FMCG",
-    problem: "Fast production cycles leave little margin for quality drift.",
-    capability: ["Production Monitoring", "Asset Intelligence", "Process Optimization", "Energy Efficiency"],
-    summary:
-      "Filling, packing and palletising lines run at high speed with frequent changeovers. MINERVA gives each line a live picture of its machines and stoppages, and ties process conditions to output quality and energy use.",
-    challenges: [
-      {
-        title: "Micro-stops and changeovers",
-        description: "Short stops and slow changeovers add up to lost output that is hard to see in shift reports.",
-      },
-      {
-        title: "Quality drift at speed",
-        description: "At high line speeds, a small drift in a filler or sealer produces a lot of off-spec product quickly.",
-      },
-      {
-        title: "Utilities cost",
-        description: "Compressed air, steam, cooling and power are significant costs but rarely measured per line.",
-      },
-    ],
-    approach: [
-      {
-        capability: "Production Monitoring",
-        problem: "Stoppages invisible between reports.",
-        how: "Machine states captured continuously, so every stop and its cause is recorded.",
-      },
-      {
-        capability: "Process Optimization",
-        problem: "Drift caught at end-of-line inspection.",
-        how: "Fill, seal and temperature parameters monitored against quality outcomes in real time.",
-      },
-      {
-        capability: "Energy Efficiency",
-        problem: "Utilities measured for the whole site.",
-        how: "Utility consumption attributed to lines, machines and products.",
-      },
-    ],
-    assets: ["Fillers & sealers", "Packing machines", "Palletisers", "Conveyors", "Checkweighers & vision inspection", "Compressors & boilers", "Utility meters"],
-    useCases: [
-      {
-        title: "Line performance visibility",
-        description: "Live machine states and a record of every stop and changeover on the line.",
-      },
-      {
-        title: "In-line quality monitoring",
-        description: "Alerts when process parameters drift toward off-spec conditions, before inspection catches it.",
-      },
-      {
-        title: "Utility attribution",
-        description: "Energy and utility use per line and product to target efficiency work.",
-      },
-    ],
-    firstStep: "Start with one packing line: capture machine states and key process parameters, and validate stoppage and drift detection before rolling out across lines.",
-  },
-  {
-    index: "06",
     slug: "ports-logistics",
-    name: "Ports & Logistics",
+    name: "Ports & logistics",
+    status: "target",
+    application: "Vehicle and people safety, asset visibility",
     problem: "Equipment and asset visibility fragments across a large physical footprint.",
     capability: ["Asset Tracking", "Operational Visibility", "Equipment Intelligence", "AI-assisted Operations"],
     summary:

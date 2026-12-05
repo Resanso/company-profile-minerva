@@ -1,122 +1,139 @@
-export interface Product {
-  id: number;
-  icon: string;
-  title: string;
-  oneLiner: string;
-  keyFeatures: string[];
-  useCases: string[];
-}
-
-export const products: Product[] = [
-  {
-    id: 1,
-    icon: "/images/icon1.png",
-    title: "Interactive Digital Twin Dashboard",
-    oneLiner:
-      "Real-time visual replica of your factory floor for comprehensive operational awareness.",
-    keyFeatures: [
-      "Live synchronization with IoT sensors and production equipment",
-      "Interactive 3D visualization of machines, workflows, and material flow",
-      "Unified monitoring across multiple production lines and facilities",
-      "Scenario simulation to test process changes before deployment",
-    ],
-    useCases: [
-      "Real-time factory floor monitoring and anomaly detection",
-      "Remote operational oversight for multi-site manufacturing",
-      "Training new operators with digital environment replicas",
-      "Collaborative process improvement with interactive what-if analysis",
-    ],
-  },
-  {
-    id: 2,
-    icon: "/images/icon2.png",
-    title: "AI Energy Optimization & Simulation",
-    oneLiner:
-      "Autonomous AI agents that continuously optimize energy consumption across industrial processes.",
-    keyFeatures: [
-      "Intelligent load balancing across machines and production schedules",
-      "Autonomous optimization agents that adapt to changing conditions",
-      "Predictive energy demand forecasting for proactive resource planning",
-      "Multi-scenario simulation engine for evaluating efficiency strategies",
-    ],
-    useCases: [
-      "Reducing energy waste in high-consumption manufacturing operations",
-      "Optimizing machine scheduling to minimize peak demand charges",
-      "Identifying energy-intensive process bottlenecks",
-      "Supporting sustainability goals through intelligent resource management",
-    ],
-  },
-  {
-    id: 3,
-    icon: "/images/icon3.png",
-    title: "Predictive & Prescriptive Analysis",
-    oneLiner:
-      "AI-driven forecasting that predicts failures and prescribes optimal corrective actions.",
-    keyFeatures: [
-      "Early warning system for equipment degradation and potential failures",
-      "Quality deviation prediction to maintain consistent output standards",
-      "Prescriptive recommendations with ranked action alternatives",
-      "Continuous learning from historical patterns and operational feedback",
-    ],
-    useCases: [
-      "Preventing unplanned downtime through predictive maintenance",
-      "Maintaining product quality consistency across production batches",
-      "Optimizing maintenance schedules based on actual equipment condition",
-      "Reducing waste from defects through early process intervention",
-    ],
-  },
-  {
-    id: 4,
-    icon: "/images/icon4.png",
-    title: "Ask AI Agent for Quick Insight",
-    oneLiner:
-      "Natural language AI assistant trained on your plant data for instant operational intelligence.",
-    keyFeatures: [
-      "Conversational interface for querying sensor data and production metrics",
-      "Automated trend analysis and anomaly explanation",
-      "Contextual insights drawn from historical operational patterns",
-      "Knowledge synthesis across multiple data sources and systems",
-    ],
-    useCases: [
-      "Rapid troubleshooting during production issues",
-      "Accelerating shift handovers with AI-generated summaries",
-      "Empowering operators with instant access to technical knowledge",
-      "Reducing time spent navigating complex dashboard interfaces",
-    ],
-  },
-];
+import type { AnnotatedImage, Maturity } from "@/data/en/projects";
 
 /**
- * MINERVA platform architecture (page 06). Shows MINERVA as a platform —
- * three engines over a shared industrial data layer — not as a dashboard.
+ * MINERVA — the platform and its two applications (Company Profile Dec 2026,
+ * pages 8, 12–15).
+ *
+ * Honesty rules: ARGUS is proven in a project (IntegrateX UC-2). FLUX is in
+ * development: every FLUX capability is shown as a working prototype on demo
+ * data, and no performance figure is ever shown — energy values stay blurred.
+ * Screens are the anonymised set from the handover pack (generalised unit
+ * names). Never use fresh screenshots of the live app: it shows plant-specific
+ * names by default.
  */
-export interface ArchitecturePillar {
-  title: string;
-  description: string;
-  output: string;
+
+export const minerva = {
+  title: "MINERVA: one operational intelligence layer for industrial sites.",
+  summary:
+    "MINERVA is the industrial intelligence platform developed by Future Tech. It connects assets, operational data, digital twins and analytics in one layer, and carries applications for specific industrial problems. Screens on this site use demo data.",
+  /** "What works today", graded. */
+  today: [
+    { label: "Web platform with 3D twin, alerts and AI assistant", maturity: "prototype" },
+    { label: "Alert centre used in IntegrateX Use Case 2", maturity: "proven" },
+    { label: "ARGUS edge kit for forklift safety", maturity: "proven" },
+    { label: "FLUX predictive, energy and AI modules", maturity: "prototype" },
+    { label: "Backend and production-system integration", maturity: "development" },
+  ] satisfies { label: string; maturity: Maturity }[],
+};
+
+export interface MinervaApp {
+  id: "argus" | "flux";
+  name: string;
+  tagline: string;
+  summary: string;
+  /** Overall maturity of the application. */
+  maturity: Maturity;
+  /** Card / section image. */
+  image: { src: string; alt: string };
 }
 
-export const minervaArchitecture = {
-  pillars: [
+export const argus = {
+  id: "argus",
+  name: "ARGUS",
+  tagline: "Visual intelligence for safer operations.",
+  summary:
+    "ARGUS turns cameras and positioning into real-time safety alerts for vehicles and people. It was built and tested in IntegrateX Use Case 2.",
+  maturity: "proven",
+  image: { src: "/demoday/operator-cameras.jpg", alt: "Operator in the forklift cab, with the ARGUS cabin camera and speakers in view" },
+  tested: [
+    "Driver drowsiness, distraction and phone use",
+    "Restricted and exclusion zone alerts",
+    "Cabin alarm plus alert centre",
+    "Every event acknowledged, handled and logged",
+    "Retrievable event recordings",
+  ],
+  inDevelopment: ["Indoor positioning for hangars and plants", "Multi-vehicle fleet view", "Additional vehicle types"],
+  whereItFits:
+    "Forklifts and heavy vehicles in hangars, warehouses, smelters, mines and ports, wherever people and machines share the floor.",
+  photo: {
+    src: "/demoday/operator-cameras.jpg",
+    alt: "Operator in the forklift cab during the IntegrateX trial",
+    width: 2000,
+    height: 1125,
+    annotations: [
+      { x: 64, y: 46, px: 62, py: 62, label: "01 · Sense", text: "Cabin camera watches the driver for drowsiness, distraction and phone use" },
+      { x: 47, y: 44, px: 24, py: 66, label: "02 · Decide", text: "Cabin speakers sound the alarm on the forklift itself" },
+      { x: 28, y: 22, px: 2, py: 3, label: "03 · People", text: "The operator stays in control" },
+    ],
+  } satisfies AnnotatedImage,
+} satisfies MinervaApp & Record<string, unknown>;
+
+export const flux = {
+  id: "flux",
+  name: "FLUX",
+  tagline: "Process intelligence for metals operations.",
+  summary:
+    "In smelting and metals processing a deviation is expensive, and the data needed to see it early is spread across systems. FLUX puts the whole process into one live digital twin that process teams share.",
+  maturity: "development",
+  image: { src: "/minerva/flux-twin.webp", alt: "FLUX live 3D twin with demo data and generalised unit names" },
+  /** Must appear near the screens. */
+  status: "In development. Demo data and generalised unit names; no performance figures are claimed.",
+  capabilities: [
     {
-      title: "Digital Twin",
-      description: "Live model of assets and processes, synchronised with the plant.",
-      output: "Asset Intelligence",
+      title: "Live 3D twin",
+      text: "Every unit in the plant layout with live status, health and key readings.",
+      image: { src: "/minerva/flux-twin.webp", alt: "FLUX live 3D twin, demo data" },
     },
     {
-      title: "Industrial AI",
-      description: "Prediction, anomaly detection and optimisation on contextualised data.",
-      output: "Predictive Intelligence",
+      title: "Simulation",
+      text: "Test settings on the twin before changing the real line, compared with current practice.",
+      image: { src: "/minerva/flux-sim.webp", alt: "FLUX simulation mode on the twin, demo data" },
     },
     {
-      title: "AI Agent",
-      description: "Natural-language access to plant data and insight.",
-      output: "Decision Intelligence",
+      title: "Autonomous verification",
+      text: "Run the line on the twin and check the simulated result against real sensor data.",
     },
-  ] satisfies ArchitecturePillar[],
-  dataLayer: {
-    title: "Industrial Data Layer",
-    description: "Time series, asset hierarchy and process context in one model.",
-  },
-  sources: ["PLC", "Sensors", "IoT", "Cameras", "5G"],
-};
+    {
+      title: "Predictive maintenance",
+      text: "Health score per unit and component, with the next predicted service date.",
+      image: { src: "/minerva/flux-pm2.webp", alt: "FLUX predictive maintenance and prescriptive analysis panel, demo data" },
+    },
+    {
+      title: "Prescriptive analysis",
+      text: "What happened, why, and the recommended action, written for engineers to review.",
+    },
+    {
+      title: "Energy optimisation",
+      text: "Compare yield, energy per good batch and CO₂e with current practice before changing the line. Values are hidden here.",
+      image: { src: "/minerva/flux-energy-blur.webp", alt: "FLUX simulation report with values blurred" },
+    },
+    {
+      title: "Ask AI agents",
+      text: "Plain-language questions answered from plant data with ranked, explainable actions.",
+      image: { src: "/minerva/flux-ai.webp", alt: "Ask MINERVA AI answering which machines need attention, demo data" },
+    },
+  ],
+  twin: {
+    src: "/minerva/flux-twin.webp",
+    alt: "FLUX live 3D twin with demo data and generalised unit names",
+    width: 1294,
+    height: 786,
+    annotations: [
+      { x: 12.5, y: 37.5, px: 28, py: 6, label: "01 · Live readings", text: "Each unit shows its live readings" },
+      { x: 81, y: 72, px: 62, py: 30, label: "02 · Unit status", text: "Ring colour shows running, maintenance or trouble" },
+      { x: 44, y: 87, px: 2, py: 60, label: "03 · Modes", text: "Monitoring, simulation and autonomous mode" },
+      { x: 55, y: 94, px: 70, py: 97, label: "04 · Ask MINERVA AI", text: "Ask about the plant in plain language" },
+    ],
+  } satisfies AnnotatedImage,
+} satisfies MinervaApp & Record<string, unknown>;
+
+export const minervaApps: MinervaApp[] = [argus, flux];
+
+/** Deployment and data posture (page 12). */
+export const dataPosture = [
+  { title: "Read-only by default", text: "Our systems read from equipment and cameras. Nothing is written back to control systems." },
+  { title: "Works at the edge", text: "Detection and alarms continue locally on the device, close to the asset." },
+  { title: "Data location", text: "Cloud-hosted today; an on-premise option can be configured and validated in a pilot." },
+  { title: "Your data stays yours", text: "Operational data and derived results belong to the client; Future Tech owns the platform." },
+  { title: "Honest about certification", text: "Future Tech does not yet hold ISO 27001 or IEC 62443 certification." },
+];

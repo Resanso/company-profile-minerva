@@ -20,14 +20,6 @@ export const hackathonArticle: Content["hackathonArticle"] = {
   quoteBy: "Perwakilan Tim Future Tech",
   problem:
     "Inovasi MINERVA hadir untuk menjawab masalah besar di sektor manufaktur Indonesia, di mana 46% konsumsi energi nasional berasal dari sektor ini, namun banyak yang masih beroperasi secara manual dan tidak efisien.",
-  claimsTitle: "Hasil yang diklaim dari implementasi di Medan",
-  claims: [
-    ["Reject rate", "12% → 3%"],
-    ["Konsumsi energi", "−11%"],
-    ["Emisi karbon", "−41%"],
-  ],
-  claimsNote:
-    "Angka di atas merupakan klaim tim sebagaimana dilaporkan pada saat kompetisi, dan belum diverifikasi secara independen.",
   othersTitle: "Pemenang lainnya",
   others: [
     {

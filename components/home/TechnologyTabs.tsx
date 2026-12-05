@@ -15,13 +15,13 @@ import { cn } from "@/lib/utils";
  * is explained, where it is already running (a project), and where it lives
  * in MINERVA. Tabs follow the WAI-ARIA tabs pattern (arrow keys move focus).
  */
-export function TechnologyTabs({ c }: { c: Pick<Content, "technologyTopics" | "projects" | "products" | "ui"> }) {
+export function TechnologyTabs({ c }: { c: Pick<Content, "technologyTopics" | "projects" | "minervaApps" | "ui"> }) {
   const t = c.ui.home.technology;
   const topics = c.technologyTopics;
   const [active, setActive] = useState(0);
   const topic = topics[active];
   const project = topic.projectSlug ? c.projects.find((p) => p.slug === topic.projectSlug) : undefined;
-  const product = c.products.find((p) => p.id === topic.productId);
+  const app = c.minervaApps.find((a) => a.id === topic.app);
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     const delta = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
@@ -121,17 +121,17 @@ export function TechnologyTabs({ c }: { c: Pick<Content, "technologyTopics" | "p
                 )}
 
                 {/* Where it lives in MINERVA */}
-                {product && (
+                {app && (
                   <Link
-                    href={`/product/${product.id}`}
+                    href={`/minerva#${app.id}`}
                     className={cn(
                       "group flex flex-col bg-surface p-6 transition-colors hover:bg-surface-alt",
                       !project && "md:row-span-2",
                     )}
                   >
                     <p className="type-eyebrow text-ink-subtle">{t.relatedProduct}</p>
-                    <p className="mt-3 leading-snug text-ink-strong">{product.title}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">{product.oneLiner}</p>
+                    <p className="mt-3 font-minerva tracking-wide text-ink-strong">{app.name}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">{app.tagline}</p>
                     <span className="mt-auto flex items-center gap-2 pt-4 text-sm font-semibold text-accent">
                       {c.ui.common.learnMore}
                       <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-1" />

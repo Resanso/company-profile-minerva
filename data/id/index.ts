@@ -5,9 +5,9 @@
  */
 import type { Content } from "@/data/content";
 import { ui } from "@/data/id/ui";
-import { visionMission, team } from "@/data/id/about";
+import { visionMission, team, profile, history, values } from "@/data/id/about";
 import { partners, ecosystem } from "@/data/id/partners";
-import { products, minervaArchitecture } from "@/data/id/products";
+import { minerva, minervaApps, argus, flux, dataPosture } from "@/data/id/products";
 import {
   whoWeAre,
   industrialChallenge,
@@ -18,7 +18,7 @@ import {
 } from "@/data/id/profile";
 import { industries } from "@/data/id/industries";
 import { flowStages, foundationLayers, technologyPrinciples, technologyTopics } from "@/data/id/technology";
-import { projects, capabilities, hackathonRecognition } from "@/data/id/projects";
+import { projects, capabilities, capabilityMaturity, hackathonRecognition } from "@/data/id/projects";
 import { news } from "@/data/id/news";
 import { hackathonArticle } from "@/data/id/hackathon";
 
@@ -26,10 +26,16 @@ export const idContent: Content = {
   ui,
   visionMission,
   team,
+  profile,
+  history,
+  values,
   partners,
   ecosystem,
-  products,
-  minervaArchitecture,
+  minerva,
+  minervaApps,
+  argus,
+  flux,
+  dataPosture,
   whoWeAre,
   industrialChallenge,
   implementationStages,
@@ -43,6 +49,7 @@ export const idContent: Content = {
   technologyTopics,
   projects,
   capabilities,
+  capabilityMaturity,
   hackathonRecognition,
   news,
   hackathonArticle,

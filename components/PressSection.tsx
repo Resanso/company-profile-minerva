@@ -31,7 +31,7 @@ function PressList({ items, lang, t }: { items: PressItem[]; lang: Locale; t: Co
             <span className="leading-snug text-ink-strong group-hover:text-accent">
               {item.title}
               {item.minerva && (
-                <span className="ml-3 inline-block border border-accent-green px-1.5 py-0.5 align-middle text-[0.625rem] font-semibold uppercase tracking-wider text-accent-green">
+                <span className="ml-3 inline-block border border-signal px-1.5 py-0.5 align-middle text-[0.625rem] font-semibold uppercase tracking-wider text-signal">
                   {t.namesMinerva}
                 </span>
               )}

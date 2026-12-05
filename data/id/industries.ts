@@ -13,6 +13,7 @@ import { localize } from "@/data/id/localize";
 export const industries: Content["industries"] = localize(enIndustries, (i) => i.slug, {
   manufacturing: {
     name: "Manufaktur",
+    application: "Visibilitas lini, penyimpangan kualitas, energi",
     problem: "Variasi produksi dan downtime tak terencana menggerus throughput.",
     capability: ["Kecerdasan Produksi", "Digital Twin", "Predictive Maintenance", "Optimasi Proses"],
     summary:
@@ -84,79 +85,68 @@ export const industries: Content["industries"] = localize(enIndustries, (i) => i
     firstStep:
       "Mulai dengan satu lini produksi: hubungkan PLC-nya dan beberapa sensor kondisi, bangun digital twin-nya, lalu validasi satu use case prediktif sebelum memperluas cakupan.",
   },
-  "mining-smelting": {
-    name: "Pertambangan & Smelter",
-    problem: "Alat berat beroperasi terus-menerus dengan sedikit ruang untuk kejutan.",
-    capability: ["Kecerdasan Aset", "Pemantauan Peralatan", "Optimasi Energi"],
+  "mining-metals": {
+    name: "Pertambangan & logam",
+    application: "Intelijen proses untuk peleburan dan pemurnian (FLUX)",
+    problem: "Dalam peleburan dan pengolahan logam, penyimpangan berbiaya mahal, dan data untuk melihatnya lebih awal tersebar di banyak sistem.",
+    capability: ["Digital Twin", "Predictive Maintenance", "Optimasi Energi"],
     summary:
-      "Smelter, casthouse, dan pabrik pengolahan menjalankan proses bersuhu tinggi, berkelanjutan, dan padat energi dengan peralatan berat. MINERVA mengubah sinyal peralatan dan proses menjadi digital twin langsung dengan analitik di atasnya, sehingga penyimpangan terlihat sebelum menjadi henti operasi.",
+      "Smelter, refinery dan pabrik pengolahan menjalankan proses bersuhu tinggi, berkelanjutan dan padat energi. MINERVA FLUX, prototipe berfungsi dengan data demo, menyatukan seluruh proses dalam satu live digital twin yang dipakai bersama tim proses, dengan modul prediktif, energi dan AI di atasnya.",
     challenges: [
       {
         title: "Peralatan berkelanjutan berisiko tinggi",
-        description:
-          "Tungku, lini pengecoran, dan homogenizer beroperasi sepanjang waktu; penghentian tak terencana berbiaya tinggi dan lambat dipulihkan.",
+        description: "Unit proses beroperasi sepanjang waktu; henti operasi tak terencana mahal dan lambat dipulihkan.",
       },
       {
         title: "Intensitas energi",
-        description:
-          "Energi merupakan salah satu biaya operasional terbesar, tetapi jarang dikaitkan dengan peralatan dan kondisi proses spesifik yang menggerakkannya.",
+        description: "Energi adalah salah satu biaya operasional terbesar, tetapi jarang diatribusikan ke unit dan kondisi proses yang menyebabkannya.",
       },
       {
-        title: "Lokasi yang keras dan tersebar",
-        description:
-          "Panas, debu, dan jarak membuat inspeksi manual sulit dan akuisisi data tidak merata di seluruh lokasi.",
+        title: "Data di sistem yang terpisah",
+        description: "Nilai proses, hasil lab dan catatan shift tersimpan terpisah, sehingga menyusun satu tampilan butuh berjam-jam kerja manual.",
       },
     ],
     approach: [
       {
-        capability: "Pemantauan Peralatan",
-        problem: "Kesehatan peralatan hanya terlihat saat inspeksi rutin.",
-        how: "Akuisisi berkelanjutan dari PLC dan sensor pada tungku, peralatan pengecoran, dan peralatan penanganan material.",
+        capability: "Digital Twin",
+        problem: "Tidak ada tampilan proses bersama yang live.",
+        how: "Setiap unit ditempatkan dalam tata letak pabrik dengan status, kondisi dan pembacaan utama secara live.",
       },
       {
-        capability: "Kecerdasan Aset",
-        problem: "Sinyal tanpa konteks.",
-        how: "Tag dipetakan ke aset dan tahapan proses, sehingga setiap pembacaan terkait dengan mesin dan kondisi tertentu.",
+        capability: "Predictive Maintenance",
+        problem: "Kegagalan baru diketahui setelah terjadi.",
+        how: "Skor kondisi per unit dan komponen, dengan perkiraan jadwal servis berikutnya.",
       },
       {
         capability: "Optimasi Energi",
-        problem: "Energi hanya diukur di tingkat pabrik.",
-        how: "Konsumsi dikaitkan dengan peralatan dan kondisi proses untuk menunjukkan di mana upaya efisiensi memberikan hasil.",
+        problem: "Pengaturan diubah di lini nyata hanya untuk melihat hasilnya.",
+        how: "Bandingkan yield, energi per batch baik dan CO₂e di twin dengan praktik saat ini sebelum mengubah lini.",
       },
     ],
-    assets: [
-      "Tungku",
-      "Lini pengecoran",
-      "Homogenizer",
-      "Ladle & peralatan penanganan",
-      "Panel PLC",
-      "Sensor suhu & arus",
-      "Meter energi",
-      "Log proses",
-    ],
+    assets: ["Unit proses", "Panel PLC", "Sensor suhu & arus", "Meter energi", "Hasil lab", "Log shift"],
     useCases: [
       {
-        title: "Digital twin casthouse",
-        description: "Model langsung dari tungku dan peralatan pengecoran, yang tersinkronisasi dengan lantai pabrik.",
+        title: "Digital twin proses",
+        description: "Model live dari unit-unit proses, dipakai bersama oleh tim proses.",
       },
       {
-        title: "Pemantauan kondisi peralatan",
-        description: "Indikasi dini perilaku abnormal pada peralatan kritis yang beroperasi terus-menerus.",
+        title: "Predictive & prescriptive maintenance",
+        description: "Apa yang terjadi, mengapa, dan tindakan yang disarankan, ditulis untuk ditinjau engineer.",
       },
       {
-        title: "Atribusi energi",
-        description: "Penggunaan energi dirinci per peralatan dan kondisi proses untuk menargetkan peningkatan efisiensi.",
+        title: "Optimasi energi",
+        description: "Uji pengaturan di twin dan bandingkan dengan praktik saat ini sebelum mengubah lini.",
       },
     ],
-    firstStep:
-      "Mulai dari skala kecil: sekelompok aset produksi yang ditentukan, terhubung melalui PLC yang sudah ada, digital twin dari area tersebut, dan analitik atas riwayat operasionalnya.",
+    firstStep: "Mulai dengan discovery: satu area proses, satu pemilik, satu masalah, dan tinjauan data historis sebelum apa pun dibangun.",
   },
   "aviation-mro": {
     name: "Penerbangan & MRO",
+    application: "Keselamatan forklift dan kendaraan di hangar (ARGUS)",
     problem: "Keselamatan dan visibilitas aset bergantung pada apa yang dapat dilihat orang di lantai operasional.",
     capability: ["Pelacakan Aset", "Kecerdasan Operasional", "Operasi Berbantuan AI"],
     summary:
-      "Hangar dan workshop memindahkan orang, peralatan darat, dan suku cadang bernilai tinggi melalui ruang yang sempit dan kritis bagi keselamatan. PoC keselamatan forklift MINERVA di GMF AeroAsia, di atas Ericsson Private 5G, menggabungkan positioning, geofencing, dan kamera AI untuk lingkungan seperti ini.",
+      "Hangar dan workshop memindahkan orang, peralatan darat, dan suku cadang bernilai tinggi melalui ruang yang sempit dan kritis bagi keselamatan. MINERVA ARGUS telah terbukti di IntegrateX Use Case 2 untuk GMF AeroAsia: kamera AI, positioning di perangkat dan peringatan zona terlarang pada forklift sungguhan, di atas Ericsson Private 5G.",
     challenges: [
       {
         title: "Peralatan bergerak di antara orang",
@@ -183,7 +173,7 @@ export const industries: Content["industries"] = localize(enIndustries, (i) => i
       {
         capability: "Pelacakan Aset",
         problem: "Posisi peralatan bergerak tidak diketahui.",
-        how: "Positioning berbasis jaringan 5G dan zona terlarang dengan geofencing, tanpa GPS atau Wi-Fi.",
+        how: "Positioning di perangkat dan logika zona terlarang, dengan peringatan di kabin dan di alert centre.",
       },
       {
         capability: "Kecerdasan Operasional",
@@ -194,7 +184,6 @@ export const industries: Content["industries"] = localize(enIndustries, (i) => i
     assets: [
       "Forklift & peralatan darat",
       "Kamera kabin & kamera depan",
-      "Pelacak 5G",
       "Jaringan Private 5G",
       "Komputasi edge AI",
       "Zona hangar & apron",
@@ -216,10 +205,11 @@ export const industries: Content["industries"] = localize(enIndustries, (i) => i
       },
     ],
     firstStep:
-      "Mulai dengan satu unit peralatan bergerak di satu area operasional — seperti pada PoC GMF AeroAsia — dan validasi deteksi, positioning, serta pengiriman peringatan sebelum diperluas ke satu armada.",
+      "Mulai dengan satu unit peralatan bergerak di satu area operasional — seperti pada IntegrateX Use Case 2 — dan validasi deteksi, positioning, serta pengiriman peringatan sebelum diperluas ke satu armada.",
   },
   "energy-utilities": {
-    name: "Energi & Utilitas",
+    name: "Energi & utilitas",
+    application: "Pemantauan kondisi aset dan peringatan dini",
     problem: "Tanpa data yang terkontekstualisasi, memprediksi kegagalan peralatan membutuhkan biaya besar.",
     capability: ["Pemantauan Peralatan", "Kecerdasan Energi", "Analitik Prediktif"],
     summary:
@@ -285,75 +275,9 @@ export const industries: Content["industries"] = localize(enIndustries, (i) => i
     firstStep:
       "Mulai dengan satu gardu induk atau area pembangkit: hubungkan pemantauan yang sudah ada, bangun digital twin-nya, dan validasi model kondisi pada aset paling kritisnya.",
   },
-  fmcg: {
-    name: "FMCG",
-    problem: "Siklus produksi yang cepat menyisakan sedikit margin untuk penyimpangan kualitas.",
-    capability: ["Pemantauan Produksi", "Kecerdasan Aset", "Optimasi Proses", "Efisiensi Energi"],
-    summary:
-      "Lini pengisian, pengemasan, dan paletisasi berjalan dengan kecepatan tinggi dan pergantian produk yang sering. MINERVA memberikan setiap lini gambaran langsung tentang mesin dan penghentiannya, serta mengaitkan kondisi proses dengan kualitas output dan penggunaan energi.",
-    challenges: [
-      {
-        title: "Micro-stop dan changeover",
-        description:
-          "Penghentian singkat dan changeover yang lambat terakumulasi menjadi output yang hilang dan sulit terlihat di laporan shift.",
-      },
-      {
-        title: "Penyimpangan kualitas pada kecepatan tinggi",
-        description:
-          "Pada kecepatan lini yang tinggi, penyimpangan kecil pada filler atau sealer dengan cepat menghasilkan banyak produk yang tidak sesuai spesifikasi.",
-      },
-      {
-        title: "Biaya utilitas",
-        description:
-          "Udara bertekanan, uap, pendinginan, dan listrik merupakan biaya yang signifikan tetapi jarang diukur per lini.",
-      },
-    ],
-    approach: [
-      {
-        capability: "Pemantauan Produksi",
-        problem: "Penghentian tidak terlihat di antara laporan.",
-        how: "Status mesin ditangkap secara berkelanjutan, sehingga setiap penghentian beserta penyebabnya tercatat.",
-      },
-      {
-        capability: "Optimasi Proses",
-        problem: "Penyimpangan baru tertangkap saat inspeksi di akhir lini.",
-        how: "Parameter pengisian, penyegelan, dan suhu dipantau terhadap hasil kualitas secara real-time.",
-      },
-      {
-        capability: "Efisiensi Energi",
-        problem: "Utilitas diukur untuk seluruh lokasi.",
-        how: "Konsumsi utilitas diatribusikan ke lini, mesin, dan produk.",
-      },
-    ],
-    assets: [
-      "Filler & sealer",
-      "Mesin pengemasan",
-      "Palletizer",
-      "Konveyor",
-      "Checkweigher & inspeksi visual",
-      "Kompresor & boiler",
-      "Meter utilitas",
-    ],
-    useCases: [
-      {
-        title: "Visibilitas kinerja lini",
-        description: "Status mesin secara langsung dan catatan setiap penghentian dan changeover di lini produksi.",
-      },
-      {
-        title: "Pemantauan kualitas in-line",
-        description:
-          "Peringatan ketika parameter proses bergeser menuju kondisi di luar spesifikasi, sebelum tertangkap saat inspeksi.",
-      },
-      {
-        title: "Atribusi utilitas",
-        description: "Penggunaan energi dan utilitas per lini dan produk untuk menargetkan upaya efisiensi.",
-      },
-    ],
-    firstStep:
-      "Mulai dengan satu lini pengemasan: tangkap status mesin dan parameter proses utama, lalu validasi deteksi penghentian dan penyimpangan sebelum diterapkan di seluruh lini.",
-  },
   "ports-logistics": {
-    name: "Pelabuhan & Logistik",
+    name: "Pelabuhan & logistik",
+    application: "Keselamatan kendaraan dan manusia, visibilitas aset",
     problem: "Visibilitas peralatan dan aset terpecah di area fisik yang luas.",
     capability: ["Pelacakan Aset", "Visibilitas Operasional", "Kecerdasan Peralatan", "Operasi Berbantuan AI"],
     summary:
