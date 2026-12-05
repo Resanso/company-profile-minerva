@@ -135,6 +135,8 @@ export interface Project {
   handedOver?: string[];
   /** Short silent field clip shown beside the project record. */
   video?: { src: string; webm?: string; poster: string };
+  /** Project film (English text burned in, music only), shown after the proof points. `subtitlesId` translates the on-screen text for /id. */
+  film?: { src: string; poster: string; subtitlesId: string };
   /** How it works, shown on a real photo. */
   howItWorks?: AnnotatedImage;
 }
@@ -220,6 +222,11 @@ export const projects: Project[] = [
     partners: ["GMF AeroAsia", "Impactto", "Ericsson", "Garuda Spark Innovation Hub"],
     scopeNote: integrateXScopeNote,
     video: { src: "/video/argus-kit.mp4", webm: "/video/argus-kit.webm", poster: "/video/argus-kit.jpg" },
+    film: {
+      src: "/video/integratex-film.mp4",
+      poster: "/video/integratex-film.jpg",
+      subtitlesId: "/video/integratex-film.id.vtt",
+    },
     parties: [
       { name: "GMF AeroAsia", role: "Use-case owner", logo: "/partners/gmf.png" },
       { name: "Impactto", role: "IntegrateX programme partner and contracting party", logo: "/partners/impactto.png" },

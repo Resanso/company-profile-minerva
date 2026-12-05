@@ -7,6 +7,7 @@ import { Action } from "@/components/ui/action";
 import { ProjectCard, StageBadge } from "@/components/projects/ProjectCard";
 import { ProjectWalkthrough } from "@/components/projects/ProjectWalkthrough";
 import { ProjectRecord } from "@/components/projects/ProjectRecord";
+import { ProjectFilm } from "@/components/projects/ProjectFilm";
 import { AnnotatedImage } from "@/components/AnnotatedImage";
 import { CountUp, Reveal, RevealGroup, RevealItem } from "@/components/motion";
 
@@ -91,6 +92,8 @@ export default async function ProjectPage({ params }: Params) {
           ))}
         </RevealGroup>
       </section>
+
+      {project.film && <ProjectFilm film={project.film} c={c} lang={lang} />}
 
       {/* ── Facts + challenge ────────────────────────────────────── */}
       <Section tone="light">
