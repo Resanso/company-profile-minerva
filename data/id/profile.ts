@@ -99,7 +99,7 @@ export const whyFutureTech: Content["whyFutureTech"] = localize(enWhyFutureTech,
   },
   "03": {
     title: "Satu tim, dari sensor hingga keputusan",
-    description: "Engineer yang sama merancang, membangun, menguji dan mendokumentasikan setiap lapisan, seperti di IntegrateX.",
+    description: "Engineer yang sama merancang, membangun, menguji dan mendokumentasikan setiap lapisan, sehingga tidak ada yang hilang di antara tim.",
   },
   "04": {
     title: "Bukti sebelum skala",

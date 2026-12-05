@@ -125,7 +125,7 @@ export const whyFutureTech = [
     index: "03",
     title: "One team, sensor to decision",
     description:
-      "The same engineers design, build, test and document every layer, as they did in IntegrateX.",
+      "The same engineers design, build, test and document every layer, so nothing gets lost between teams.",
   },
   {
     index: "04",
