@@ -4,7 +4,7 @@ import { MinervaMark } from "@/components/brand/MinervaMark";
 import { Action } from "@/components/ui/action";
 import { Link } from "@/components/ui/link";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion";
-import { ArgusLoop, FluxLoop } from "@/components/minerva/AppLoops";
+import { AppScreens } from "@/components/minerva/AppScreens";
 
 /**
  * MINERVA statement plus its two applications (company profile p.12–15).
@@ -14,9 +14,8 @@ import { ArgusLoop, FluxLoop } from "@/components/minerva/AppLoops";
  *   full      — /minerva hero: same statement; the panels jump to the
  *               application sections further down the page
  *
- * White ("Industrial Editorial"); each application opens with an
- * illustrative motion panel (AppLoops). FLUX always carries its status line
- * next to its screen.
+ * White ("Industrial Editorial"); each application opens with its real
+ * screens (AppScreens). FLUX always carries its status line next to them.
  */
 export function MinervaFlagshipSection({
   c,
@@ -33,9 +32,8 @@ export function MinervaFlagshipSection({
       <div className="mx-auto w-full max-w-7xl px-6 lg:px-10">
         <Reveal>
           <p className="type-eyebrow text-accent">{t.eyebrow}</p>
-          <div className="mt-6 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div className="mt-6">
             <MinervaMark size="lg" showTagline />
-            <p className="max-w-sm text-sm leading-relaxed text-ink-muted">{t.aside}</p>
           </div>
           {full ? (
             <h1 className="type-display mt-12 max-w-4xl text-ink-strong">{c.minerva.title}</h1>
@@ -49,8 +47,8 @@ export function MinervaFlagshipSection({
         <RevealGroup className="mt-6 grid grid-cols-1 gap-10 md:grid-cols-2">
           {c.minervaApps.map((app) => (
             <RevealItem key={app.id}>
-              {/* Motion panel sits outside the link: its chapter strip is clickable. */}
-              {app.id === "argus" ? <ArgusLoop t={t.argusDemo} /> : <FluxLoop t={t.fluxDemo} />}
+              {/* Screens sit outside the link: their progress strip is clickable. */}
+              <AppScreens app={app.id === "argus" ? "argus" : "flux"} {...(app.id === "argus" ? t.argusDemo : t.fluxDemo)} />
               {app.id === "flux" && <p className="mt-3 text-xs leading-relaxed text-ink-muted">{c.flux.status}</p>}
               <Link href={`/minerva#${app.id}`} className="group block">
                 <p className="mt-6 font-minerva text-2xl tracking-wide text-ink-strong">{app.name}</p>

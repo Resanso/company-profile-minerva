@@ -77,7 +77,7 @@ export const flux = {
   maturity: "development",
   image: { src: "/minerva/flux-twin.webp", alt: "FLUX live 3D twin with demo data and generalised unit names" },
   /** Must appear near the screens. */
-  status: "In development. Demo data and generalised unit names; no performance figures are claimed.",
+  status: "Screens shown with sample data and generalised unit names. FLUX is open for pilot projects.",
   capabilities: [
     {
       title: "Live 3D twin",

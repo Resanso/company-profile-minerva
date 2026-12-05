@@ -68,7 +68,7 @@ export const flux: Content["flux"] = {
   summary:
     "Dalam peleburan dan pengolahan logam, penyimpangan berbiaya mahal, dan data yang dibutuhkan untuk melihatnya lebih awal tersebar di banyak sistem. FLUX menyatukan seluruh proses dalam satu live digital twin yang dipakai bersama oleh tim proses.",
   image: { ...enFlux.image, alt: "Live 3D twin FLUX dengan data demo dan nama unit yang digeneralisasi" },
-  status: "Dalam pengembangan. Data demo dan nama unit yang digeneralisasi; tidak ada klaim angka kinerja.",
+  status: "Tampilan memakai data contoh dan nama unit yang digeneralisasi. FLUX terbuka untuk proyek pilot.",
   capabilities: enFlux.capabilities.map((cap, i) => {
     const t = fluxCaps[i];
     return {
