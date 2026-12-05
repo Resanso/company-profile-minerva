@@ -84,6 +84,7 @@ export const industries: Content["industries"] = localize(enIndustries, (i) => i
     ],
     firstStep:
       "Mulai dengan satu lini produksi: hubungkan PLC-nya dan beberapa sensor kondisi, bangun digital twin-nya, lalu validasi satu use case prediktif sebelum memperluas cakupan.",
+    scene: ["Mesin dan konveyor dalam satu lini", "Data PLC dan sensor sampai ke edge", "Lini dicerminkan di twin MINERVA", "Penyimpangan pada satu mesin ditandai sebelum menjadi scrap"],
   },
   "mining-metals": {
     name: "Pertambangan & logam",
@@ -139,6 +140,7 @@ export const industries: Content["industries"] = localize(enIndustries, (i) => i
       },
     ],
     firstStep: "Mulai dengan discovery: satu area proses, satu pemilik, satu masalah, dan tinjauan data historis sebelum apa pun dibangun.",
+    scene: ["Unit proses di lantai pabrik", "Pembacaan unit dikumpulkan di edge", "Setiap unit tampil live di twin FLUX", "Kondisi satu unit menurun dan FLUX menandainya"],
   },
   "aviation-mro": {
     name: "Penerbangan & MRO",
@@ -206,6 +208,7 @@ export const industries: Content["industries"] = localize(enIndustries, (i) => i
     ],
     firstStep:
       "Mulai dengan satu unit peralatan bergerak di satu area operasional — seperti pada IntegrateX Use Case 2 — dan validasi deteksi, positioning, serta pengiriman peringatan sebelum diperluas ke satu armada.",
+    scene: ["Forklift bekerja di dekat zona terlarang", "ARGUS edge kit di forklift, terhubung lewat Private 5G", "Posisi dan kejadian di alert centre", "Masuk zona: alarm kabin dan peringatan tercatat"],
   },
   "energy-utilities": {
     name: "Energi & utilitas",
@@ -274,6 +277,76 @@ export const industries: Content["industries"] = localize(enIndustries, (i) => i
     ],
     firstStep:
       "Mulai dengan satu gardu induk atau area pembangkit: hubungkan pemantauan yang sudah ada, bangun digital twin-nya, dan validasi model kondisi pada aset paling kritisnya.",
+    scene: ["Trafo, switchgear dan feeder", "Sensor kondisi terhubung ke edge", "Aset dicerminkan di twin", "Beban naik pada satu trafo ditandai lebih awal"],
+  },
+  fmcg: {
+    name: "FMCG",
+    application: "Penghentian lini, kualitas in-line, utilitas",
+    problem: "Siklus produksi yang cepat menyisakan sedikit margin untuk penyimpangan kualitas.",
+    capability: ["Pemantauan Produksi", "Kecerdasan Aset", "Optimasi Proses", "Efisiensi Energi"],
+    summary:
+      "Lini pengisian, pengemasan, dan paletisasi berjalan dengan kecepatan tinggi dan pergantian produk yang sering. MINERVA memberikan setiap lini gambaran langsung tentang mesin dan penghentiannya, serta mengaitkan kondisi proses dengan kualitas output dan penggunaan energi.",
+    challenges: [
+      {
+        title: "Micro-stop dan changeover",
+        description:
+          "Penghentian singkat dan changeover yang lambat terakumulasi menjadi output yang hilang dan sulit terlihat di laporan shift.",
+      },
+      {
+        title: "Penyimpangan kualitas pada kecepatan tinggi",
+        description:
+          "Pada kecepatan lini yang tinggi, penyimpangan kecil pada filler atau sealer dengan cepat menghasilkan banyak produk yang tidak sesuai spesifikasi.",
+      },
+      {
+        title: "Biaya utilitas",
+        description:
+          "Udara bertekanan, uap, pendinginan, dan listrik merupakan biaya yang signifikan tetapi jarang diukur per lini.",
+      },
+    ],
+    approach: [
+      {
+        capability: "Pemantauan Produksi",
+        problem: "Penghentian tidak terlihat di antara laporan.",
+        how: "Status mesin ditangkap secara berkelanjutan, sehingga setiap penghentian beserta penyebabnya tercatat.",
+      },
+      {
+        capability: "Optimasi Proses",
+        problem: "Penyimpangan baru tertangkap saat inspeksi di akhir lini.",
+        how: "Parameter pengisian, penyegelan, dan suhu dipantau terhadap hasil kualitas secara real-time.",
+      },
+      {
+        capability: "Efisiensi Energi",
+        problem: "Utilitas diukur untuk seluruh lokasi.",
+        how: "Konsumsi utilitas diatribusikan ke lini, mesin, dan produk.",
+      },
+    ],
+    assets: [
+      "Filler & sealer",
+      "Mesin pengemasan",
+      "Palletizer",
+      "Konveyor",
+      "Checkweigher & inspeksi visual",
+      "Kompresor & boiler",
+      "Meter utilitas",
+    ],
+    useCases: [
+      {
+        title: "Visibilitas kinerja lini",
+        description: "Status mesin secara langsung dan catatan setiap penghentian dan changeover di lini produksi.",
+      },
+      {
+        title: "Pemantauan kualitas in-line",
+        description:
+          "Peringatan ketika parameter proses bergeser menuju kondisi di luar spesifikasi, sebelum tertangkap saat inspeksi.",
+      },
+      {
+        title: "Atribusi utilitas",
+        description: "Penggunaan energi dan utilitas per lini dan produk untuk menargetkan upaya efisiensi.",
+      },
+    ],
+    firstStep:
+      "Mulai dengan satu lini pengemasan: tangkap status mesin dan parameter proses utama, lalu validasi deteksi penghentian dan penyimpangan sebelum diterapkan di seluruh lini.",
+    scene: ["Pengisian, pengemasan dan konveyor", "Status mesin ditangkap terus-menerus", "Lini dicerminkan di twin", "Filler yang bergeser ke luar spesifikasi ditandai"],
   },
   "ports-logistics": {
     name: "Pelabuhan & logistik",
@@ -340,5 +413,6 @@ export const industries: Content["industries"] = localize(enIndustries, (i) => i
     ],
     firstStep:
       "Mulai dengan satu jenis peralatan di satu area — pola yang sama dengan PoC forklift — lalu perluas logika positioning dan keselamatan seiring terbuktinya hasil.",
+    scene: ["Tumpukan kontainer, crane dan truk yard", "Posisi peralatan lewat jaringan", "Satu gambaran operasional area yard", "Peringatan kondisi pada satu truk yard"],
   },
 });

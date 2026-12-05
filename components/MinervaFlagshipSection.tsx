@@ -5,6 +5,7 @@ import { MaturityBadge } from "@/components/MaturityBadge";
 import { Action } from "@/components/ui/action";
 import { Link } from "@/components/ui/link";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion";
+import { ArgusLoop, FluxLoop } from "@/components/minerva/AppLoops";
 
 /**
  * MINERVA statement plus its two applications (company profile p.12–15).
@@ -14,8 +15,9 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/motion";
  *   full      — /minerva hero: same statement; the panels jump to the
  *               application sections further down the page
  *
- * Photo-led and white ("Industrial Editorial"). FLUX always carries its
- * status line next to its screen.
+ * White ("Industrial Editorial"); each application opens with an
+ * illustrative motion panel (AppLoops). FLUX always carries its status line
+ * next to its screen.
  */
 export function MinervaFlagshipSection({
   c,
@@ -48,12 +50,10 @@ export function MinervaFlagshipSection({
         <RevealGroup className="mt-6 grid grid-cols-1 gap-10 md:grid-cols-2">
           {c.minervaApps.map((app) => (
             <RevealItem key={app.id}>
+              {/* Motion panel sits outside the link: its chapter strip is clickable. */}
+              {app.id === "argus" ? <ArgusLoop t={t.argusDemo} /> : <FluxLoop t={t.fluxDemo} />}
+              {app.id === "flux" && <p className="mt-3 text-xs leading-relaxed text-ink-muted">{c.flux.status}</p>}
               <Link href={`/minerva#${app.id}`} className="group block">
-                <div className="aspect-[16/10] overflow-hidden bg-surface-sunken">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={app.image.src} alt={app.image.alt} className="h-full w-full object-cover" loading="lazy" />
-                </div>
-                {app.id === "flux" && <p className="mt-3 text-xs leading-relaxed text-ink-muted">{c.flux.status}</p>}
                 <div className="mt-6 flex flex-wrap items-center gap-4">
                   <p className="font-minerva text-2xl tracking-wide text-ink-strong">{app.name}</p>
                   <MaturityBadge level={app.maturity} c={c} />

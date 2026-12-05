@@ -102,19 +102,19 @@ export const ui: Content["ui"] = {
   },
   home: {
     hero: {
-      eyebrow: "Teknologi & rekayasa industri · Indonesia",
-      title: "Menanamkan kecerdasan ke dalam operasi industri.",
-      lead: "Future Tech Industries merancang, mengintegrasikan dan menghadirkan sistem yang menghubungkan peralatan, manusia dan kendaraan di lokasi dengan data, digital twin dan analitik, agar operator melihat masalah lebih cepat dan segera bertindak.",
+      eyebrow: "Future Tech Industries",
+      titleStrong: "Menanamkan kecerdasan",
+      titleMuted: "ke dalam operasi industri.",
+      lead: "Kami merancang, mengintegrasikan dan menghadirkan sistem yang menghubungkan peralatan, manusia dan kendaraan di lokasi dengan data, digital twin dan analitik, agar operator melihat masalah lebih cepat dan segera bertindak.",
       primary: { label: "Jadwalkan briefing", href: "/contact" },
       secondary: { label: "Lihat PoC IntegrateX", href: "/projects/integratex-forklift-safety" },
-      image: {
-        src: "/demoday/operator-cameras.jpg",
-        alt: "Operator di kabin forklift yang dilengkapi kamera kabin dan speaker ARGUS, Demo Day IntegrateX",
-      },
-      stats: [
-        { value: "UC-2", label: "Main contractor", text: "IntegrateX Use Case 2. Proof of concept diimplementasikan pada 26 Nov 2026." },
-        { value: "8/8", label: "Kelompok KPI", text: "Lulus di logbook KPI akhir (satu lulus dengan catatan)." },
-        { value: "#1", label: "Dari 50+ tim", text: "Ericsson Hackathon 2025, dimenangkan tim pendiri bersama MINERVA." },
+      image: { src: "/demoday/operator-cameras.jpg", alt: "" },
+      panelLabel: "Dari lantai pabrik ke keputusan",
+      layers: [
+        { title: "Sensor & kamera", description: "Sinyal dibaca dari peralatan dan kendaraan yang sudah ada di lapangan." },
+        { title: "Digital twin", description: "Model langsung dari aset dan proses, selalu tersinkron." },
+        { title: "Kecerdasan MINERVA", description: "AI dan analitik menandai apa yang akan bermasalah." },
+        { title: "Aksi operator", description: "Keputusan kembali ke lantai pabrik, dan siklusnya tertutup." },
       ],
     },
     teaser: {
@@ -144,7 +144,7 @@ export const ui: Content["ui"] = {
     industries: {
       eyebrow: "Industri",
       title: "Diterapkan di berbagai lingkungan industri",
-      lead: "Lima sektor, masing-masing diberi label sejauh mana MINERVA sudah berjalan di sana.",
+      lead: "Enam sektor, masing-masing diberi label sejauh mana MINERVA sudah berjalan di sana.",
       link: "Jelajahi industri",
     },
     news: {
@@ -239,6 +239,40 @@ export const ui: Content["ui"] = {
     postureTitle: "Bagaimana MINERVA ditempatkan di lokasi",
     fieldEyebrow: "MINERVA di lapangan",
     fieldTitle: "Di mana platform ini berjalan",
+    argusDemo: {
+      label: "ARGUS · ilustrasi",
+      steps: [
+        "Kamera kabin memantau pengemudi",
+        "Penggunaan ponsel terdeteksi: alarm kabin",
+        "Forklift memasuki zona terlarang",
+        "Kejadian ditangani dan dicatat",
+      ],
+      cabin: "Kamera kabin",
+      zone: "Zona terlarang",
+      alerts: "Alert centre",
+      phone: "Ponsel",
+      zoneEntry: "Masuk zona",
+      fresh: "Baru",
+      handled: "Ditangani",
+      attentive: "Fokus",
+    },
+    fluxDemo: {
+      label: "FLUX · data demo",
+      steps: [
+        "Setiap unit tampil live di twin",
+        "Simulasikan pengaturan sebelum mengubah lini",
+        "Kondisi satu unit menurun dan ditandai",
+        "Tanya MINERVA AI unit mana yang perlu perhatian",
+      ],
+      modes: "Monitoring|Simulasi|Otonom",
+      unit: "Unit",
+      running: "Berjalan",
+      fault: "Perhatian",
+      current: "Praktik saat ini",
+      simulated: "Pengaturan simulasi",
+      question: "Unit mana yang perlu perhatian?",
+      answer: "Unit C: kondisinya terus menurun selama shift ini. Sarankan inspeksi sebelum run berikutnya.",
+    },
   },
   /** Label kematangan (tabel kapabilitas company profile). */
   maturity: {
@@ -316,7 +350,7 @@ export const ui: Content["ui"] = {
   industriesPage: {
     eyebrow: "Industri",
     title: "Diterapkan di berbagai lingkungan industri",
-    lead: "Lima sektor, dinilai secara jujur: di mana MINERVA sudah terbukti dalam proyek, di mana ia berjalan sebagai prototipe, dan di mana kami mencari mitra pertama.",
+    lead: "Enam sektor, dinilai secara jujur: di mana MINERVA sudah terbukti dalam proyek, di mana ia berjalan sebagai prototipe, dan di mana kami mencari mitra pertama.",
     proven: "Terbukti di sini",
     capabilities: "Kapabilitas yang relevan",
   },

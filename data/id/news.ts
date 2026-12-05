@@ -16,6 +16,7 @@ const text: Record<string, NewsText> = {
     title: "PoC keselamatan forklift diimplementasikan di Ericsson Private 5G",
     description:
       "Demo Day di Garuda Spark Innovation Hub, Biomedical Campus BSD. ARGUS, sistem kamera AI dan geofencing kami, berjalan pada satu forklift melalui Ericsson Private 5G untuk IntegrateX Use Case 2 milik GMF AeroAsia, dengan Future Tech sebagai main contractor. Semua kelompok KPI dalam logbook akhir lulus; dokumentasi v1.0 diserahkan pada 30 November.",
+    imageAlt: "Layar Demo Day IntegrateX di Garuda Spark Innovation Hub",
   },
   "/about#profile": {
     date: "21 September 2026",
@@ -23,6 +24,7 @@ const text: Record<string, NewsText> = {
     title: "PT Teknologi Industri Futuristik resmi terdaftar",
     description:
       "Tim di balik MINERVA berbadan hukum sebagai PT Teknologi Industri Futuristik (NIB 2109260026016), berkantor pusat di Kota Tangerang, Banten. Kontrak pertamanya, sebagai main contractor IntegrateX Use Case 2, menyusul pada 9 November.",
+    imageAlt: "Future Tech mempresentasikan karyanya",
   },
   "/news#media": {
     date: "26 Agustus 2026",
@@ -30,6 +32,7 @@ const text: Record<string, NewsText> = {
     title: "MINERVA ditampilkan di 5G Innovation Center Ericsson",
     description:
       "Pada peresmian Garuda Spark Innovation Hub Komdigi di BSD City, MINERVA dipresentasikan sebagai salah satu solusi unggulan 5G Innovation Center Ericsson — diliput oleh Telset, Republika, Selular.ID, dan lainnya.",
+    imageAlt: "Live 3D twin MINERVA dengan data demo",
   },
   "/portofolio": {
     date: "14 November 2025",

@@ -8,7 +8,7 @@ import { MaturityBadge } from "@/components/MaturityBadge";
 import { cn } from "@/lib/utils";
 
 /**
- * Sectors (company profile Dec 2026). Five sectors, each graded honestly:
+ * Sectors (company profile Dec 2026). Six sectors, each graded honestly:
  * proven in a project, working prototype, or target sector. A target sector
  * must never suggest a project exists. Industries where a project already
  * runs link straight to it.
@@ -51,14 +51,16 @@ export function IndustriesSection({
           return (
             <RevealItem key={industry.slug} className="h-full">
               <article className="group relative flex h-full flex-col border border-line bg-surface transition-colors hover:border-ink-strong">
-                <div className="relative aspect-[16/9] overflow-hidden bg-[#0b111a]">
+                <div className="relative overflow-hidden border-b border-line bg-surface-alt">
                   <SceneLoop
                     kind="industry"
                     id={industry.slug}
                     steps={4}
                     iso={c.ui.iso}
-                    interval={2600}
-                    className="h-full w-full"
+                    interval={3000}
+                    theme="light"
+                    captions={industry.scene}
+                    sceneClassName="aspect-[16/9]"
                   />
                   <p className="type-eyebrow absolute left-0 top-0 bg-surface px-3 py-2 text-[0.6875rem] text-accent">
                     {industry.index}

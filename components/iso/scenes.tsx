@@ -6,7 +6,6 @@ import { EASE_OUT } from "@/components/motion";
 import {
   Box,
   Cone,
-  ISO_COLORS,
   IsoStage,
   Packet,
   Person,
@@ -17,6 +16,7 @@ import {
   Wire,
   Zone,
   useIso,
+  usePalette,
   type IsoState,
 } from "@/components/iso/primitives";
 
@@ -174,6 +174,7 @@ function ForkliftScene({ step, t, label }: { step: number; t: IsoText; label: st
 }
 
 function ForkliftSceneBody({ step, t }: { step: number; t: IsoText }) {
+  const C = usePalette();
   const { delta } = useIso();
   // From "Position" on, the forklift drives toward the restricted zone.
   const moved = step >= 2;
@@ -221,8 +222,8 @@ function ForkliftSceneBody({ step, t }: { step: number; t: IsoText }) {
       {step === 4 && <Packet from={edge} to={screen} />}
       {step === 5 && (
         <>
-          <Packet from={screen} to={tracker} color={ISO_COLORS.alert} />
-          <Packet from={edge} to={tracker} color={ISO_COLORS.alert} delay={0.5} />
+          <Packet from={screen} to={tracker} color={C.alert} />
+          <Packet from={edge} to={tracker} color={C.alert} delay={0.5} />
         </>
       )}
 
@@ -279,8 +280,9 @@ function makeIndustryScene(L: IndustryLayout) {
   ];
 
   function IndustryScene({ step, t, label }: { step: number; t: IsoText; label: string }) {
+    const C = usePalette();
     return (
-      <IsoStage s={11} ox={330} oy={95} label={label} className="h-full w-full">
+      <IsoStage s={12.5} ox={325} oy={92} label={label} className="h-full w-full">
         <Zone x={0} y={0} w={20} d={18} state="on" />
         {L.decor?.map((b, i) => <Box key={`d${i}`} {...b} state="on" />)}
         {L.assets.map((b, i) => (
@@ -312,7 +314,7 @@ function makeIndustryScene(L: IndustryLayout) {
 
         {step === 1 && L.sensors.map((pt, i) => <Packet key={i} from={pt} to={gw} delay={i * 0.35} />)}
         {step === 2 && <Packet from={gw} to={scr} />}
-        {step === 3 && <Packet from={scr} to={alertTop} color={ISO_COLORS.alert} />}
+        {step === 3 && <Packet from={scr} to={alertTop} color={C.alert} />}
 
         <Pin x={gw[0]} y={gw[1]} z={gw[2]} text={t.connectivity} side="left" state={step === 1 ? "on" : "hidden"} />
         <Pin x={scr[0]} y={scr[1]} z={L.screen.h} text="MINERVA" state={step === 2 ? "on" : "hidden"} />
@@ -426,6 +428,26 @@ export const industryScenes: Record<
     gateway: { x: 17.5, y: 13, h: 5 },
     screen: { x: 8, y: 14, w: 5, h: 3 },
     alert: 1,
+  }),
+  fmcg: makeIndustryScene({
+    assets: [
+      { x: 2, y: 3, w: 3, d: 2.4, h: 2.4 },
+      { x: 7, y: 3, w: 3, d: 2.4, h: 2.2 },
+      { x: 12, y: 3, w: 3, d: 2.4, h: 2 },
+    ],
+    decor: [
+      { x: 1, y: 7, w: 15, d: 1.2, h: 0.9 },
+      { x: 15, y: 10, w: 2, d: 2, h: 1.1 },
+    ],
+    sensors: [
+      [3.2, 3.9, 2.4],
+      [8.2, 3.9, 2.2],
+      [13.2, 3.9, 2],
+    ],
+    gateway: { x: 17.5, y: 13, h: 5 },
+    screen: { x: 6, y: 13, w: 5, h: 3 },
+    alert: 0,
+    extra: () => <ConveyorFlow y={7.25} z={0.9} from={1.4} to={15} size={0.6} />,
   }),
   "ports-logistics": makeIndustryScene({
     assets: [

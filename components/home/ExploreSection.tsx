@@ -2,8 +2,9 @@ import { ArrowRight } from "lucide-react";
 import type { Content } from "@/data/content";
 import { Link } from "@/components/ui/link";
 import { RevealGroup, RevealItem, Reveal } from "@/components/motion";
+import { ExploreGlyph } from "@/components/home/ExploreGlyph";
 
-/** "Explore Future Tech" — Siemens' closing band of company tiles. */
+/** "Explore Future Tech" — Siemens' closing band of company tiles, each with its own small looping drawing. */
 export function ExploreSection({ c }: { c: Content }) {
   const t = c.ui.home.explore;
 
@@ -16,13 +17,14 @@ export function ExploreSection({ c }: { c: Content }) {
         </Reveal>
 
         <RevealGroup className="mt-14 grid grid-cols-1 gap-px border border-line-on-deep bg-line-on-deep sm:grid-cols-2 lg:grid-cols-4">
-          {t.tiles.map((tile) => (
+          {t.tiles.map((tile, i) => (
             <RevealItem key={tile.href} surface="bg-deep">
               <Link
                 href={tile.href}
-                className="group flex h-full min-h-48 flex-col p-8 transition-colors hover:bg-deep-soft"
+                className="group flex h-full min-h-64 flex-col p-8 transition-colors hover:bg-deep-soft"
               >
-                <p className="type-eyebrow text-on-deep-muted">{tile.eyebrow}</p>
+                <ExploreGlyph kind={i} />
+                <p className="type-eyebrow mt-6 text-on-deep-muted">{tile.eyebrow}</p>
                 <p className="mt-4 text-xl leading-snug text-on-deep">{tile.title}</p>
                 <ArrowRight
                   aria-hidden

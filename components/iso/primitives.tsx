@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useId } from "react";
+import { createContext, useContext } from "react";
 import { motion } from "motion/react";
 import { EASE_OUT } from "@/components/motion";
 
@@ -17,7 +17,7 @@ import { EASE_OUT } from "@/components/motion";
 export type IsoState = "hidden" | "dim" | "on" | "hl" | "alert";
 type Pt = [number, number, number];
 
-export const ISO_COLORS = {
+const DARK = {
   top: "#1a2535",
   left: "#121b28",
   right: "#0d141e",
@@ -29,7 +29,43 @@ export const ISO_COLORS = {
   alertFill: "#3a1a1f",
   text: "#e2e8f0",
   muted: "#94a3b8",
+  dot: "#24324a",
+  zone: "#101824",
+  zoneHl: "#0f2a2c",
+  zoneAlert: "#2a1418",
+  plate: "#0b111a",
 };
+
+/** Light "engineering drawing" palette: navy line on white, signal blue, red only for alerts. */
+const LIGHT: typeof DARK = {
+  top: "#ffffff",
+  left: "#e9eff6",
+  right: "#d3deea",
+  line: "#07182c",
+  lineSoft: "#b4c2d3",
+  signal: "#0873bf",
+  signalFill: "#dcebf8",
+  alert: "#d32f2f",
+  alertFill: "#fbe3e3",
+  text: "#07182c",
+  muted: "#5b6b7f",
+  dot: "#d6dee8",
+  zone: "#f5f8fb",
+  zoneHl: "#e7f1fb",
+  zoneAlert: "#fdeeee",
+  plate: "#ffffff",
+};
+
+export type IsoPalette = typeof DARK;
+export const ISO_COLORS = DARK;
+export const ISO_PALETTES = { dark: DARK, light: LIGHT };
+
+const PaletteContext = createContext<IsoPalette>(DARK);
+/** Wrap a scene to switch its palette (SceneLoop does this). */
+export const IsoPaletteProvider = PaletteContext.Provider;
+export function usePalette() {
+  return useContext(PaletteContext);
+}
 
 type Projection = { s: number; ox: number; oy: number };
 const IsoContext = createContext<Projection>({ s: 13, ox: 320, oy: 70 });
@@ -56,12 +92,12 @@ function visible(state: IsoState) {
   return state === "hidden" ? 0 : state === "dim" ? 0.3 : 1;
 }
 
-function strokeFor(state: IsoState) {
-  return state === "hl" ? ISO_COLORS.signal : state === "alert" ? ISO_COLORS.alert : ISO_COLORS.line;
+function strokeFor(state: IsoState, C: IsoPalette) {
+  return state === "hl" ? C.signal : state === "alert" ? C.alert : C.line;
 }
 
-function topFor(state: IsoState) {
-  return state === "hl" ? ISO_COLORS.signalFill : state === "alert" ? ISO_COLORS.alertFill : ISO_COLORS.top;
+function topFor(state: IsoState, C: IsoPalette) {
+  return state === "hl" ? C.signalFill : state === "alert" ? C.alertFill : C.top;
 }
 
 /** Wrapper that fades a body in or out and drops it into place. */
@@ -87,16 +123,18 @@ export function IsoStage({
   className,
   children,
 }: Partial<Projection> & { label: string; className?: string; children: React.ReactNode }) {
-  const id = useId().replace(/:/g, "");
+  const C = usePalette();
+  // Stable id (no useId): identical patterns may share it, and it can never drift between server and client.
+  const id = C === LIGHT ? "light" : "dark";
   return (
     <IsoContext.Provider value={{ s, ox, oy }}>
       <svg viewBox="0 0 640 360" role="img" aria-label={label} className={className}>
         <defs>
-          <pattern id={`dots-${id}`} width="16" height="16" patternUnits="userSpaceOnUse">
-            <circle cx="1" cy="1" r="0.8" fill="#24324a" />
+          <pattern id={`iso-dots-${id}`} width="16" height="16" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="0.8" fill={C.dot} />
           </pattern>
         </defs>
-        <rect width="640" height="360" fill={`url(#dots-${id})`} />
+        <rect width="640" height="360" fill={`url(#iso-dots-${id})`} />
         <g strokeLinejoin="round" strokeLinecap="round">
           {children}
         </g>
@@ -124,7 +162,8 @@ export function Box({
   state?: IsoState;
 }) {
   const { pts } = useIso();
-  const stroke = strokeFor(state);
+  const C = usePalette();
+  const stroke = strokeFor(state, C);
   const faces = {
     left: pts([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]]),
     right: pts([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]]),
@@ -132,9 +171,9 @@ export function Box({
   };
   return (
     <Body state={state}>
-      <motion.polygon points={faces.left} initial={false} animate={{ fill: ISO_COLORS.left, stroke }} transition={T} strokeWidth={1} />
-      <motion.polygon points={faces.right} initial={false} animate={{ fill: ISO_COLORS.right, stroke }} transition={T} strokeWidth={1} />
-      <motion.polygon points={faces.top} initial={false} animate={{ fill: topFor(state), stroke }} transition={T} strokeWidth={1} />
+      <motion.polygon points={faces.left} initial={false} animate={{ fill: C.left, stroke }} transition={T} strokeWidth={1} />
+      <motion.polygon points={faces.right} initial={false} animate={{ fill: C.right, stroke }} transition={T} strokeWidth={1} />
+      <motion.polygon points={faces.top} initial={false} animate={{ fill: topFor(state, C), stroke }} transition={T} strokeWidth={1} />
     </Body>
   );
 }
@@ -158,7 +197,8 @@ export function Wire({
   state?: IsoState;
 }) {
   const { pts } = useIso();
-  const stroke = state === "alert" ? ISO_COLORS.alert : ISO_COLORS.signal;
+  const C = usePalette();
+  const stroke = state === "alert" ? C.alert : C.signal;
   const top = pts([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]]);
   const left = pts([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]]);
   const right = pts([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]]);
@@ -197,6 +237,7 @@ export function Zone({
   dashed?: boolean;
 }) {
   const { pts } = useIso();
+  const C = usePalette();
   const active = state === "hl" || state === "alert";
   return (
     <Body state={state}>
@@ -204,8 +245,8 @@ export function Zone({
         points={pts([[x, y, 0], [x + w, y, 0], [x + w, y + d, 0], [x, y + d, 0]])}
         initial={false}
         animate={{
-          stroke: dashed ? strokeFor(state === "on" ? "on" : state) : ISO_COLORS.lineSoft,
-          fill: state === "alert" ? "#2a1418" : state === "hl" && dashed ? "#0f2a2c" : "#101824",
+          stroke: dashed ? strokeFor(state === "on" ? "on" : state, C) : C.lineSoft,
+          fill: state === "alert" ? C.zoneAlert : state === "hl" && dashed ? C.zoneHl : C.zone,
           strokeDashoffset: dashed && active ? [0, -14] : 0,
         }}
         transition={{ ...T, strokeDashoffset: { duration: 0.8, repeat: Infinity, ease: "linear" } }}
@@ -219,6 +260,7 @@ export function Zone({
 /** Radio waves expanding from a point — 5G small cells, trackers. */
 export function Signal({ x, y, z, state = "on" }: { x: number; y: number; z: number; state?: IsoState }) {
   const { p } = useIso();
+  const C = usePalette();
   const [cx, cy] = p(x, y, z);
   const active = state === "on" || state === "hl";
   return (
@@ -230,14 +272,14 @@ export function Signal({ x, y, z, state = "on" }: { x: number; y: number; z: num
             cx={cx}
             cy={cy}
             fill="none"
-            stroke={ISO_COLORS.signal}
+            stroke={C.signal}
             strokeWidth={1}
             initial={{ rx: 2, ry: 1, opacity: 0.9 }}
             animate={{ rx: 34, ry: 17, opacity: 0 }}
             transition={{ duration: 1.8, delay, repeat: Infinity, ease: "easeOut" }}
           />
         ))}
-      <circle cx={cx} cy={cy} r={2.5} fill={ISO_COLORS.signal} />
+      <circle cx={cx} cy={cy} r={2.5} fill={C.signal} />
     </Body>
   );
 }
@@ -248,7 +290,7 @@ export function Packet({
   to,
   state = "on",
   delay = 0,
-  color = ISO_COLORS.signal,
+  color,
 }: {
   from: Pt;
   to: Pt;
@@ -257,9 +299,11 @@ export function Packet({
   color?: string;
 }) {
   const { p } = useIso();
+  const C = usePalette();
   const [x1, y1] = p(...from);
   const [x2, y2] = p(...to);
   if (state === "hidden") return null;
+  color ??= C.signal;
   return (
     <g>
       <motion.line
@@ -292,6 +336,7 @@ export function Packet({
 /** A thin dashed tag line from an asset to wherever its data is modelled. */
 export function Tag({ from, to, state = "on" }: { from: Pt; to: Pt; state?: IsoState }) {
   const { p } = useIso();
+  const C = usePalette();
   const [x1, y1] = p(...from);
   const [x2, y2] = p(...to);
   return (
@@ -299,7 +344,7 @@ export function Tag({ from, to, state = "on" }: { from: Pt; to: Pt; state?: IsoS
       <motion.path
         d={`M${x1},${y1} L${x2},${y2}`}
         fill="none"
-        stroke={ISO_COLORS.signal}
+        stroke={C.signal}
         strokeWidth={1}
         strokeDasharray="2 3"
         initial={{ pathLength: 0 }}
@@ -327,20 +372,21 @@ export function Pin({
   side?: "left" | "right";
 }) {
   const { p } = useIso();
+  const C = usePalette();
   const [ax, ay] = p(x, y, z);
   const width = text.length * 5.6 + 16;
   const lx = side === "right" ? ax + 10 : ax - 10 - width;
   const ly = ay - 34;
-  const color = state === "alert" ? ISO_COLORS.alert : ISO_COLORS.signal;
+  const color = state === "alert" ? C.alert : C.signal;
   return (
     <Body state={state === "hidden" ? "hidden" : "on"}>
       <line x1={ax} y1={ay} x2={side === "right" ? lx : lx + width} y2={ly + 9} stroke={color} strokeWidth={1} />
       <circle cx={ax} cy={ay} r={2.5} fill={color} />
-      <rect x={lx} y={ly} width={width} height={18} fill="#0b111a" stroke={color} strokeWidth={1} />
+      <rect x={lx} y={ly} width={width} height={18} fill={C.plate} stroke={color} strokeWidth={1} />
       <text
         x={lx + 8}
         y={ly + 12.5}
-        fill={ISO_COLORS.text}
+        fill={C.text}
         fontSize={10}
         fontFamily="var(--font-inter), system-ui, sans-serif"
         letterSpacing={0.3}
@@ -373,26 +419,27 @@ export function Screen({
   content?: "chart" | "map" | "alert" | "none";
 }) {
   const { p, pts } = useIso();
+  const C = usePalette();
   const face = (u: number, v: number) => p(x + w * u, y + 0.3, z + h * v);
   const line = (fn: (u: number) => number) =>
     Array.from({ length: 12 }, (_, i) => face(0.08 + (0.84 * i) / 11, fn(i / 11)))
       .map(([a, b]) => `${a.toFixed(1)},${b.toFixed(1)}`)
       .join(" ");
   const active = state === "hl" || state === "alert";
-  const color = state === "alert" ? ISO_COLORS.alert : ISO_COLORS.signal;
+  const color = state === "alert" ? C.alert : C.signal;
 
   return (
     <Body state={state}>
       <Box x={x} y={y} z={z} w={w} d={0.3} h={h} state={state === "alert" ? "alert" : state === "hl" ? "hl" : "on"} />
       {/* bezel rows */}
       {[0.82, 0.18].map((v) => (
-        <polyline key={v} points={line(() => v)} fill="none" stroke={ISO_COLORS.lineSoft} strokeWidth={1} />
+        <polyline key={v} points={line(() => v)} fill="none" stroke={C.lineSoft} strokeWidth={1} />
       ))}
       {content === "chart" && (
         <motion.polyline
           points={line((u) => 0.35 + 0.25 * Math.sin(u * 6) * (0.4 + u * 0.6))}
           fill="none"
-          stroke={active ? color : ISO_COLORS.muted}
+          stroke={active ? color : C.muted}
           strokeWidth={1.2}
           initial={{ pathLength: 0 }}
           animate={{ pathLength: active ? 1 : 0.6 }}
@@ -401,7 +448,7 @@ export function Screen({
       )}
       {content === "map" && (
         <>
-          <polyline points={pts([[x + w * 0.2, y + 0.3, z + h * 0.3], [x + w * 0.8, y + 0.3, z + h * 0.3]])} stroke={ISO_COLORS.lineSoft} strokeWidth={1} />
+          <polyline points={pts([[x + w * 0.2, y + 0.3, z + h * 0.3], [x + w * 0.8, y + 0.3, z + h * 0.3]])} stroke={C.lineSoft} strokeWidth={1} />
           <motion.circle
             r={2.5}
             fill={color}
@@ -412,7 +459,7 @@ export function Screen({
           <polygon
             points={[face(0.62, 0.3), face(0.9, 0.3), face(0.9, 0.7), face(0.62, 0.7)].map(([a, b]) => `${a},${b}`).join(" ")}
             fill="none"
-            stroke={state === "alert" ? ISO_COLORS.alert : ISO_COLORS.muted}
+            stroke={state === "alert" ? C.alert : C.muted}
             strokeDasharray="2 2"
             strokeWidth={1}
           />
@@ -421,7 +468,7 @@ export function Screen({
       {content === "alert" && (
         <motion.polygon
           points={[face(0.1, 0.32), face(0.9, 0.32), face(0.9, 0.68), face(0.1, 0.68)].map(([a, b]) => `${a},${b}`).join(" ")}
-          fill={ISO_COLORS.alert}
+          fill={C.alert}
           initial={false}
           animate={{ opacity: state === "alert" ? [0.25, 0.7, 0.25] : 0.15 }}
           transition={{ duration: 1, repeat: state === "alert" ? Infinity : 0 }}
@@ -434,11 +481,12 @@ export function Screen({
 /** A standing person (operator, pedestrian). */
 export function Person({ x, y, state = "on" }: { x: number; y: number; state?: IsoState }) {
   const { p } = useIso();
+  const C = usePalette();
   const [hx, hy] = p(x + 0.25, y + 0.25, 1.95);
   return (
     <Body state={state}>
       <Box x={x} y={y} w={0.5} h={1.5} d={0.5} state={state === "alert" ? "alert" : state === "hl" ? "hl" : "on"} />
-      <motion.circle cx={hx} cy={hy} r={3.4} initial={false} animate={{ fill: topFor(state), stroke: strokeFor(state) }} transition={T} strokeWidth={1} />
+      <motion.circle cx={hx} cy={hy} r={3.4} initial={false} animate={{ fill: topFor(state, C), stroke: strokeFor(state, C) }} transition={T} strokeWidth={1} />
     </Body>
   );
 }
@@ -456,7 +504,8 @@ export function Cone({
   state?: IsoState;
 }) {
   const { pts } = useIso();
-  const color = state === "alert" ? ISO_COLORS.alert : ISO_COLORS.signal;
+  const C = usePalette();
+  const color = state === "alert" ? C.alert : C.signal;
   return (
     <Body state={state}>
       <motion.polygon

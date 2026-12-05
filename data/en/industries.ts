@@ -1,6 +1,6 @@
 /**
- * Industries (brief page 10) with depth for /industries/[slug]. Five sectors,
- * graded honestly per the Dec 2026 company profile (FMCG is no longer listed).
+ * Industries (brief page 10) with depth for /industries/[slug]. Six sectors,
+ * graded honestly per the Dec 2026 company profile.
  *
  * Industry → operational problem → MINERVA capability, per the brief. These
  * pages describe how the platform applies — they claim no deployments,
@@ -46,6 +46,8 @@ export interface Industry {
   useCases: IndustryText[];
   /** A sensible first PoC scope in this industry. */
   firstStep: string;
+  /** Captions for the four chapters of the sector's iso scene: assets, sensing, twin, insight. Illustrative. */
+  scene: [string, string, string, string];
 }
 
 export const industries: Industry[] = [
@@ -111,6 +113,7 @@ export const industries: Industry[] = [
       },
     ],
     firstStep: "Start with one production line: connect its PLCs and a few condition sensors, stand up the twin, and validate one predictive use case before widening scope.",
+    scene: ["Machines and a conveyor on one line", "PLC and sensor readings reach the edge", "The line mirrored in the MINERVA twin", "Drift on one machine flagged before it becomes scrap"],
   },
   {
     index: "02",
@@ -170,6 +173,7 @@ export const industries: Industry[] = [
       },
     ],
     firstStep: "Start with a discovery: one process area, one owner, one problem, and a review of historical data before anything is built.",
+    scene: ["Process units on the plant floor", "Unit readings collected at the edge", "Every unit live in the FLUX twin", "A unit's health drops and FLUX flags it"],
   },
   {
     index: "03",
@@ -229,6 +233,7 @@ export const industries: Industry[] = [
       },
     ],
     firstStep: "Start with one piece of mobile equipment in one operating area — as in IntegrateX Use Case 2 — and validate detection, positioning and alert delivery before scaling to a fleet.",
+    scene: ["A forklift working near a restricted zone", "ARGUS edge kit on the forklift, linked over Private 5G", "Positions and events in the alert centre", "Zone entry: cabin alarm and a logged alert"],
   },
   {
     index: "04",
@@ -287,9 +292,69 @@ export const industries: Industry[] = [
       },
     ],
     firstStep: "Start with one substation or plant area: connect existing monitoring, build its twin, and validate a condition model on its most critical assets.",
+    scene: ["Transformers, switchgear and a feeder", "Condition sensors linked to the edge", "Assets mirrored in the twin", "Rising load on one transformer flagged early"],
   },
   {
     index: "05",
+    slug: "fmcg",
+    name: "FMCG",
+    status: "target",
+    application: "Line stoppages, in-line quality, utilities",
+    problem: "Fast production cycles leave little margin for quality drift.",
+    capability: ["Production Monitoring", "Asset Intelligence", "Process Optimization", "Energy Efficiency"],
+    summary:
+      "Filling, packing and palletising lines run at high speed with frequent changeovers. MINERVA gives each line a live picture of its machines and stoppages, and ties process conditions to output quality and energy use.",
+    challenges: [
+      {
+        title: "Micro-stops and changeovers",
+        description: "Short stops and slow changeovers add up to lost output that is hard to see in shift reports.",
+      },
+      {
+        title: "Quality drift at speed",
+        description: "At high line speeds, a small drift in a filler or sealer produces a lot of off-spec product quickly.",
+      },
+      {
+        title: "Utilities cost",
+        description: "Compressed air, steam, cooling and power are significant costs but rarely measured per line.",
+      },
+    ],
+    approach: [
+      {
+        capability: "Production Monitoring",
+        problem: "Stoppages invisible between reports.",
+        how: "Machine states captured continuously, so every stop and its cause is recorded.",
+      },
+      {
+        capability: "Process Optimization",
+        problem: "Drift caught at end-of-line inspection.",
+        how: "Fill, seal and temperature parameters monitored against quality outcomes in real time.",
+      },
+      {
+        capability: "Energy Efficiency",
+        problem: "Utilities measured for the whole site.",
+        how: "Utility consumption attributed to lines, machines and products.",
+      },
+    ],
+    assets: ["Fillers & sealers", "Packing machines", "Palletisers", "Conveyors", "Checkweighers & vision inspection", "Compressors & boilers", "Utility meters"],
+    useCases: [
+      {
+        title: "Line performance visibility",
+        description: "Live machine states and a record of every stop and changeover on the line.",
+      },
+      {
+        title: "In-line quality monitoring",
+        description: "Alerts when process parameters drift toward off-spec conditions, before inspection catches it.",
+      },
+      {
+        title: "Utility attribution",
+        description: "Energy and utility use per line and product to target efficiency work.",
+      },
+    ],
+    firstStep: "Start with one packing line: capture machine states and key process parameters, and validate stoppage and drift detection before rolling out across lines.",
+    scene: ["Filling, packing and a conveyor", "Machine states captured continuously", "The line mirrored in the twin", "A filler drifting toward off-spec flagged"],
+  },
+  {
+    index: "06",
     slug: "ports-logistics",
     name: "Ports & logistics",
     status: "target",
@@ -345,5 +410,6 @@ export const industries: Industry[] = [
       },
     ],
     firstStep: "Start with one class of equipment in one area — the same pattern as the forklift PoC — and extend positioning and safety logic as it proves out.",
+    scene: ["Container stacks, a crane and a yard truck", "Equipment positions over the network", "One operational picture of the yard", "A condition alert on one yard truck"],
   },
 ];

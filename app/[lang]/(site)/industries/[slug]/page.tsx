@@ -60,7 +60,10 @@ export default async function IndustryPage({ params }: Params) {
             id={industry.slug}
             steps={4}
             iso={c.ui.iso}
-            className="aspect-[16/9] border border-line-on-deep bg-[#0b111a]"
+            theme="light"
+            captions={industry.scene}
+            className="bg-surface-alt"
+            sceneClassName="aspect-[16/9]"
           />
         }
       >

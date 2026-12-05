@@ -39,7 +39,7 @@ export function NewsSection({ c, header = true }: { c: Content; header?: boolean
                 <div className="aspect-[16/9] overflow-hidden bg-deep">
                   {item.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={item.image.src} alt={item.image.alt} className="h-full w-full object-cover" />
+                    <img src={item.image.src} alt={item.image.alt} loading="lazy" className="h-full w-full object-cover" />
                   ) : (
                     <div className="flex h-full items-end p-6">
                       <p className="font-minerva text-2xl uppercase leading-tight text-on-deep">{item.category}</p>

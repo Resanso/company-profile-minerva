@@ -106,19 +106,19 @@ export const ui = {
   },
   home: {
     hero: {
-      eyebrow: "Industrial technology & engineering · Indonesia",
-      title: "Engineering intelligence into industrial operations.",
-      lead: "Future Tech Industries designs, integrates and delivers systems that link equipment, people and vehicles on site to data, digital twins and analytics, so operators see problems sooner and act on them.",
+      eyebrow: "Future Tech Industries",
+      titleStrong: "Engineering intelligence",
+      titleMuted: "into industrial operations.",
+      lead: "We design, integrate and deliver systems that link equipment, people and vehicles on site to data, digital twins and analytics, so operators see problems sooner and act on them.",
       primary: { label: "Request a briefing", href: "/contact" },
       secondary: { label: "See the IntegrateX PoC", href: "/projects/integratex-forklift-safety" },
-      image: {
-        src: "/demoday/operator-cameras.jpg",
-        alt: "Operator in a forklift cab fitted with the ARGUS cabin camera and speakers, IntegrateX Demo Day",
-      },
-      stats: [
-        { value: "UC-2", label: "Main contractor", text: "IntegrateX Use Case 2. Proof of concept implemented on 26 Nov 2026." },
-        { value: "8/8", label: "KPI groups", text: "Passed in the final KPI logbook (one passed with a note)." },
-        { value: "#1", label: "Of 50+ teams", text: "Ericsson Hackathon 2025, won by the founding team with MINERVA." },
+      image: { src: "/demoday/operator-cameras.jpg", alt: "" },
+      panelLabel: "From plant floor to decision",
+      layers: [
+        { title: "Sensors & cameras", description: "Signals read from the equipment and vehicles already on the floor." },
+        { title: "Digital twin", description: "A live model of assets and process, kept in sync." },
+        { title: "MINERVA intelligence", description: "AI and analytics flag what is about to go wrong." },
+        { title: "Operator action", description: "The decision returns to the floor, and the loop closes." },
       ],
     },
     teaser: {
@@ -148,7 +148,7 @@ export const ui = {
     industries: {
       eyebrow: "Industries",
       title: "Applied across industrial environments",
-      lead: "Five sectors, each labelled by how far MINERVA has gone there.",
+      lead: "Six sectors, each labelled by how far MINERVA has gone there.",
       link: "Explore industries",
     },
     news: {
@@ -243,6 +243,41 @@ export const ui = {
     postureTitle: "How MINERVA sits on a site",
     fieldEyebrow: "MINERVA in the field",
     fieldTitle: "Where the platform is running",
+    /** Illustrative motion panels for ARGUS and FLUX (no data values). */
+    argusDemo: {
+      label: "ARGUS · illustrative",
+      steps: [
+        "Cabin camera watches the driver",
+        "Phone use detected: cabin alarm",
+        "Forklift enters a restricted zone",
+        "Event handled and logged",
+      ],
+      cabin: "Cabin camera",
+      zone: "Restricted zone",
+      alerts: "Alert centre",
+      phone: "Phone use",
+      zoneEntry: "Zone entry",
+      fresh: "New",
+      handled: "Handled",
+      attentive: "Attentive",
+    },
+    fluxDemo: {
+      label: "FLUX · demo data",
+      steps: [
+        "Every unit live in the twin",
+        "Simulate a setting before changing the line",
+        "One unit's health falls and is flagged",
+        "Ask MINERVA AI which unit needs attention",
+      ],
+      modes: "Monitoring|Simulation|Autonomous",
+      unit: "Unit",
+      running: "Running",
+      fault: "Attention",
+      current: "Current practice",
+      simulated: "Simulated setting",
+      question: "Which unit needs attention?",
+      answer: "Unit C: health has been falling this shift. Suggest an inspection before the next run.",
+    },
   },
   /** Maturity labels (company profile, capability table). */
   maturity: {
@@ -321,7 +356,7 @@ export const ui = {
   industriesPage: {
     eyebrow: "Industries",
     title: "Applied across industrial environments",
-    lead: "Five sectors, graded honestly: where MINERVA is proven in a project, where it runs as a working prototype, and where we are looking for a first partner.",
+    lead: "Six sectors, graded honestly: where MINERVA is proven in a project, where it runs as a working prototype, and where we are looking for a first partner.",
     proven: "Proven here",
     capabilities: "Relevant capabilities",
   },

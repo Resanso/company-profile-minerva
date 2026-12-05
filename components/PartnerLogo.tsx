@@ -1,8 +1,17 @@
 import type { Partner } from "@/data/en/partners";
 import { cn } from "@/lib/utils";
 
-/** Grayscale logo (or the name as text) with its relationship label underneath. */
-export function PartnerLogo({ partner, className }: { partner: Partner; className?: string }) {
+/** Grayscale logo (or the name as text), with its relationship label underneath unless hidden. */
+export function PartnerLogo({
+  partner,
+  className,
+  showLabel = true,
+}: {
+  partner: Partner;
+  className?: string;
+  /** The home strip shows logos only; /about keeps the relationship labels. */
+  showLabel?: boolean;
+}) {
   return (
     <div className={cn("flex flex-col items-start gap-3", className)}>
       <div className="flex h-10 items-center">
@@ -13,7 +22,7 @@ export function PartnerLogo({ partner, className }: { partner: Partner; classNam
           <span className="text-base font-semibold tracking-tight text-ink-strong">{partner.name}</span>
         )}
       </div>
-      <span className="text-xs leading-snug text-ink-muted">{partner.label}</span>
+      {showLabel && <span className="text-xs leading-snug text-ink-muted">{partner.label}</span>}
     </div>
   );
 }
