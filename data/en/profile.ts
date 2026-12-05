@@ -135,4 +135,4 @@ export const whyFutureTech = [
 ];
 
 export const whyFutureTechPositioning =
-  "The accountability of a main contractor, with the speed of a focused engineering team: signed on 9 November, delivered and passed on 26 November.";
+  "The accountability of a main contractor, with the speed of a focused engineering team.";

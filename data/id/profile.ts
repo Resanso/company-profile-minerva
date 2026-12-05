@@ -108,4 +108,4 @@ export const whyFutureTech: Content["whyFutureTech"] = localize(enWhyFutureTech,
 });
 
 export const whyFutureTechPositioning: Content["whyFutureTechPositioning"] =
-  "Tanggung jawab seorang main contractor, dengan kecepatan tim engineering yang fokus: kontrak ditandatangani 9 November, diserahkan dan lulus 26 November.";
+  "Tanggung jawab seorang main contractor, dengan kecepatan tim engineering yang fokus.";
