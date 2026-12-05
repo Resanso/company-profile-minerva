@@ -129,6 +129,14 @@ export const ui: Content["ui"] = {
       articles: "Artikel berita",
       featured: "Ditampilkan di 5G Innovation Center Ericsson · Agu 2026",
       readStory: "Baca ceritanya",
+      research: {
+        tag: "Sebelum Future Tech",
+        year: "2024",
+        title: "Riset proses industri oleh tim pendiri",
+        text: "Anggota tim pendiri bekerja sebagai research engineer dalam digitalisasi sebuah operasi proses industri berskala besar. Pengalaman itu membentuk cara kami merancang untuk industri proses.",
+        note: "Riset tim pendiri sebelum Future Tech berdiri, bukan proyek Future Tech. Detailnya bersifat rahasia.",
+        link: "Sejarah kami",
+      },
     },
     technology: {
       eyebrow: "Teknologi",

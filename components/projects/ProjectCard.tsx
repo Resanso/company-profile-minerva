@@ -238,3 +238,35 @@ export function RecognitionCard({ c, tone = "deep" }: { c: Content; tone?: "ligh
     </Link>
   );
 }
+
+/**
+ * The founding team's 2024 research, as the third "Proven in the field"
+ * card. Confidential: generic wording only — no client, material, site,
+ * partner or figure, no photo, and no link to MINERVA's origin. Labelled
+ * as prior research, not a Future Tech project.
+ */
+export function ResearchCard({ c }: { c: Content }) {
+  const t = c.ui.home.proven.research;
+  return (
+    <Link
+      href="/about#profile"
+      className="group flex h-full flex-col border border-line-on-deep bg-deep-soft/60 transition-colors hover:border-on-deep-muted"
+    >
+      <div className="relative flex aspect-[16/9] items-end border-b border-line-on-deep bg-deep p-6 md:p-8">
+        <p className="font-orbitron text-6xl font-medium text-on-deep md:text-7xl">{t.year}</p>
+      </div>
+      <div className="flex flex-1 flex-col p-6 md:p-8">
+        <span className="type-eyebrow self-start border border-dashed border-on-deep-muted px-2 py-1 text-[0.6875rem] text-on-deep-muted">
+          {t.tag}
+        </span>
+        <h3 className="mt-5 text-xl leading-snug text-on-deep">{t.title}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-on-deep-muted">{t.text}</p>
+        <p className="mt-6 border-t border-line-on-deep pt-5 text-xs leading-relaxed text-on-deep-muted">{t.note}</p>
+        <span className="mt-auto inline-flex items-center gap-2 pt-8 text-[0.9375rem] font-semibold text-accent-on-deep">
+          {t.link}
+          <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        </span>
+      </div>
+    </Link>
+  );
+}

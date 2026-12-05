@@ -133,6 +133,14 @@ export const ui = {
       articles: "News articles",
       featured: "Featured at Ericsson’s 5G Innovation Center · Aug 2026",
       readStory: "Read the story",
+      research: {
+        tag: "Before Future Tech",
+        year: "2024",
+        title: "Industrial process research by the founding team",
+        text: "Members of the founding team worked as research engineers on the digitalisation of a large industrial process operation. That experience shapes how we design for process industries.",
+        note: "Prior research by the founding team, not a Future Tech project. Details are confidential.",
+        link: "Our history",
+      },
     },
     technology: {
       eyebrow: "Technology",

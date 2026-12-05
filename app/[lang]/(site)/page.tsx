@@ -10,7 +10,7 @@ import { PartnersBar } from "@/components/PartnersBar";
 import { PressStrip } from "@/components/PressSection";
 import { MinervaFlagshipSection } from "@/components/MinervaFlagshipSection";
 import { IndustriesSection } from "@/components/IndustriesSection";
-import { ProjectCard, RecognitionCard } from "@/components/projects/ProjectCard";
+import { ProjectCard, RecognitionCard, ResearchCard } from "@/components/projects/ProjectCard";
 import { RevealGroup, RevealItem } from "@/components/motion";
 
 export async function generateMetadata({ params }: LangParams) {
@@ -50,7 +50,7 @@ export default async function HomePage({ params }: LangParams) {
               {c.ui.common.allProjects}
             </Action>
           </div>
-          <RevealGroup className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <RevealGroup className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {c.projects.map((project) => (
               <RevealItem key={project.slug}>
                 <ProjectCard project={project} c={c} tone="deep" />
@@ -59,6 +59,10 @@ export default async function HomePage({ params }: LangParams) {
             {/* Recognition completes the row: the project + the hackathon win. */}
             <RevealItem>
               <RecognitionCard c={c} />
+            </RevealItem>
+            {/* The founding team's 2024 research — generic, confidential. */}
+            <RevealItem>
+              <ResearchCard c={c} />
             </RevealItem>
           </RevealGroup>
         </div>
