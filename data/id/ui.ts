@@ -327,6 +327,7 @@ export const ui: Content["ui"] = {
     related: "Proyek lainnya",
     discuss: "Diskusikan proyek serupa",
     partiesEyebrow: "Pihak yang terlibat",
+    videoCaption: "ARGUS edge kit di forklift uji, Demo Day IntegrateX",
     timelineEyebrow: "Linimasa",
     resultsEyebrow: "Hasil",
     resultsTitle: "Dinilai berdasarkan logbook KPI yang disepakati sebelum uji coba pertama.",

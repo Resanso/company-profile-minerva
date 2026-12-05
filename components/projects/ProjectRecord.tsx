@@ -3,6 +3,7 @@ import type { Project } from "@/data/en/projects";
 import { Section } from "@/components/ui/section";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion";
 import { cn } from "@/lib/utils";
+import { LoopVideo } from "@/components/ui/loop-video";
 
 /**
  * The project record: who was involved (every logo with its role), the dated
@@ -11,14 +12,22 @@ import { cn } from "@/lib/utils";
  */
 export function ProjectRecord({ project, c }: { project: Project; c: Content }) {
   const t = c.ui.project;
-  const { parties, timeline, results } = project;
+  const { parties, timeline, results, video } = project;
   if (!parties && !timeline && !results) return null;
 
   return (
     <>
       {(parties || timeline) && (
         <Section tone="light" className="border-t border-line">
-          <div className="grid grid-cols-1 gap-16 lg:grid-cols-[1.3fr_1fr]">
+          <div className={cn("grid grid-cols-1 gap-16", video ? "lg:grid-cols-[15rem_1.3fr_1fr] lg:gap-12 xl:gap-16" : "lg:grid-cols-[1.3fr_1fr]")}>
+            {video && (
+              <figure className="mx-auto w-full max-w-[18rem] lg:max-w-none">
+                <div className="aspect-[9/16] overflow-hidden bg-deep">
+                  <LoopVideo src={video.src} webm={video.webm} poster={video.poster} />
+                </div>
+                <figcaption className="mt-3 text-xs leading-snug text-ink-muted">{t.videoCaption}</figcaption>
+              </figure>
+            )}
             {parties && (
               <div>
                 <p className="type-eyebrow text-accent">{t.partiesEyebrow}</p>

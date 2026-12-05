@@ -133,6 +133,8 @@ export interface Project {
   results?: { verdict: string; summary: string; rows: KpiRow[]; footnote: string };
   built?: string[];
   handedOver?: string[];
+  /** Short silent field clip shown beside the project record. */
+  video?: { src: string; webm?: string; poster: string };
   /** How it works, shown on a real photo. */
   howItWorks?: AnnotatedImage;
 }
@@ -217,6 +219,7 @@ export const projects: Project[] = [
     ],
     partners: ["GMF AeroAsia", "Impactto", "Ericsson", "Garuda Spark Innovation Hub"],
     scopeNote: integrateXScopeNote,
+    video: { src: "/video/argus-kit.mp4", webm: "/video/argus-kit.webm", poster: "/video/argus-kit.jpg" },
     parties: [
       { name: "GMF AeroAsia", role: "Use-case owner", logo: "/partners/gmf.png" },
       { name: "Impactto", role: "IntegrateX programme partner and contracting party", logo: "/partners/impactto.png" },

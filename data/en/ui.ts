@@ -332,6 +332,7 @@ export const ui = {
     related: "More projects",
     discuss: "Discuss a similar project",
     partiesEyebrow: "Who was involved",
+    videoCaption: "The ARGUS edge kit on the test forklift, IntegrateX Demo Day",
     timelineEyebrow: "Timeline",
     resultsEyebrow: "Result",
     resultsTitle: "Judged against a KPI logbook agreed before the first trial.",
