@@ -8,7 +8,7 @@ export const ui = {
   meta: {
     siteTitle: "Future Tech — Industrial Intelligence for the Physical World",
     siteDescription:
-      "Future Tech builds industrial intelligence systems that connect physical assets, industrial data, digital twins and AI. MINERVA, its flagship platform, is proven in a live aluminium processing plant and in Private 5G PoCs with Ericsson.",
+      "Future Tech builds industrial intelligence systems that connect physical assets, industrial data, digital twins and AI. MINERVA, its flagship platform, won Ericsson Hackathon 2025 and was demonstrated in a forklift-safety proof of concept on Ericsson Private 5G under Project IntegrateX.",
   },
   common: {
     home: "Home",
@@ -53,7 +53,7 @@ export const ui = {
     projects: {
       label: "Projects",
       intro:
-        "Pilots and PoCs that put MINERVA to work in live industrial environments — with the stage of each stated plainly.",
+        "Projects that put MINERVA to work in industrial environments — with the stage of each stated plainly.",
       pilots: "Industrial pilots",
       integratex: "Project IntegrateX · Private 5G",
       matrix: "Capabilities demonstrated",
@@ -213,8 +213,8 @@ export const ui = {
     eyebrow: "Industrial implementation",
     title: "Built around real industrial systems",
     status: "Status",
-    statusValue: "Pilot implementation, aluminium processing plant",
-    caseStudy: "Read the aluminium plant case study",
+    statusValue: "PoC implemented 26 Nov 2026 · Project IntegrateX, Biomedical Campus BSD",
+    caseStudy: "Read the IntegrateX case study",
   },
   applications: {
     eyebrow: "Applications",
@@ -245,7 +245,7 @@ export const ui = {
   projectsPage: {
     eyebrow: "Projects",
     title: "Industrial capability, proven on site",
-    lead: "Pilots and PoCs that put MINERVA to work in live industrial environments. Each is labelled with its real stage — pilot or PoC — and only reports figures from the project record.",
+    lead: "Projects that put MINERVA to work in industrial environments. Each is labelled with its real stage and only reports figures from the project record.",
     matrixEyebrow: "Capabilities demonstrated",
     matrixTitle: "What the platform has done, and where",
     matrixLead: "Each row is an industrial capability; each column a project where it is in use.",

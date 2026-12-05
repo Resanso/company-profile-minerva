@@ -27,13 +27,9 @@ const entryText: Record<string, { name: string; detail: string }> = {
     name: "Ericsson 5G Innovation Center — Garuda Spark Innovation Hub",
     detail: "MINERVA dipresentasikan sebagai solusi unggulan saat peresmian hub · 26 Agustus 2026, BSD City",
   },
-  "Aluminium processing plant": {
-    name: "Pabrik pengolahan aluminium",
-    detail: "10 aset dipantau · 90 hari data operasional diproses",
-  },
   "GMF AeroAsia — Project IntegrateX": {
     name: "GMF AeroAsia — Project IntegrateX",
-    detail: "Pemantauan keselamatan forklift di atas Ericsson Private 5G · diimplementasikan pada satu forklift, Okt 2026",
+    detail: "Pemantauan keselamatan forklift di atas Ericsson Private 5G · PoC terimplementasi 26 Nov 2026, Biomedical Campus BSD",
   },
 };
 

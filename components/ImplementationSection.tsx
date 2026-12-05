@@ -6,8 +6,7 @@ import { DrawLine, RevealGroup, RevealItem, Reveal } from "@/components/motion";
 
 /**
  * Company profile page 08 — Industrial Implementation. Shows the real
- * deployment architecture end to end, paired with an actual photograph from
- * the pilot site (not a 3D illustration) — the brief is explicit that this
+ * deployment architecture end to end, paired with the MINERVA dashboard — the brief is explicit that this
  * page should prove the technology exists beyond the lab. The chain draws in
  * step by step as it scrolls into view.
  */
@@ -60,26 +59,18 @@ export function ImplementationSection({ c }: { c: Content }) {
             <div className="col-span-2 aspect-[16/10] overflow-hidden bg-surface-sunken">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/pilot/Pilot.jpeg"
-                alt={c.projects[0].gallery?.[0]?.alt ?? ""}
+                src="/compro-dashboard.gif"
+                alt="MINERVA dashboard"
                 className="h-full w-full object-cover"
               />
             </div>
-            <div className="aspect-square overflow-hidden bg-surface-sunken">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/pilot/Pilot2.jpeg"
-                alt={c.projects[0].gallery?.[1]?.alt ?? ""}
-                className="h-full w-full object-cover"
-              />
-            </div>
-            <div className="flex aspect-square flex-col justify-center border border-line px-6">
+            <div className="col-span-2 flex flex-col justify-center border border-line px-6 py-6">
               <p className="type-eyebrow text-ink-subtle">{t.status}</p>
               <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink">{t.statusValue}</p>
             </div>
           </div>
           <div className="mt-8">
-            <Action href="/projects/aluminium-processing-plant" variant="quiet">
+            <Action href="/projects/integratex-forklift-safety" variant="quiet">
               {t.caseStudy} →
             </Action>
           </div>

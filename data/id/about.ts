@@ -50,18 +50,18 @@ export const visionMission: Content["visionMission"] = {
 // Job titles are kept in English, as is customary in Indonesian companies.
 export const team: Content["team"] = localize(enTeam, (m) => m.name, {
   "Adrian Badjideh": {
-    role: "Co-founder & Chief Executive Officer",
+    role: "Founder & Chief Executive Officer",
     description:
-      "Lebih dari 6 tahun di bidang AI engineering, sebelumnya database scientist di Siemens Healthineers. Memimpin strategi dan kemitraan industri.",
+      "Memimpin strategi, kemitraan industri, dan delivery proyek.",
   },
   "Dhafin Rizki": {
-    role: "Co-founder & Chief Operating Officer",
+    role: "Head of Operational",
     description:
-      "Lebih dari 3 tahun di bidang operasional industri dan penerapan digital twin. Menjalankan delivery di seluruh lokasi pilot.",
+      "Menjalankan operasional proyek, penjadwalan, dan koordinasi dengan klien serta mitra program.",
   },
   "Resan So": {
-    role: "Co-founder & Chief Technology Officer",
+    role: "Lead Engineer & Tech Lead",
     description:
-      "Lebih dari 3 tahun membangun perangkat lunak dan sistem IoT. Bertanggung jawab atas arsitektur platform dan lapisan data industri.",
+      "Bertanggung jawab atas arsitektur platform, perangkat edge, dan lapisan data industri.",
   },
 });

@@ -89,7 +89,7 @@ export const industries: Content["industries"] = localize(enIndustries, (i) => i
     problem: "Alat berat beroperasi terus-menerus dengan sedikit ruang untuk kejutan.",
     capability: ["Kecerdasan Aset", "Pemantauan Peralatan", "Optimasi Energi"],
     summary:
-      "Smelter, casthouse, dan pabrik pengolahan menjalankan proses bersuhu tinggi, berkelanjutan, dan padat energi dengan peralatan berat. MINERVA sudah dipilotkan di sebuah pabrik pengolahan aluminium, mengubah sinyal peralatan menjadi digital twin langsung dengan analitik di atasnya.",
+      "Smelter, casthouse, dan pabrik pengolahan menjalankan proses bersuhu tinggi, berkelanjutan, dan padat energi dengan peralatan berat. MINERVA mengubah sinyal peralatan dan proses menjadi digital twin langsung dengan analitik di atasnya, sehingga penyimpangan terlihat sebelum menjadi henti operasi.",
     challenges: [
       {
         title: "Peralatan berkelanjutan berisiko tinggi",
@@ -149,7 +149,7 @@ export const industries: Content["industries"] = localize(enIndustries, (i) => i
       },
     ],
     firstStep:
-      "Mulai dari titik awal pilot: sekelompok aset produksi yang ditentukan, terhubung melalui PLC yang sudah ada, digital twin dari area tersebut, dan analitik atas riwayat operasionalnya.",
+      "Mulai dari skala kecil: sekelompok aset produksi yang ditentukan, terhubung melalui PLC yang sudah ada, digital twin dari area tersebut, dan analitik atas riwayat operasionalnya.",
   },
   "aviation-mro": {
     name: "Penerbangan & MRO",

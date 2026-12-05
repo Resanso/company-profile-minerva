@@ -27,7 +27,7 @@ export const ProfessionalContactSection: React.FC<ContactSectionProps> = ({
   title = "Let's Discuss Your Manufacturing Transformation",
   subtitle = "Connect with us to explore how MINERVA can optimize your industrial operations. Our team is ready to answer your questions and provide tailored solutions.",
   contactEmail = "minervaenergyid@gmail.com",
-  contactPhone = "+62 822-1725-7007",
+  contactPhone = "+62 823-1287-2177",
   location = "Jl. Telekomunikasi No. 1, Terusan Buahbatu, Bojongsoang, Kabupaten Bandung, Jawa Barat 40257",
   onSubmit,
 }) => {

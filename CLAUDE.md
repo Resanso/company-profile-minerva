@@ -4,12 +4,13 @@ Codebase knowledge for working in this repo. Last updated 2026-10-21.
 
 ## What this is
 
-A bilingual (English / Bahasa Indonesia) multi-page company-profile website for **Future Tech** (legal entity: PT Teknologi Industri Futuristik, Tangerang, NIB 1000000011214730) and its flagship product **MINERVA — Industrial Intelligence Platform** (digital twin + industrial AI). Audience is B2B/enterprise: industrial decision makers, strategic partners (Ericsson etc.), government/SOE, investors.
+A bilingual (English / Bahasa Indonesia) multi-page company-profile website for **Future Tech** (legal entity: PT Teknologi Industri Futuristik, Tangerang, NIB 2109260026016) and its flagship product **MINERVA — Industrial Intelligence Platform** (digital twin + industrial AI). Audience is B2B/enterprise: industrial decision makers, strategic partners (Ericsson etc.), government/SOE, investors.
 
 Content direction comes from **`Final Brief — Future Tech Company Profile Redesign (1).md`** (repo root). Read its §13 "Non-negotiables" before changing copy. Key ones:
 
 - MINERVA is the centrepiece of the technology narrative, but Future Tech (company) and MINERVA (product) are kept separate.
-- Ericsson Hackathon 2025 win and the aluminium plant pilot must be clearly visible.
+- Ericsson Hackathon 2025 win must be clearly visible.
+- **Confidentiality (Dec 2026):** the founding team's 2024 metals-processing research is NOT a Future Tech project and is confidential. Never mention the client, the metal, the site, its photos, 3D models or figures anywhere on the site. Plant photos and casthouse 3D models were moved out to `../_removed_from_site/`.
 - **Never fabricate quantitative impact.** Distinguish PoC / pilot / implementation / deployment.
 - 5G is an enabler, not the company's identity. AI is a capability, not the whole positioning.
 - Ecosystem/partners: Ericsson + other *validated* partners only; every partner shows its relationship label.
@@ -18,7 +19,7 @@ The company vision (Future Tech Industries — deep tech for security, food and 
 
 Structure and layout follow **siemens.com** (hub home page, mega menu, depth on sub-pages); motion follows **hire.ada4career.com** (quiet rises, blur-in words, live dots, step walkthrough).
 
-Project facts (aluminium plant, IntegrateX use cases, team bios) come from the IntegrateX proposal PDF at `../../GMF Use Case/Future Tech MINERVA Project IntegrateX Impactto Komdigi Ericsson.pdf`. Budget figures are intentionally never shown.
+Project facts (IntegrateX use cases) come from the IntegrateX proposal PDF at `../../GMF Use Case/Future Tech MINERVA Project IntegrateX Impactto Komdigi Ericsson.pdf`. Budget figures are intentionally never shown.
 
 `README.md` is outdated. Trust the code, this file and the brief.
 
@@ -79,7 +80,7 @@ Project facts (aluminium plant, IntegrateX use cases, team bios) come from the I
 
 ### Projects (the industrial proof)
 
-`data/en/projects.ts`: `aluminium-processing-plant` (Pilot — 10 assets, 90 days of data) and `integratex-forklift-safety` (PoC at GMF AeroAsia on Ericsson Private 5G — **only Use Case 02 went ahead, on one forklift**, "PoC implemented · Oct 2026"). Use Case 01 (engine/APU stand tracking) did not happen — don't reintroduce it. Describe the PoC's objectives, not results, until there is a PoC report. Highlight values must stay short (one number/word) to fit the card grid; put words in the label.
+`data/en/projects.ts`: `integratex-forklift-safety` only (PoC for GMF AeroAsia on Ericsson Private 5G, tested at Garuda Spark Innovation Hub, Biomedical Campus BSD; Future Tech = main contractor for Use Case 2; **only Use Case 02 went ahead, on one forklift**, "PoC implemented · 26 Nov 2026"). Use Case 01 (engine/APU stand tracking) did not happen — don't reintroduce it. Describe the PoC's objectives, not results, until there is a PoC report. Highlight values must stay short (one number/word) to fit the card grid; put words in the label.
 
 ## Design system (`app/globals.css`, `components/ui/section.tsx`)
 

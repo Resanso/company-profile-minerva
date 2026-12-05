@@ -28,7 +28,7 @@ export const partners: Partner[] = [
     name: "Ericsson",
     logo: "/partners/ericsson.png",
     relationship: "Technology partner",
-    role: "Private 5G connectivity & positioning partner — Project IntegrateX",
+    role: "Private 5G connectivity — Project IntegrateX",
     heightClass: "h-12 md:h-14",
   },
   {
@@ -83,15 +83,9 @@ export const ecosystem: EcosystemGroup[] = [
     title: "Industrial validation",
     entries: [
       {
-        name: "Aluminium processing plant",
-        relationship: "Pilot",
-        detail: "10 assets monitored · 90 days of operational data processed",
-        href: "/projects/aluminium-processing-plant",
-      },
-      {
         name: "GMF AeroAsia — Project IntegrateX",
         relationship: "PoC",
-        detail: "Forklift safety monitoring on Ericsson Private 5G · implemented on one forklift, Oct 2026",
+        detail: "Forklift safety monitoring on Ericsson Private 5G · PoC implemented 26 Nov 2026, Biomedical Campus BSD",
         href: "/projects/integratex-forklift-safety",
       },
     ],

@@ -71,10 +71,10 @@ export function ContactForm({ t }: { t: Content["ui"]["contact"] }) {
             <dt className="type-eyebrow text-ink-subtle">{t.phone}</dt>
             <dd>
               <a
-                href="tel:+6282217257007"
+                href="tel:+6282312872177"
                 className="text-ink transition-colors hover:text-accent"
               >
-                +62 822-1725-7007
+                +62 823-1287-2177
               </a>
             </dd>
           </div>

@@ -15,11 +15,11 @@ export interface NewsItem {
 
 export const news: NewsItem[] = [
   {
-    date: "October 2026",
+    date: "26 November 2026",
     category: "Project IntegrateX",
-    title: "Forklift safety PoC on Private 5G at GMF AeroAsia",
+    title: "Forklift safety PoC on Private 5G for GMF AeroAsia",
     description:
-      "MINERVA forklift safety monitoring — AI cameras, geofencing and real-time alerts — implemented on one forklift over Ericsson Private 5G, under the Komdigi × Garuda Spark IntegrateX program.",
+      "MINERVA forklift safety monitoring — AI cameras, geofencing and real-time alerts — implemented on one forklift over Ericsson Private 5G at the Garuda Spark Innovation Hub, Biomedical Campus BSD, under the Komdigi × Garuda Spark IntegrateX program, with Future Tech as main contractor for Use Case 2.",
     href: "/projects/integratex-forklift-safety",
   },
   {
@@ -35,17 +35,8 @@ export const news: NewsItem[] = [
     category: "Recognition",
     title: "MINERVA wins Hackathon 2025 — Ericsson & Qualcomm",
     description:
-      "First place among 50 teams at the hackathon organised by Ericsson and Qualcomm with Kemenperin and Komdigi.",
+      "First place among 50+ teams at the hackathon organised by Ericsson and Qualcomm with Kemenperin and Komdigi.",
     href: "/portofolio",
     image: { src: "/hackathon-winner.JPG", alt: "The Future Tech team after winning Hackathon 2025" },
-  },
-  {
-    date: "2025",
-    category: "Industrial validation",
-    title: "Pilot in a live aluminium processing plant",
-    description:
-      "MINERVA monitoring 10 production assets, with 90 days of operational data processed through the platform.",
-    href: "/projects/aluminium-processing-plant",
-    image: { src: "/pilot/Pilot2.jpeg", alt: "MINERVA pilot at the aluminium processing plant" },
   },
 ];

@@ -5,7 +5,7 @@ export const ui: Content["ui"] = {
   meta: {
     siteTitle: "Future Tech — Kecerdasan Industri untuk Dunia Fisik",
     siteDescription:
-      "Future Tech membangun sistem kecerdasan industri yang menghubungkan aset fisik, data industri, digital twin, dan AI. MINERVA, platform unggulannya, telah terbukti di pabrik pengolahan aluminium yang beroperasi dan dalam PoC Private 5G bersama Ericsson.",
+      "Future Tech membangun sistem kecerdasan industri yang menghubungkan aset fisik, data industri, digital twin, dan AI. MINERVA, platform unggulannya, menjuarai Ericsson Hackathon 2025 dan telah didemonstrasikan dalam PoC keselamatan forklift di atas Ericsson Private 5G pada Project IntegrateX.",
   },
   common: {
     home: "Beranda",
@@ -49,7 +49,7 @@ export const ui: Content["ui"] = {
     projects: {
       label: "Proyek",
       intro:
-        "Pilot dan PoC yang menerapkan MINERVA di lingkungan industri yang beroperasi — dengan tahapan masing-masing dinyatakan secara jelas.",
+        "Proyek yang menerapkan MINERVA di lingkungan industri — dengan tahapan masing-masing dinyatakan secara jelas.",
       pilots: "Pilot industri",
       integratex: "Project IntegrateX · Private 5G",
       matrix: "Kapabilitas yang telah didemonstrasikan",
@@ -209,8 +209,8 @@ export const ui: Content["ui"] = {
     eyebrow: "Implementasi industri",
     title: "Dibangun di sekitar sistem industri nyata",
     status: "Status",
-    statusValue: "Implementasi pilot, pabrik pengolahan aluminium",
-    caseStudy: "Baca studi kasus pabrik aluminium",
+    statusValue: "PoC terimplementasi 26 Nov 2026 · Project IntegrateX, Biomedical Campus BSD",
+    caseStudy: "Baca studi kasus IntegrateX",
   },
   applications: {
     eyebrow: "Aplikasi",
@@ -241,7 +241,7 @@ export const ui: Content["ui"] = {
   projectsPage: {
     eyebrow: "Proyek",
     title: "Kapabilitas industri, terbukti di lokasi",
-    lead: "Pilot dan PoC yang menerapkan MINERVA di lingkungan industri yang beroperasi. Masing-masing diberi label sesuai tahapan sebenarnya — pilot atau PoC — dan hanya mencantumkan angka dari catatan proyek.",
+    lead: "Proyek yang menerapkan MINERVA di lingkungan industri. Masing-masing diberi label sesuai tahapan sebenarnya dan hanya mencantumkan angka dari catatan proyek.",
     matrixEyebrow: "Kapabilitas yang telah didemonstrasikan",
     matrixTitle: "Apa yang telah dilakukan platform, dan di mana",
     matrixLead: "Setiap baris adalah kapabilitas industri; setiap kolom adalah proyek tempat kapabilitas tersebut digunakan.",

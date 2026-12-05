@@ -20,8 +20,7 @@ const rise = (delay: number) => ({
 });
 
 /**
- * Home hero (chosen direction "B"): full-bleed photograph from the aluminium
- * plant pilot with a slow push-in, the positioning headline, and a live
+ * Home hero (chosen direction "B"): deep background, the positioning headline, and a live
  * pipeline panel on the right. MINERVA's four layers light up in turn along a
  * rail carrying a data pulse; the active layer opens a small animated visual
  * of what it does — sensor traces, the twin drawing itself, an anomaly being
@@ -34,15 +33,6 @@ export function HomeHero({ t }: { t: Content["ui"]["home"]["hero"] }) {
 
   return (
     <section id="home" ref={ref} data-analytics-area="hero" className="relative isolate overflow-hidden bg-deep text-white">
-      <motion.img
-        aria-hidden
-        src="/pilot/Pilot2.jpeg"
-        alt=""
-        className="absolute inset-0 -z-10 h-full w-full object-cover"
-        initial={{ scale: 1.12 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 14, ease: "linear" }}
-      />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-deep via-deep/80 to-deep/40" />
 
       <div className="mx-auto grid min-h-[44rem] w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 py-20 lg:grid-cols-[1.15fr_1fr] lg:px-10">

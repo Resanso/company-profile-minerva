@@ -38,7 +38,7 @@ function st(step: number, from: number, hl: number[] = [], alert: number[] = [])
   return "on";
 }
 
-/* ── Shared plant: aluminium casthouse floor ─────────────────────────── */
+/* ── Shared plant: metals processing floor ─────────────────────────── */
 
 type PlantStates = {
   plant: IsoState;
@@ -144,7 +144,7 @@ export function HeroScene({ step, t, label }: { step: number; t: IsoText; label:
 
 const xyz = ([x, y, z]: [number, number, number]) => ({ x, y, z });
 
-/* ── Project: aluminium processing plant (5-step pipeline) ──────────── */
+/* ── Metals processing scene (5-step pipeline) ──────────── */
 
 function AluminiumScene({ step, t, label }: { step: number; t: IsoText; label: string }) {
   return (
@@ -282,7 +282,7 @@ export const projectScenes: Record<
   string,
   (props: { step: number; t: IsoText; label: string }) => React.ReactElement
 > = {
-  "aluminium-processing-plant": AluminiumScene,
+  "metals-processing": AluminiumScene,
   "integratex-forklift-safety": ForkliftScene,
 };
 

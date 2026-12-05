@@ -55,23 +55,23 @@ export interface TeamMember {
 export const team: TeamMember[] = [
   {
     name: "Adrian Badjideh",
-    role: "Co-founder & Chief Executive Officer",
+    role: "Founder & Chief Executive Officer",
     image: "/team/Adrian.jpeg",
     description:
-      "6+ years in AI engineering, formerly a database scientist at Siemens Healthineers. Leads strategy and industrial partnerships.",
+      "Leads strategy, industrial partnerships and project delivery.",
   },
   {
     name: "Dhafin Rizki",
-    role: "Co-founder & Chief Operating Officer",
+    role: "Head of Operational",
     image: "/team/Dhafin.jpeg",
     description:
-      "3+ years in industrial operations and digital twin deployment. Runs delivery across pilot sites.",
+      "Runs project operations, scheduling and coordination with clients and programme partners.",
   },
   {
     name: "Resan So",
-    role: "Co-founder & Chief Technology Officer",
+    role: "Lead Engineer & Tech Lead",
     image: "/team/Resan.jpeg",
     description:
-      "3+ years building software and IoT systems. Owns the platform architecture and the industrial data layer.",
+      "Owns the platform architecture, the edge devices and the industrial data layer.",
   },
 ];

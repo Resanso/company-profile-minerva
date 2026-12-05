@@ -87,7 +87,7 @@ export function buildNavigation(c: Content): NavItem[] {
       groups: [
         { title: n.projects.pilots, links: c.projects.filter((p) => p.stage === "Pilot").map(projectLink) },
         { title: n.projects.integratex, links: c.projects.filter((p) => p.stage === "PoC").map(projectLink) },
-      ],
+      ].filter((g) => g.links.length > 0),
       featured: {
         eyebrow: featured.status,
         title: featured.title,

@@ -45,7 +45,7 @@ export function Footer({ navigation, ui }: { navigation: NavItem[]; ui: Content[
                 <br />
                 {f.legalForm}
                 <br />
-                NIB: 1000000011214730
+                NIB: 2109260026016
                 <br />
                 <a
                   href="mailto:minervaenergyid@gmail.com"
@@ -54,8 +54,8 @@ export function Footer({ navigation, ui }: { navigation: NavItem[]; ui: Content[
                   minervaenergyid@gmail.com
                 </a>
                 <br />
-                <a href="tel:+6282217257007" className="transition-colors hover:text-ink-strong">
-                  +62 822-1725-7007
+                <a href="tel:+6282312872177" className="transition-colors hover:text-ink-strong">
+                  +62 823-1287-2177
                 </a>
               </address>
             </div>

@@ -105,9 +105,9 @@ export const industries: Industry[] = [
     name: "Mining & Smelting",
     problem: "Heavy equipment runs continuously with little room for surprises.",
     capability: ["Asset Intelligence", "Equipment Monitoring", "Energy Optimization"],
-    projectSlugs: ["aluminium-processing-plant"],
+    projectSlugs: [],
     summary:
-      "Smelters, casthouses and processing plants run hot, continuous and energy-intensive processes on heavy equipment. MINERVA is already piloted in an aluminium processing plant, turning equipment signals into a live digital twin with analytics on top.",
+      "Smelters, casthouses and processing plants run hot, continuous and energy-intensive processes on heavy equipment. MINERVA turns equipment and process signals into a live digital twin with analytics on top, so deviations are seen before they become stoppages.",
     challenges: [
       {
         title: "Continuous, high-stakes equipment",
@@ -154,7 +154,7 @@ export const industries: Industry[] = [
         description: "Energy use broken down by equipment and process state to target efficiency improvements.",
       },
     ],
-    firstStep: "Start where the pilot started: a defined group of production assets connected through existing PLCs, a digital twin of that area, and analytics on its operational history.",
+    firstStep: "Start small: a defined group of production assets connected through existing PLCs, a digital twin of that area, and analytics on its operational history.",
   },
   {
     index: "03",

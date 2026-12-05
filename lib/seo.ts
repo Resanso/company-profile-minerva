@@ -120,7 +120,7 @@ export function getOrganizationSchema() {
     url: siteConfig.url,
     logo: `${siteConfig.url}/brand/future-tech-logo.png`,
     email: 'minervaenergyid@gmail.com',
-    telephone: '+62-822-1725-7007',
+    telephone: '+62-823-1287-2177',
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Jl. Telekomunikasi No. 1, Terusan Buahbatu, Bojongsoang',

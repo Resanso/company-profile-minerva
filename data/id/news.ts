@@ -11,11 +11,11 @@ type NewsText = {
 
 const text: Record<string, NewsText> = {
   "/projects/integratex-forklift-safety": {
-    date: "Oktober 2026",
+    date: "26 November 2026",
     category: "Project IntegrateX",
-    title: "PoC keselamatan forklift di atas Private 5G di GMF AeroAsia",
+    title: "PoC keselamatan forklift di atas Private 5G untuk GMF AeroAsia",
     description:
-      "Pemantauan keselamatan forklift MINERVA — kamera AI, geofencing, dan peringatan real-time — diimplementasikan pada satu forklift melalui Ericsson Private 5G, dalam program IntegrateX Komdigi × Garuda Spark.",
+      "Pemantauan keselamatan forklift MINERVA — kamera AI, geofencing, dan peringatan real-time — diimplementasikan pada satu forklift melalui Ericsson Private 5G di Garuda Spark Innovation Hub, Biomedical Campus BSD, dalam program IntegrateX Komdigi × Garuda Spark, dengan Future Tech sebagai main contractor Use Case 2.",
   },
   "/news#media": {
     date: "26 Agustus 2026",
@@ -29,16 +29,8 @@ const text: Record<string, NewsText> = {
     category: "Pengakuan",
     title: "MINERVA juara Hackathon 2025 — Ericsson & Qualcomm",
     description:
-      "Juara pertama dari 50 tim dalam hackathon yang diselenggarakan oleh Ericsson dan Qualcomm bersama Kemenperin dan Komdigi.",
+      "Juara pertama dari 50+ tim dalam hackathon yang diselenggarakan oleh Ericsson dan Qualcomm bersama Kemenperin dan Komdigi.",
     imageAlt: "Tim Future Tech setelah menjuarai Hackathon 2025",
-  },
-  "/projects/aluminium-processing-plant": {
-    date: "2025",
-    category: "Validasi industri",
-    title: "Pilot di pabrik pengolahan aluminium yang beroperasi",
-    description:
-      "MINERVA memantau 10 aset produksi, dengan 90 hari data operasional yang telah diproses melalui platform.",
-    imageAlt: "Pilot MINERVA di pabrik pengolahan aluminium",
   },
 };
 

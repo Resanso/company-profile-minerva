@@ -14,7 +14,7 @@ export const hackathonArticle: Content["hackathonArticle"] = {
   imageAlt: "Para pemenang Hackathon 2025",
   caption: "Para pemenang Hackathon 2025 powered by Ericsson dan Qualcomm di FX Sudirman, Jakarta, Jumat (14/11).",
   intro:
-    "Hackathon 2025 merupakan hasil kolaborasi antara Ericsson dan Qualcomm, bekerja sama dengan Kementerian Perindustrian (Kemenperin) serta Kementerian Komunikasi dan Digital (Komdigi). Kompetisi ini dirancang untuk menjaring talenta digital yang mampu menciptakan solusi nyata bagi industri di Indonesia. Kompetisi diikuti 50 tim dan diseleksi menjadi 30 tim sebelum babak final.",
+    "Hackathon 2025 merupakan hasil kolaborasi antara Ericsson dan Qualcomm, bekerja sama dengan Kementerian Perindustrian (Kemenperin) serta Kementerian Komunikasi dan Digital (Komdigi). Kompetisi ini dirancang untuk menjaring talenta digital yang mampu menciptakan solusi nyata bagi industri di Indonesia. Kompetisi diikuti 50+ tim dan diseleksi menjadi 30 tim sebelum babak final.",
   quote:
     "Kami membangun MINERVA, AI Power Optimization Digital Twin dengan konektivitas 5G real-time untuk manufaktur cerdas, proaktif, dan berkelanjutan.",
   quoteBy: "Perwakilan Tim Future Tech",

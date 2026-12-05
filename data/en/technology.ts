@@ -174,7 +174,6 @@ export const technologyTopics: TechnologyTopic[] = [
     description:
       "Assets and processes represented digitally and kept synchronised with the plant — the shared reference that analytics, simulation and operators all read from.",
     href: "/technology#foundation",
-    projectSlug: "aluminium-processing-plant",
     productId: 1,
   },
   {
@@ -184,7 +183,6 @@ export const technologyTopics: TechnologyTopic[] = [
     description:
       "Machine learning, anomaly detection and predictive analytics applied to data that is already mapped to assets and processes — so every output is attributable.",
     href: "/technology#foundation",
-    projectSlug: "aluminium-processing-plant",
     productId: 3,
   },
   {
