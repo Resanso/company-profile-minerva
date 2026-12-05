@@ -34,7 +34,7 @@ export default async function HomePage({ params }: LangParams) {
     <>
       <HomeHero t={h.hero} />
 
-      {/* ── Latest project: a case-study card overlapping the hero ── */}
+      {/* ── Latest project: announcement bar under the hero ── */}
       {latest && <LatestProject c={c} project={latest} />}
 
       <PartnersBar c={c} />

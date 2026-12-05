@@ -15,8 +15,6 @@ const rise = (delay: number) => ({
  * Home hero: one real IntegrateX field photo, full bleed under a navy tint,
  * and the tagline over it.
  * The only motion is a slow settle of the photo and the text rising in.
- * The bottom padding leaves room for the latest-project card that overlaps
- * the hero's lower edge (app/[lang]/(site)/page.tsx).
  */
 export function HomeHero({ t }: { t: Content["ui"]["home"]["hero"] }) {
   const reduced = useReducedMotion();
@@ -35,7 +33,7 @@ export function HomeHero({ t }: { t: Content["ui"]["home"]["hero"] }) {
         <div aria-hidden className="absolute inset-0 -z-10 bg-deep/70 md:bg-deep/65" />
 
         <div className="mx-auto flex min-h-[38rem] w-full max-w-7xl flex-col px-6 md:min-h-[42rem] lg:px-10">
-          <div className="mt-auto max-w-3xl pb-28 pt-24 md:pb-36">
+          <div className="mt-auto max-w-3xl pb-16 pt-24 md:pb-20">
             <motion.p {...rise(0)} className="type-eyebrow text-accent-on-deep">
               {t.eyebrow}
             </motion.p>
