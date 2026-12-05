@@ -90,22 +90,22 @@ export const applications: Content["applications"] = localize(enApplications, (a
 
 export const whyFutureTech: Content["whyFutureTech"] = localize(enWhyFutureTech, (w) => w.index, {
   "01": {
-    title: "Penerapan Fleksibel",
-    description: "Arsitektur edge, on-premise, dan cloud.",
+    title: "Menyesuaikan kondisi lokasi Anda",
+    description: "Deteksi berjalan di edge dan alarm tetap bunyi tanpa jaringan. Platform di-hosting di cloud, dengan opsi on-premise yang divalidasi dalam pilot.",
   },
   "02": {
-    title: "Integrasi Terbuka",
-    description: "Dirancang untuk terhubung dengan infrastruktur industri yang sudah ada.",
+    title: "Bekerja dengan yang sudah Anda punya",
+    description: "Kami membaca dari peralatan, kamera dan sistem kendali yang sudah ada. Read-only secara default: tidak ada yang ditulis balik.",
   },
   "03": {
-    title: "Kustomisasi Mendalam",
-    description: "Kecerdasan industri yang disesuaikan dengan proses dan kebutuhan operasional spesifik.",
+    title: "Satu tim, dari sensor hingga keputusan",
+    description: "Engineer yang sama merancang, membangun, menguji dan mendokumentasikan setiap lapisan, seperti di IntegrateX.",
   },
   "04": {
-    title: "Dari Pilot ke Penerapan",
-    description: "Dirancang untuk bergerak dari PoC industri menuju penerapan yang praktis.",
+    title: "Bukti sebelum skala",
+    description: "Mulai dengan PoC terukur yang dinilai dengan KPI yang Anda sepakati di awal. Perluas hanya setelah lulus.",
   },
 });
 
 export const whyFutureTechPositioning: Content["whyFutureTechPositioning"] =
-  "Kecerdasan industri berkelas enterprise dengan fleksibilitas dan kecepatan sebuah perusahaan deep-tech.";
+  "Tanggung jawab seorang main contractor, dengan kecepatan tim engineering yang fokus: kontrak ditandatangani 9 November, diserahkan dan lulus 26 November.";

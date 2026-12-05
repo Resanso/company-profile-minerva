@@ -113,26 +113,26 @@ export const applications: Application[] = [
 export const whyFutureTech = [
   {
     index: "01",
-    title: "Flexible Deployment",
-    description: "Edge, on-premise and cloud architectures.",
+    title: "Fits your site's constraints",
+    description: "Detection runs at the edge and keeps alarming without a network. The platform is cloud-hosted, with an on-premise option to validate in a pilot.",
   },
   {
     index: "02",
-    title: "Open Integration",
-    description: "Designed to connect with existing industrial infrastructure.",
+    title: "Works with what you already run",
+    description: "We read from your existing equipment, cameras and control systems. Read-only by default: nothing is written back.",
   },
   {
     index: "03",
-    title: "Deep Customization",
+    title: "One team, sensor to decision",
     description:
-      "Industrial intelligence adapted to specific processes and operational requirements.",
+      "The same engineers design, build, test and document every layer, as they did in IntegrateX.",
   },
   {
     index: "04",
-    title: "Pilot-to-Deployment",
-    description: "Designed to move from industrial PoC toward practical deployment.",
+    title: "Proof before scale",
+    description: "Start with a scoped PoC judged against KPIs you agree up front. Extend only once it has passed.",
   },
 ];
 
 export const whyFutureTechPositioning =
-  "Enterprise-grade industrial intelligence with the flexibility and speed of a deep-tech company.";
+  "The accountability of a main contractor, with the speed of a focused engineering team: signed on 9 November, delivered and passed on 26 November.";

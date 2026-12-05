@@ -48,8 +48,8 @@ export const visionMission = {
 export const profile = {
   title: "Built in research. Proven on the floor.",
   paragraphs: [
-    "Future Tech Industries has its roots in industrial research. In 2024, members of the founding team worked as research engineers on the digitalisation of a large industrial process operation. That experience still shapes how we design for process industries. In 2025 the team built MINERVA, an industrial intelligence platform that took #1 at the Ericsson Hackathon 2025. After a showcase at the national 5G Innovation Center, the team incorporated as PT Teknologi Industri Futuristik in September 2026.",
-    "Weeks later, Future Tech signed its first contract as main contractor in the IntegrateX innovation programme and delivered a working AI safety system on a real forklift. Today the company builds MINERVA applications for smelting, mining and manufacturing operations whose data is fragmented and whose decisions cannot wait.",
+    "In 2025 the founding team built MINERVA, an industrial intelligence platform that took #1 at the Ericsson Hackathon 2025. After a showcase at the national 5G Innovation Center, the team incorporated as PT Teknologi Industri Futuristik in September 2026.",
+    "Weeks later, Future Tech signed its first contract as main contractor in the IntegrateX innovation programme and delivered a working AI safety system on a real forklift. Today we offer ARGUS for sites where people and vehicles share the floor, and are looking for a first pilot partner for FLUX in process industries whose data is fragmented and whose decisions cannot wait.",
   ],
 };
 

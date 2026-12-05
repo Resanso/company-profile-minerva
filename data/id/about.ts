@@ -69,8 +69,8 @@ export const team: Content["team"] = localize(enTeam, (m) => m.name, {
 export const profile: Content["profile"] = {
   title: "Lahir dari riset. Terbukti di lapangan.",
   paragraphs: [
-    "Future Tech Industries berakar pada riset industri. Pada 2024, sebagian anggota tim pendiri bekerja sebagai research engineer dalam digitalisasi sebuah operasi proses industri berskala besar. Pengalaman itu masih membentuk cara kami merancang untuk industri proses. Pada 2025 tim membangun MINERVA, platform intelijen industri yang meraih peringkat #1 di Ericsson Hackathon 2025. Setelah ditampilkan di 5G Innovation Center nasional, tim berbadan hukum sebagai PT Teknologi Industri Futuristik pada September 2026.",
-    "Beberapa minggu kemudian, Future Tech menandatangani kontrak pertamanya sebagai main contractor dalam program inovasi IntegrateX dan menghadirkan sistem keselamatan AI yang berfungsi pada forklift sungguhan. Kini perusahaan membangun aplikasi MINERVA untuk operasi peleburan, pertambangan dan manufaktur yang datanya terpecah-pecah dan keputusannya tidak bisa menunggu.",
+    "Pada 2025 tim pendiri membangun MINERVA, platform intelijen industri yang meraih peringkat #1 di Ericsson Hackathon 2025. Setelah ditampilkan di 5G Innovation Center nasional, tim berbadan hukum sebagai PT Teknologi Industri Futuristik pada September 2026.",
+    "Beberapa minggu kemudian, Future Tech menandatangani kontrak pertamanya sebagai main contractor dalam program inovasi IntegrateX dan menghadirkan sistem keselamatan AI yang berfungsi pada forklift sungguhan. Kini kami menawarkan ARGUS untuk lokasi tempat manusia dan kendaraan berbagi area kerja, dan mencari mitra pilot pertama untuk FLUX di industri proses yang datanya terpecah-pecah dan keputusannya tidak bisa menunggu.",
   ],
 };
 

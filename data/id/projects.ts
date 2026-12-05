@@ -67,14 +67,14 @@ const integrateXScopeNote =
 const text: Record<string, ProjectText> = {
   "integratex-forklift-safety": {
     program: "IntegrateX Use Case 2 · Main contractor",
-    title: "Kamera AI dan geofencing untuk keselamatan forklift, di atas Ericsson Private 5G",
+    title: "Keselamatan forklift dengan ARGUS, diserahkan dan lulus",
     shortTitle: "Keselamatan forklift · ARGUS",
     sector: "Penerbangan & MRO",
     site: "Garuda Spark Innovation Hub, Biomedical Campus BSD · use case untuk GMF AeroAsia",
     stageLabel: "Terbukti di lapangan",
     status: "Diserahkan dan lulus uji di lokasi · 26 Nov 2026",
     summary:
-      "Dalam program inovasi IntegrateX, Future Tech merancang, membangun dan membuktikan sistem yang memantau pengemudi dan zona di sekitar forklift, membunyikan alarm di kabin dan mencatat setiap kejadian di alert centre MINERVA. Proof of concept berjalan pada satu forklift di Garuda Spark Innovation Hub, Biomedical Campus BSD, di atas Ericsson Private 5G.",
+      "Forklift berbagi ruang dengan teknisi, dan risiko biasanya baru terlihat kalau kebetulan ada yang mengawasi. Sebagai main contractor IntegrateX Use Case 2, Future Tech merancang, membangun dan menguji ARGUS bersama operator sungguhan di Garuda Spark Innovation Hub, Biomedical Campus BSD, di atas Ericsson Private 5G. Kamera memantau pengemudi dan zona, kabin membunyikan alarm, dan setiap kejadian tercatat di alert centre MINERVA. Dinilai dengan logbook KPI yang disepakati sebelum uji coba pertama, semua kelompok KPI lulus.",
     highlights: [
       { label: "Kelompok KPI lulus (satu dengan catatan)", value: "8/8" },
       { label: "Forklift, dengan operator sungguhan", value: "1" },

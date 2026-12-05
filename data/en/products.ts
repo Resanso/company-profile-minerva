@@ -13,9 +13,9 @@ import type { AnnotatedImage, Maturity } from "@/data/en/projects";
  */
 
 export const minerva = {
-  title: "MINERVA: one operational intelligence layer for industrial sites.",
+  title: "MINERVA: one live picture of your site, and the applications that act on it.",
   summary:
-    "MINERVA is the industrial intelligence platform developed by Future Tech. It connects assets, operational data, digital twins and analytics in one layer, and carries applications for specific industrial problems. Screens on this site use demo data.",
+    "MINERVA is Future Tech's industrial intelligence platform. It brings equipment data, cameras, digital twins and analytics into one layer, and runs applications built for specific operational problems: ARGUS for safety, proven in the field, and FLUX for process intelligence, ready to pilot. Screens on this site use demo data.",
   /** "What works today", graded. */
   today: [
     { label: "Web platform with 3D twin, alerts and AI assistant", maturity: "prototype" },
@@ -40,9 +40,9 @@ export interface MinervaApp {
 export const argus = {
   id: "argus",
   name: "ARGUS",
-  tagline: "Visual intelligence for safer operations.",
+  tagline: "See risk around vehicles before it becomes an incident.",
   summary:
-    "ARGUS turns cameras and positioning into real-time safety alerts for vehicles and people. It was built and tested in IntegrateX Use Case 2.",
+    "ARGUS warns the driver and the control room the moment a driver tires or looks away, or a vehicle enters a restricted zone, and logs every event for review. Delivered in IntegrateX Use Case 2, where every KPI group passed.",
   maturity: "proven",
   image: { src: "/demoday/operator-cameras.jpg", alt: "Operator in the forklift cab, with the ARGUS cabin camera and speakers in view" },
   tested: [
@@ -54,7 +54,7 @@ export const argus = {
   ],
   inDevelopment: ["Indoor positioning for hangars and plants", "Multi-vehicle fleet view", "Additional vehicle types"],
   whereItFits:
-    "Forklifts and heavy vehicles in hangars, warehouses, smelters, mines and ports, wherever people and machines share the floor.",
+    "Forklifts and heavy vehicles in hangars, warehouses, plants, mines and ports: anywhere people and machines share the floor.",
   photo: {
     src: "/demoday/operator-cameras.jpg",
     alt: "Operator in the forklift cab during the IntegrateX trial",
@@ -71,13 +71,13 @@ export const argus = {
 export const flux = {
   id: "flux",
   name: "FLUX",
-  tagline: "Process intelligence for metals operations.",
+  tagline: "One live view of the process, shared by every team.",
   summary:
-    "In smelting and metals processing a deviation is expensive, and the data needed to see it early is spread across systems. FLUX puts the whole process into one live digital twin that process teams share.",
+    "When a process deviation is expensive, the data that would have shown it early is usually spread across separate systems. FLUX brings the process into one live digital twin that operations, maintenance and process teams share, with simulation, predictive and AI modules on top. It is a working prototype on sample data, ready for a first pilot.",
   maturity: "development",
   image: { src: "/minerva/flux-twin.webp", alt: "FLUX live 3D twin with demo data and generalised unit names" },
   /** Must appear near the screens. */
-  status: "Screens shown with sample data and generalised unit names. FLUX is open for pilot projects.",
+  status: "Screens shown with sample data and generalised unit names. FLUX is a working prototype, ready for pilot projects.",
   capabilities: [
     {
       title: "Live 3D twin",

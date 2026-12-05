@@ -148,7 +148,7 @@ export const projects: Project[] = [
   {
     slug: "integratex-forklift-safety",
     program: "IntegrateX Use Case 2 · Main contractor",
-    title: "AI camera and geofencing for forklift safety, on Ericsson Private 5G",
+    title: "Forklift safety with ARGUS, delivered and passed",
     shortTitle: "Forklift safety · ARGUS",
     sector: "Aviation & MRO",
     site: "Garuda Spark Innovation Hub, Biomedical Campus BSD · use case for GMF AeroAsia",
@@ -156,7 +156,7 @@ export const projects: Project[] = [
     stageLabel: "Field-proven",
     status: "Delivered and passed on site · 26 Nov 2026",
     summary:
-      "Under the IntegrateX innovation programme, Future Tech designed, built and proved a system that watches the driver and the zones around a forklift, raises an alarm in the cabin and logs every event in the MINERVA alert centre. The proof of concept ran on one forklift at Garuda Spark Innovation Hub, Biomedical Campus BSD, on Ericsson Private 5G.",
+      "Forklifts share space with technicians, and risk is usually seen only if someone happens to be watching. As main contractor for IntegrateX Use Case 2, Future Tech designed, built and tested ARGUS with a real operator at Garuda Spark Innovation Hub, Biomedical Campus BSD, on Ericsson Private 5G. Cameras watch the driver and the zones, the cabin sounds the alarm, and every event is logged in the MINERVA alert centre. Judged against a KPI logbook agreed before the first trial, every KPI group passed.",
     highlights: [
       { label: "KPI groups passed (one with a note)", value: "8/8" },
       { label: "Forklift, with a real operator", value: "1" },

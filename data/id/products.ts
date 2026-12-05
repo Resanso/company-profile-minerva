@@ -4,9 +4,9 @@ import { argus as enArgus, flux as enFlux, dataPosture as enPosture } from "@/da
 /** Indonesian MINERVA copy. Images, maturity and annotation positions stay single-sourced in data/en. */
 
 export const minerva: Content["minerva"] = {
-  title: "MINERVA: satu lapisan intelijen operasional untuk lokasi industri.",
+  title: "MINERVA: satu gambaran live lokasi Anda, dan aplikasi yang menindaklanjutinya.",
   summary:
-    "MINERVA adalah platform intelijen industri yang dikembangkan oleh Future Tech. Platform ini menghubungkan aset, data operasional, digital twin dan analitik dalam satu lapisan, serta membawa aplikasi untuk masalah industri yang spesifik. Tampilan di situs ini memakai data demo.",
+    "MINERVA adalah platform intelijen industri Future Tech. Platform ini menyatukan data peralatan, kamera, digital twin dan analitik dalam satu lapisan, dan menjalankan aplikasi untuk masalah operasional yang spesifik: ARGUS untuk keselamatan, terbukti di lapangan, dan FLUX untuk intelijen proses, siap dipilotkan. Tampilan di situs ini memakai data demo.",
   today: [
     { label: "Platform web dengan 3D twin, peringatan dan asisten AI", maturity: "prototype" },
     { label: "Alert centre yang dipakai di IntegrateX Use Case 2", maturity: "proven" },
@@ -24,9 +24,9 @@ const argusNotes = [
 
 export const argus: Content["argus"] = {
   ...enArgus,
-  tagline: "Intelijen visual untuk operasi yang lebih aman.",
+  tagline: "Lihat risiko di sekitar kendaraan sebelum menjadi insiden.",
   summary:
-    "ARGUS mengubah kamera dan positioning menjadi peringatan keselamatan real-time untuk kendaraan dan manusia. ARGUS dibangun dan diuji di IntegrateX Use Case 2.",
+    "ARGUS memperingatkan pengemudi dan ruang kontrol begitu pengemudi lelah atau lengah, atau kendaraan masuk zona terlarang, dan mencatat setiap kejadian untuk ditinjau. Diserahkan di IntegrateX Use Case 2, dengan semua kelompok KPI lulus.",
   image: { ...enArgus.image, alt: "Operator di kabin forklift, dengan kamera kabin dan speaker ARGUS terlihat" },
   tested: [
     "Kantuk, distraksi dan penggunaan ponsel oleh pengemudi",
@@ -37,7 +37,7 @@ export const argus: Content["argus"] = {
   ],
   inDevelopment: ["Indoor positioning untuk hangar dan pabrik", "Tampilan armada multi-kendaraan", "Jenis kendaraan tambahan"],
   whereItFits:
-    "Forklift dan kendaraan berat di hangar, gudang, smelter, tambang dan pelabuhan, di mana pun manusia dan mesin berbagi area kerja.",
+    "Forklift dan kendaraan berat di hangar, gudang, pabrik, tambang dan pelabuhan: di mana pun manusia dan mesin berbagi area kerja.",
   photo: {
     ...enArgus.photo,
     alt: "Operator di kabin forklift saat uji coba IntegrateX",
@@ -64,11 +64,11 @@ const fluxNotes = [
 
 export const flux: Content["flux"] = {
   ...enFlux,
-  tagline: "Intelijen proses untuk operasi logam.",
+  tagline: "Satu tampilan live atas proses, dipakai bersama setiap tim.",
   summary:
-    "Dalam peleburan dan pengolahan logam, penyimpangan berbiaya mahal, dan data yang dibutuhkan untuk melihatnya lebih awal tersebar di banyak sistem. FLUX menyatukan seluruh proses dalam satu live digital twin yang dipakai bersama oleh tim proses.",
+    "Saat penyimpangan proses berbiaya mahal, data yang bisa menunjukkannya lebih awal biasanya tersebar di sistem yang terpisah. FLUX menyatukan proses dalam satu live digital twin yang dipakai bersama tim operasi, maintenance dan proses, dengan modul simulasi, prediktif dan AI di atasnya. FLUX adalah prototipe yang berfungsi dengan data contoh, siap untuk pilot pertama.",
   image: { ...enFlux.image, alt: "Live 3D twin FLUX dengan data demo dan nama unit yang digeneralisasi" },
-  status: "Tampilan memakai data contoh dan nama unit yang digeneralisasi. FLUX terbuka untuk proyek pilot.",
+  status: "Tampilan memakai data contoh dan nama unit yang digeneralisasi. FLUX adalah prototipe yang berfungsi, siap untuk proyek pilot.",
   capabilities: enFlux.capabilities.map((cap, i) => {
     const t = fluxCaps[i];
     return {
