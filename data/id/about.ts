@@ -103,7 +103,7 @@ const historyText = [
   },
   {
     date: "26 Nov 2026",
-    title: "PoC diimplementasikan",
+    title: "PoC diserahkan dan lulus uji",
     text: "Demo Day di Biomedical Campus BSD. Semua kelompok KPI dalam logbook akhir lulus.",
   },
   {

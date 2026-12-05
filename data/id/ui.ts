@@ -113,7 +113,7 @@ export const ui: Content["ui"] = {
     teaser: {
       label: "Proyek terbaru",
       title: "Keselamatan forklift ARGUS, berjalan di Ericsson Private 5G",
-      text: "IntegrateX Use Case 2 untuk GMF AeroAsia. PoC diimplementasikan 26 Nov 2026; semua kelompok KPI di logbook akhir lulus.",
+      text: "IntegrateX Use Case 2 untuk GMF AeroAsia. Diserahkan 26 Nov 2026, dengan semua kelompok KPI di logbook akhir lulus.",
       link: "Baca studi kasus",
       image: "/demoday/kit-roof.jpg",
       imageAlt: "ARGUS edge kit, speaker kabin dan kamera terpasang di forklift uji",
@@ -213,7 +213,7 @@ export const ui: Content["ui"] = {
     eyebrow: "Implementasi industri",
     title: "Dibangun di sekitar sistem industri nyata",
     status: "Status",
-    statusValue: "PoC terimplementasi 26 Nov 2026 · Project IntegrateX, Biomedical Campus BSD",
+    statusValue: "Diserahkan dan lulus uji di lokasi, 26 Nov 2026 · Project IntegrateX, Biomedical Campus BSD",
     caseStudy: "Baca studi kasus IntegrateX",
     imageAlt: "Edge unit dan antena ARGUS di pelindung atas forklift uji",
   },

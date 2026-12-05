@@ -92,7 +92,7 @@ export const history: HistoryEntry[] = [
   },
   {
     date: "26 Nov 2026",
-    title: "PoC implemented",
+    title: "PoC delivered and passed",
     text: "Demo Day at Biomedical Campus BSD. Every KPI group in the final logbook passes.",
   },
   {

@@ -12,7 +12,7 @@ export function StageBadge({
   project,
   tone = "light",
 }: {
-  project: Pick<Project, "stage" | "status">;
+  project: Pick<Project, "stage" | "stageLabel" | "status">;
   tone?: "light" | "deep";
 }) {
   const deep = tone === "deep";
@@ -20,7 +20,7 @@ export function StageBadge({
     <span className="inline-flex items-center gap-2">
       <span
         className={cn(
-          "type-eyebrow px-2 py-1 text-[0.6875rem]",
+          "type-eyebrow shrink-0 whitespace-nowrap px-2 py-1 text-[0.6875rem]",
           project.stage === "Pilot"
             ? "bg-accent-green text-white"
             : deep
@@ -28,7 +28,7 @@ export function StageBadge({
               : "border border-accent text-accent",
         )}
       >
-        {project.stage}
+        {project.stageLabel}
       </span>
       <span
         className={cn(

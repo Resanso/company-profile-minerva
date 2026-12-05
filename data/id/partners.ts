@@ -28,7 +28,7 @@ const groups: Record<string, string> = {
   "Ericsson Hackathon 2025": "#1 dari 50+ tim, dengan versi pertama MINERVA · 14 November 2025, Jakarta",
   "Garuda Spark Innovation Hub":
     "MINERVA ditampilkan di 5G Innovation Center Ericsson saat peresmian hub · 26 Agustus 2026, BSD City",
-  "IntegrateX Use Case 2": "PoC keselamatan forklift diimplementasikan 26 November 2026, Biomedical Campus BSD",
+  "IntegrateX Use Case 2": "PoC keselamatan forklift diserahkan dan lulus uji, 26 November 2026, Biomedical Campus BSD",
 };
 
 export const partners: Content["partners"] = enPartners.map(tr);

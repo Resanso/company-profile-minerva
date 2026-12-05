@@ -71,7 +71,7 @@ export const ecosystem: EcosystemGroup[] = [
   },
   {
     title: "IntegrateX Use Case 2",
-    detail: "Forklift safety PoC implemented 26 November 2026, Biomedical Campus BSD",
+    detail: "Forklift safety PoC delivered and passed, 26 November 2026, Biomedical Campus BSD",
     href: "/projects/integratex-forklift-safety",
     partners: [
       { name: "IntegrateX programme", heightClass: "h-6", label: "Programme for Use Case 2" },

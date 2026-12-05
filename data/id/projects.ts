@@ -34,6 +34,7 @@ type ProjectText = Pick<
   | "shortTitle"
   | "sector"
   | "site"
+  | "stageLabel"
   | "status"
   | "summary"
   | "highlights"
@@ -70,7 +71,8 @@ const text: Record<string, ProjectText> = {
     shortTitle: "Keselamatan forklift · ARGUS",
     sector: "Penerbangan & MRO",
     site: "Garuda Spark Innovation Hub, Biomedical Campus BSD · use case untuk GMF AeroAsia",
-    status: "PoC diimplementasikan · 26 Nov 2026",
+    stageLabel: "Terbukti di lapangan",
+    status: "Diserahkan dan lulus uji di lokasi · 26 Nov 2026",
     summary:
       "Dalam program inovasi IntegrateX, Future Tech merancang, membangun dan membuktikan sistem yang memantau pengemudi dan zona di sekitar forklift, membunyikan alarm di kabin dan mencatat setiap kejadian di alert centre MINERVA. Proof of concept berjalan pada satu forklift di Garuda Spark Innovation Hub, Biomedical Campus BSD, di atas Ericsson Private 5G.",
     highlights: [
@@ -79,7 +81,7 @@ const text: Record<string, ProjectText> = {
       { label: "Kamera: kabin dan depan", value: "2" },
     ],
     facts: [
-      { label: "Tahap", value: "PoC diimplementasikan · 26 Nov 2026" },
+      { label: "Tahap", value: "Diserahkan dan lulus uji di lokasi · 26 Nov 2026" },
       { label: "Peran Future Tech", value: "Main contractor, IntegrateX Use Case 2" },
       { label: "Pemilik use case", value: "GMF AeroAsia" },
       { label: "Lokasi uji", value: "Garuda Spark Innovation Hub, Biomedical Campus BSD" },
@@ -147,7 +149,7 @@ const text: Record<string, ProjectText> = {
       { date: "9 Nov", label: "Perjanjian ditandatangani" },
       { date: "19 Nov", label: "Uji Private 5G" },
       { date: "23–25 Nov", label: "Pengujian internal" },
-      { date: "26 Nov", label: "Demo Day · PoC diimplementasikan" },
+      { date: "26 Nov", label: "Demo Day · diserahkan, semua kelompok KPI lulus" },
       { date: "30 Nov", label: "Dokumentasi v1.0" },
     ],
     results: {

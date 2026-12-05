@@ -106,7 +106,9 @@ export interface Project {
   sector: string;
   site: string;
   stage: "Pilot" | "PoC";
-  /** Human status line, e.g. "Pilot implementation" or "PoC implemented · 26 Nov 2026". */
+  /** Short chip text for the stage, e.g. "Field-proven". */
+  stageLabel: string;
+  /** Human status line, e.g. "Pilot implementation" or "Delivered and passed on site · 26 Nov 2026". */
   status: string;
   summary: string;
   /** Headline proof points. Only figures that come from the source document. */
@@ -147,7 +149,8 @@ export const projects: Project[] = [
     sector: "Aviation & MRO",
     site: "Garuda Spark Innovation Hub, Biomedical Campus BSD · use case for GMF AeroAsia",
     stage: "PoC",
-    status: "PoC implemented · 26 Nov 2026",
+    stageLabel: "Field-proven",
+    status: "Delivered and passed on site · 26 Nov 2026",
     summary:
       "Under the IntegrateX innovation programme, Future Tech designed, built and proved a system that watches the driver and the zones around a forklift, raises an alarm in the cabin and logs every event in the MINERVA alert centre. The proof of concept ran on one forklift at Garuda Spark Innovation Hub, Biomedical Campus BSD, on Ericsson Private 5G.",
     highlights: [
@@ -156,7 +159,7 @@ export const projects: Project[] = [
       { label: "Cameras: cabin and forward", value: "2" },
     ],
     facts: [
-      { label: "Stage", value: "PoC implemented · 26 Nov 2026" },
+      { label: "Stage", value: "Delivered and passed on site · 26 Nov 2026" },
       { label: "Future Tech role", value: "Main contractor, IntegrateX Use Case 2" },
       { label: "Use-case owner", value: "GMF AeroAsia" },
       { label: "Test site", value: "Garuda Spark Innovation Hub, Biomedical Campus BSD" },
@@ -225,7 +228,7 @@ export const projects: Project[] = [
       { date: "9 Nov", label: "Agreement signed" },
       { date: "19 Nov", label: "Private 5G test" },
       { date: "23–25 Nov", label: "Internal testing" },
-      { date: "26 Nov", label: "Demo Day · PoC implemented", highlight: true },
+      { date: "26 Nov", label: "Demo Day · delivered, every KPI group passed", highlight: true },
       { date: "30 Nov", label: "Documentation v1.0" },
     ],
     results: {

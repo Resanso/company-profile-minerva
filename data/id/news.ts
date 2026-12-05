@@ -13,7 +13,7 @@ const text: Record<string, NewsText> = {
   "/projects/integratex-forklift-safety": {
     date: "26 November 2026",
     category: "Project IntegrateX",
-    title: "PoC keselamatan forklift diimplementasikan di Ericsson Private 5G",
+    title: "PoC keselamatan forklift diserahkan dan lulus uji di Ericsson Private 5G",
     description:
       "Demo Day di Garuda Spark Innovation Hub, Biomedical Campus BSD. ARGUS, sistem kamera AI dan geofencing kami, berjalan pada satu forklift melalui Ericsson Private 5G untuk IntegrateX Use Case 2 milik GMF AeroAsia, dengan Future Tech sebagai main contractor. Semua kelompok KPI dalam logbook akhir lulus; dokumentasi v1.0 diserahkan pada 30 November.",
     imageAlt: "Layar Demo Day IntegrateX di Garuda Spark Innovation Hub",

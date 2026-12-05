@@ -117,7 +117,7 @@ export const ui = {
     teaser: {
       label: "Latest project",
       title: "ARGUS forklift safety, live on Ericsson Private 5G",
-      text: "IntegrateX Use Case 2 for GMF AeroAsia. PoC implemented 26 Nov 2026; every KPI group in the final logbook passed.",
+      text: "IntegrateX Use Case 2 for GMF AeroAsia. Delivered on 26 Nov 2026, with every KPI group in the final logbook passed.",
       link: "Read the case study",
       image: "/demoday/kit-roof.jpg",
       imageAlt: "The ARGUS edge kit, cabin speakers and camera mounted on the test forklift",
@@ -217,7 +217,7 @@ export const ui = {
     eyebrow: "Industrial implementation",
     title: "Built around real industrial systems",
     status: "Status",
-    statusValue: "PoC implemented 26 Nov 2026 · Project IntegrateX, Biomedical Campus BSD",
+    statusValue: "Delivered and passed on site, 26 Nov 2026 · Project IntegrateX, Biomedical Campus BSD",
     caseStudy: "Read the IntegrateX case study",
     imageAlt: "The ARGUS edge unit and antennas on the test forklift's overhead guard",
   },

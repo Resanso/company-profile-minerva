@@ -17,7 +17,7 @@ export const news: NewsItem[] = [
   {
     date: "26 November 2026",
     category: "Project IntegrateX",
-    title: "Forklift safety PoC implemented on Ericsson Private 5G",
+    title: "Forklift safety PoC delivered and passed on Ericsson Private 5G",
     description:
       "Demo Day at Garuda Spark Innovation Hub, Biomedical Campus BSD. ARGUS, our AI camera and geofencing system, ran on one forklift over Ericsson Private 5G for GMF AeroAsia's IntegrateX Use Case 2, with Future Tech as main contractor. Every KPI group in the final logbook passed; documentation v1.0 was handed over on 30 November.",
     href: "/projects/integratex-forklift-safety",

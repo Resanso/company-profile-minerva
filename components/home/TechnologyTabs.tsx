@@ -112,7 +112,7 @@ export function TechnologyTabs({ c }: { c: Pick<Content, "technologyTopics" | "p
                     )}
                     <div>
                       <p className="type-eyebrow flex items-center gap-2 text-accent">
-                        {t.relatedProject} · {project.stage}
+                        {t.relatedProject} · {project.stageLabel}
                       </p>
                       <p className="mt-3 leading-snug text-ink-strong">{project.title}</p>
                       <p className="mt-2 text-xs text-ink-muted">{project.site}</p>
