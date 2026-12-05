@@ -139,7 +139,6 @@ const text: Record<string, ProjectText> = {
     partners: ["GMF AeroAsia", "Impactto", "Ericsson", "Garuda Spark Innovation Hub"],
     scopeNote: integrateXScopeNote,
     partyRoles: [
-      "Main contractor, Use Case 2: desain, pembangunan, pengujian, dokumentasi",
       "Pemilik use case",
       "Mitra program IntegrateX dan pihak pengontrak",
       "Jaringan Private 5G untuk transport data",

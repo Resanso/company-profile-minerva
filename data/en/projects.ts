@@ -218,7 +218,6 @@ export const projects: Project[] = [
     partners: ["GMF AeroAsia", "Impactto", "Ericsson", "Garuda Spark Innovation Hub"],
     scopeNote: integrateXScopeNote,
     parties: [
-      { name: "Future Tech", role: "Main contractor, Use Case 2: design, build, test, documentation" },
       { name: "GMF AeroAsia", role: "Use-case owner", logo: "/partners/gmf.png" },
       { name: "Impactto", role: "IntegrateX programme partner and contracting party", logo: "/partners/impactto.png" },
       { name: "Ericsson", role: "Private 5G network used for data transport", logo: "/partners/ericsson.svg" },
