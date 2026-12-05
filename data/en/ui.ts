@@ -165,7 +165,7 @@ export const ui = {
     engage: {
       eyebrow: "How we work with you",
       title: "Start small, prove it, then scale",
-      lead: "Every engagement starts with a scoped PoC judged against criteria you agree up front. That is how IntegrateX Use Case 2 ran: signed on 9 November, delivered and passed on 26 November.",
+      lead: "We start with one site and one problem, and agree with you on what success looks like before anything is built. You decide whether to scale only once it has proven itself.",
       keep: "What you receive",
       cta: "Scope a first PoC",
     },
