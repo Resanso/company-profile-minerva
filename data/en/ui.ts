@@ -162,6 +162,13 @@ export const ui = {
       lead: "Milestones as they happen, each linked to its evidence.",
       link: "All news",
     },
+    engage: {
+      eyebrow: "How we work with you",
+      title: "Start small, prove it, then scale",
+      lead: "Every engagement starts with a scoped PoC judged against criteria you agree up front. That is how IntegrateX Use Case 2 ran: signed on 9 November, delivered and passed on 26 November.",
+      keep: "What you keep, as handed over in IntegrateX",
+      cta: "Scope a first PoC",
+    },
     explore: {
       eyebrow: "Explore Future Tech",
       title: "The team that delivers the platform",

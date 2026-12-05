@@ -10,6 +10,7 @@ import { PartnersBar } from "@/components/PartnersBar";
 import { PressStrip } from "@/components/PressSection";
 import { MinervaFlagshipSection } from "@/components/MinervaFlagshipSection";
 import { IndustriesSection } from "@/components/IndustriesSection";
+import { HowWeWorkSection } from "@/components/home/HowWeWorkSection";
 import { ProjectCard, RecognitionCard, ResearchCard } from "@/components/projects/ProjectCard";
 import { RevealGroup, RevealItem } from "@/components/motion";
 
@@ -71,6 +72,8 @@ export default async function HomePage({ params }: LangParams) {
       <TechnologyTabs c={c} />
 
       <MinervaFlagshipSection c={c} variant="spotlight" />
+
+      <HowWeWorkSection c={c} />
 
       <IndustriesSection c={c} />
 
