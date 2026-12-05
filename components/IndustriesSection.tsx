@@ -3,21 +3,9 @@ import type { Content } from "@/data/content";
 import { Link } from "@/components/ui/link";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { RevealGroup, RevealItem } from "@/components/motion";
+import { SceneLoop } from "@/components/iso/SceneLoop";
 import { MaturityBadge } from "@/components/MaturityBadge";
 import { cn } from "@/lib/utils";
-
-/**
- * Real MINERVA screens per sector (anonymised FLUX screens on demo data, and
- * the ARGUS kit from the IntegrateX trial). Each carries its app's status line.
- */
-const SCREENS: Record<string, { src: string; pos?: string; app: "ARGUS" | "FLUX" }> = {
-  manufacturing: { src: "/minerva/flux-pm2.webp", pos: "object-top", app: "FLUX" },
-  "mining-metals": { src: "/minerva/flux-twin.webp", app: "FLUX" },
-  "aviation-mro": { src: "/demoday/cabin-camera.jpg", app: "ARGUS" },
-  "energy-utilities": { src: "/minerva/flux-energy-blur.webp", pos: "object-top", app: "FLUX" },
-  fmcg: { src: "/minerva/flux-sim.webp", app: "FLUX" },
-  "ports-logistics": { src: "/minerva/flux-ai.webp", pos: "object-top", app: "FLUX" },
-};
 
 /**
  * Sectors (company profile Dec 2026). Six sectors, each graded honestly:
@@ -63,26 +51,21 @@ export function IndustriesSection({
           return (
             <RevealItem key={industry.slug} className="h-full">
               <article className="group relative flex h-full flex-col border border-line-strong bg-surface transition-colors hover:border-ink-strong">
-                <figure className="relative border-b border-line bg-deep">
-                  <div className="relative aspect-[16/9] overflow-hidden">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={SCREENS[industry.slug]?.src ?? "/minerva/flux-twin.webp"}
-                      alt=""
-                      loading="lazy"
-                      className={cn("h-full w-full object-cover", SCREENS[industry.slug]?.pos ?? "object-center")}
-                    />
-                  </div>
-                  <figcaption className="flex h-9 items-center justify-between gap-3 border-t border-white/10 px-4 font-mono text-[0.6875rem] text-on-deep-muted">
-                    <span className="font-minerva text-xs tracking-wider text-on-deep">{SCREENS[industry.slug]?.app ?? "FLUX"}</span>
-                    <span className="truncate">
-                      {SCREENS[industry.slug]?.app === "ARGUS" ? c.ui.minerva.argusDemo.status : c.ui.minerva.fluxDemo.status}
-                    </span>
-                  </figcaption>
+                <div className="relative overflow-hidden border-b border-line bg-surface">
+                  <SceneLoop
+                    kind="industry"
+                    id={industry.slug}
+                    steps={4}
+                    iso={c.ui.iso}
+                    interval={3000}
+                    theme="light"
+                    captions={industry.scene}
+                    sceneClassName="aspect-[16/9]"
+                  />
                   <p className="type-eyebrow absolute left-0 top-0 bg-surface px-3 py-2 text-[0.6875rem] text-accent">
                     {industry.index}
                   </p>
-                </figure>
+                </div>
 
                 <div className="flex flex-1 flex-col p-6 md:p-8">
                   {industry.status !== "target" && <MaturityBadge level={industry.status} c={c} className="mb-5 self-start" />}
