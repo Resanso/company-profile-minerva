@@ -162,7 +162,7 @@ export const ui: Content["ui"] = {
       eyebrow: "Cara kami bekerja dengan Anda",
       title: "Mulai kecil, buktikan, lalu skalakan",
       lead: "Setiap kerja sama dimulai dengan PoC terukur yang dinilai dengan kriteria yang Anda sepakati di awal. Begitulah IntegrateX Use Case 2 berjalan: kontrak ditandatangani 9 November, diserahkan dan lulus 26 November.",
-      keep: "Yang Anda terima di akhir setiap proyek",
+      keep: "Yang Anda terima",
       cta: "Rancang PoC pertama",
     },
     explore: {
