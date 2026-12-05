@@ -242,7 +242,8 @@ export function RecognitionCard({ c, tone = "deep" }: { c: Content; tone?: "ligh
 /**
  * The founding team's 2024 research, as the third "Proven in the field"
  * card. Confidential: generic wording only — no client, material, site,
- * partner or figure, no photo, and no link to MINERVA's origin. Labelled
+ * partner or figure, and no link to MINERVA's origin. The photo is a crop
+ * with supplier labels and screens removed (approved Dec 2026). Labelled
  * as prior research, not a Future Tech project.
  */
 export function ResearchCard({ c }: { c: Content }) {
@@ -252,8 +253,10 @@ export function ResearchCard({ c }: { c: Content }) {
       href="/about#profile"
       className="group flex h-full flex-col border border-line-on-deep bg-deep-soft/60 transition-colors hover:border-on-deep-muted"
     >
-      <div className="relative flex aspect-[16/9] items-end border-b border-line-on-deep bg-deep p-6 md:p-8">
-        <p className="font-orbitron text-6xl font-medium text-on-deep md:text-7xl">{t.year}</p>
+      <div className="relative aspect-[16/9] overflow-hidden border-b border-line-on-deep bg-deep">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/about/research-2024.jpg" alt={t.imageAlt} className="h-full w-full object-cover" />
+        <p className="absolute left-0 top-0 bg-deep px-3 py-2 font-orbitron text-sm font-medium text-on-deep">{t.year}</p>
       </div>
       <div className="flex flex-1 flex-col p-6 md:p-8">
         <span className="type-eyebrow self-start border border-dashed border-on-deep-muted px-2 py-1 text-[0.6875rem] text-on-deep-muted">

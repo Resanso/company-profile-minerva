@@ -136,6 +136,7 @@ export const ui: Content["ui"] = {
         text: "Anggota tim pendiri bekerja sebagai research engineer dalam digitalisasi sebuah operasi proses industri berskala besar. Pengalaman itu membentuk cara kami merancang untuk industri proses.",
         note: "Riset tim pendiri sebelum Future Tech berdiri, bukan proyek Future Tech. Detailnya bersifat rahasia.",
         link: "Sejarah kami",
+        imageAlt: "Anggota tim pendiri bekerja di panel kontrol industri, 2024",
       },
     },
     technology: {

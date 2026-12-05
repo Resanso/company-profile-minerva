@@ -140,6 +140,7 @@ export const ui = {
         text: "Members of the founding team worked as research engineers on the digitalisation of a large industrial process operation. That experience shapes how we design for process industries.",
         note: "Prior research by the founding team, not a Future Tech project. Details are confidential.",
         link: "Our history",
+        imageAlt: "A member of the founding team working at an industrial control cabinet, 2024",
       },
     },
     technology: {
