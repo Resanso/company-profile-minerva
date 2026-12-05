@@ -35,24 +35,35 @@ export default async function HomePage({ params }: LangParams) {
     <>
       <HomeHero t={h.hero} />
 
-      {/* ── Latest project strip ─────────────────────────────────── */}
+      {/* ── Latest project: a card that overlaps the hero's lower edge ── */}
       {latest && (
-        <Link
-          href={`/projects/${latest.slug}`}
-          className="group block border-b border-line bg-surface transition-colors hover:bg-surface-alt"
-        >
-          <div className="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-5 sm:flex-row sm:items-center sm:gap-6 lg:px-10">
-            <span className="type-eyebrow flex shrink-0 items-center gap-2 text-accent">
-              <span aria-hidden className="h-2 w-2 bg-accent" />
-              {h.teaser.label}
-            </span>
-            <span className="text-[0.9375rem] text-ink">{h.teaser.text}</span>
-            <span className="flex shrink-0 items-center gap-2 text-[0.9375rem] font-semibold text-accent sm:ml-auto">
-              {h.teaser.link}
-              <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </span>
+        <div className="relative z-10 bg-surface">
+          <div className="mx-auto max-w-7xl px-6 lg:px-10">
+            <Link
+              href={`/projects/${latest.slug}`}
+              className="group -mt-14 grid grid-cols-1 border border-line bg-surface transition-colors hover:border-ink-strong md:-mt-20 md:grid-cols-[18rem_1fr_auto]"
+            >
+              <div className="aspect-[16/9] overflow-hidden bg-deep md:aspect-auto">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={h.teaser.image} alt={h.teaser.imageAlt} className="h-full w-full object-cover" />
+              </div>
+              <div className="p-6 md:p-8">
+                <p className="type-eyebrow flex items-center gap-2 text-accent">
+                  <span aria-hidden className="h-2 w-2 bg-accent" />
+                  {h.teaser.label}
+                </p>
+                <p className="mt-3 text-xl font-medium leading-snug text-ink-strong md:text-2xl">{h.teaser.title}</p>
+                <p className="mt-2 max-w-2xl text-[0.9375rem] leading-relaxed text-ink-muted">{h.teaser.text}</p>
+              </div>
+              <div className="flex items-end px-6 pb-6 md:items-center md:px-8 md:pb-0">
+                <span className="inline-flex items-center gap-2 bg-accent px-5 py-3 text-[0.9375rem] font-semibold text-white transition-colors group-hover:bg-accent-hover">
+                  {h.teaser.link}
+                  <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </div>
+            </Link>
           </div>
-        </Link>
+        </div>
       )}
 
       <PartnersBar c={c} />
@@ -68,13 +79,13 @@ export default async function HomePage({ params }: LangParams) {
               {c.ui.common.allProjects}
             </Action>
           </div>
-          <RevealGroup className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <RevealGroup className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-2">
             {c.projects.map((project) => (
               <RevealItem key={project.slug}>
                 <ProjectCard project={project} c={c} tone="deep" />
               </RevealItem>
             ))}
-            {/* Recognition completes the row: two projects + the hackathon win. */}
+            {/* Recognition completes the row: the project + the hackathon win. */}
             <RevealItem>
               <RecognitionCard c={c} />
             </RevealItem>

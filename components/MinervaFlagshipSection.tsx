@@ -1,7 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import type { Content } from "@/data/content";
 import { MinervaMark } from "@/components/brand/MinervaMark";
-import { MaturityBadge } from "@/components/MaturityBadge";
 import { Action } from "@/components/ui/action";
 import { Link } from "@/components/ui/link";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion";
@@ -30,7 +29,7 @@ export function MinervaFlagshipSection({
   const full = variant === "full";
 
   return (
-    <section id="product" className="bg-surface py-20 md:py-28">
+    <section id="product" className="border-t border-line bg-surface py-20 md:py-28">
       <div className="mx-auto w-full max-w-7xl px-6 lg:px-10">
         <Reveal>
           <p className="type-eyebrow text-accent">{t.eyebrow}</p>
@@ -54,10 +53,7 @@ export function MinervaFlagshipSection({
               {app.id === "argus" ? <ArgusLoop t={t.argusDemo} /> : <FluxLoop t={t.fluxDemo} />}
               {app.id === "flux" && <p className="mt-3 text-xs leading-relaxed text-ink-muted">{c.flux.status}</p>}
               <Link href={`/minerva#${app.id}`} className="group block">
-                <div className="mt-6 flex flex-wrap items-center gap-4">
-                  <p className="font-minerva text-2xl tracking-wide text-ink-strong">{app.name}</p>
-                  <MaturityBadge level={app.maturity} c={c} />
-                </div>
+                <p className="mt-6 font-minerva text-2xl tracking-wide text-ink-strong">{app.name}</p>
                 <p className="mt-3 text-lg text-ink-strong">{app.tagline}</p>
                 <p className="mt-2 max-w-lg leading-relaxed text-ink-muted">{app.summary}</p>
                 <span className="mt-5 inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-accent">

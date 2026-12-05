@@ -33,7 +33,7 @@ export function TechnologyTabs({ c }: { c: Pick<Content, "technologyTopics" | "p
   };
 
   return (
-    <section id="technology" className="bg-surface py-20 md:py-28">
+    <section id="technology" className="bg-surface-alt py-20 md:py-28">
       <div className="mx-auto w-full max-w-7xl px-6 lg:px-10">
         <SectionHeader eyebrow={t.eyebrow} title={t.title} lead={t.lead} align="start" />
 

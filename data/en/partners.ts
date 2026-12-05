@@ -33,7 +33,6 @@ export const partners: Partner[] = [
   { name: "Kemenperin", ...logos.kemenperin, label: "Hackathon organiser" },
   { name: "Komdigi", ...logos.komdigi, label: "Hackathon organiser" },
   { name: "Garuda Spark Innovation Hub", ...logos.garudaspark, label: "Showcase · PoC test site" },
-  { name: "IntegrateX", heightClass: "h-6", label: "Programme, Use Case 2" },
   { name: "Impactto", ...logos.impactto, label: "Contracting party" },
   { name: "GMF AeroAsia", ...logos.gmf, label: "Use-case owner" },
 ];

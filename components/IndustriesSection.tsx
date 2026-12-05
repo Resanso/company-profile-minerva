@@ -50,8 +50,8 @@ export function IndustriesSection({
 
           return (
             <RevealItem key={industry.slug} className="h-full">
-              <article className="group relative flex h-full flex-col border border-line bg-surface transition-colors hover:border-ink-strong">
-                <div className="relative overflow-hidden border-b border-line bg-surface-alt">
+              <article className="group relative flex h-full flex-col border border-line-strong bg-surface transition-colors hover:border-ink-strong">
+                <div className="relative overflow-hidden border-b border-line bg-surface">
                   <SceneLoop
                     kind="industry"
                     id={industry.slug}

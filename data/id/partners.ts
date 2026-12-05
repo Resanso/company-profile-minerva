@@ -6,7 +6,6 @@ const labels: Record<string, string> = {
   "Hackathon organiser · Private 5G in the PoC": "Penyelenggara hackathon · Private 5G di PoC",
   "Hackathon organiser": "Penyelenggara hackathon",
   "Showcase · PoC test site": "Showcase · Lokasi uji PoC",
-  "Programme, Use Case 2": "Program, Use Case 2",
   "Contracting party": "Pihak pengontrak",
   "Use-case owner": "Pemilik use case",
   "Organiser, Ericsson Hackathon 2025": "Penyelenggara, Ericsson Hackathon 2025",

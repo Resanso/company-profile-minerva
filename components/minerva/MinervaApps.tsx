@@ -6,13 +6,10 @@ import { Action } from "@/components/ui/action";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion";
 
 /** Section heading shared by the application sections. */
-function AppHeader({ c, app }: { c: Content; app: Content["minervaApps"][number] }) {
+function AppHeader({ app }: { app: Content["minervaApps"][number] }) {
   return (
     <Reveal>
-      <div className="flex flex-wrap items-center gap-4">
-        <h2 className="font-minerva text-4xl tracking-wide text-ink-strong md:text-5xl">{app.name}</h2>
-        <MaturityBadge level={app.maturity} c={c} />
-      </div>
+      <h2 className="font-minerva text-4xl tracking-wide text-ink-strong md:text-5xl">{app.name}</h2>
       <p className="type-title mt-4 max-w-3xl font-light text-ink-strong">{app.tagline}</p>
       <p className="type-lead mt-4 max-w-2xl text-ink-muted">{app.summary}</p>
     </Reveal>
@@ -25,7 +22,7 @@ export function ArgusSection({ c }: { c: Content }) {
   const a = c.argus;
   return (
     <Section id="argus" tone="light" className="scroll-mt-24 border-t border-line">
-      <AppHeader c={c} app={a} />
+      <AppHeader app={a} />
       <Reveal className="mt-14">
         <AnnotatedImage image={a.photo} />
       </Reveal>
@@ -71,7 +68,7 @@ export function FluxSection({ c }: { c: Content }) {
   const f = c.flux;
   return (
     <Section id="flux" tone="alt" className="scroll-mt-24">
-      <AppHeader c={c} app={f} />
+      <AppHeader app={f} />
       <Reveal className="mt-14">
         <AnnotatedImage image={f.twin} />
         <p className="mt-4 text-sm text-ink-muted">{f.status}</p>
