@@ -1,12 +1,12 @@
 import type { Content } from "@/data/content";
 import { Reveal } from "@/components/motion";
+import { FilmPlayer } from "@/components/projects/FilmPlayer";
 
 type Film = NonNullable<Content["projects"][number]["film"]>;
 
 /**
- * The project film: a click-to-play 16:9 player on a navy band, straight
- * after the proof points. Nothing autoplays and nothing loads until the
- * visitor presses play. The film's text is burned in in English and the
+ * The project film: a 16:9 player on a navy band, straight after the proof
+ * points. It autoplays muted while on screen (see FilmPlayer). The film's text is burned in in English and the
  * soundtrack is music only, so /id gets a subtitle track that translates it,
  * on by default.
  */
@@ -22,19 +22,12 @@ export function ProjectFilm({ film, c, lang }: { film: Film; c: Content; lang: s
         </Reveal>
         <Reveal delay={0.1}>
           <div className="aspect-video border border-line-on-deep bg-deep-soft">
-            <video
-              controls
-              playsInline
-              preload="none"
+            <FilmPlayer
+              src={film.src}
               poster={film.poster}
-              aria-label={t.filmTitle}
-              className="h-full w-full"
-            >
-              <source src={film.src} type="video/mp4" />
-              {lang === "id" && (
-                <track kind="subtitles" src={film.subtitlesId} srcLang="id" label="Bahasa Indonesia" default />
-              )}
-            </video>
+              label={t.filmTitle}
+              subtitles={lang === "id" ? film.subtitlesId : undefined}
+            />
           </div>
         </Reveal>
       </div>
