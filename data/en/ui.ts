@@ -113,12 +113,6 @@ export const ui = {
       primary: { label: "Request a briefing", href: "/contact" },
       secondary: { label: "Explore the MINERVA platform", href: "/minerva" },
       image: { src: "/demoday/operator-cameras.jpg", alt: "Operator in the forklift cab during the IntegrateX trial, with the ARGUS cabin camera and speakers" },
-      liveTag: "IntegrateX PoC · Garuda Spark Innovation Hub",
-      proof: [
-        { value: "UC-2", text: "Main contractor, IntegrateX Use Case 2 on Ericsson Private 5G" },
-        { value: "8/8", text: "KPI groups passed in the final PoC logbook" },
-        { value: "#1", text: "of 50+ teams, Ericsson Hackathon 2025" },
-      ],
     },
     teaser: {
       label: "Latest project",
@@ -150,7 +144,7 @@ export const ui = {
     industries: {
       eyebrow: "Industries",
       title: "Applied across industrial environments",
-      lead: "Six sectors, each labelled by how far MINERVA has gone there.",
+      lead: "Six sectors, one platform. Where MINERVA has already gone furthest, the card says so.",
       link: "Explore industries",
     },
     news: {

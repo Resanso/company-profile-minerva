@@ -109,12 +109,6 @@ export const ui: Content["ui"] = {
       primary: { label: "Jadwalkan briefing", href: "/contact" },
       secondary: { label: "Jelajahi platform MINERVA", href: "/minerva" },
       image: { src: "/demoday/operator-cameras.jpg", alt: "Operator di kabin forklift saat uji coba IntegrateX, dengan kamera kabin dan speaker ARGUS" },
-      liveTag: "PoC IntegrateX · Garuda Spark Innovation Hub",
-      proof: [
-        { value: "UC-2", text: "Main contractor IntegrateX Use Case 2 di Ericsson Private 5G" },
-        { value: "8/8", text: "Kelompok KPI lulus di logbook akhir PoC" },
-        { value: "#1", text: "dari 50+ tim, Ericsson Hackathon 2025" },
-      ],
     },
     teaser: {
       label: "Proyek terbaru",
@@ -146,7 +140,7 @@ export const ui: Content["ui"] = {
     industries: {
       eyebrow: "Industri",
       title: "Diterapkan di berbagai lingkungan industri",
-      lead: "Enam sektor, masing-masing diberi label sejauh mana MINERVA sudah berjalan di sana.",
+      lead: "Enam sektor, satu platform. Di sektor tempat MINERVA sudah paling jauh, kartunya menyebutkannya.",
       link: "Jelajahi industri",
     },
     news: {
