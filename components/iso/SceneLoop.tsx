@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
+import { useReducedMotion } from "@/components/motion/use-reduced-motion";
 import type { Content } from "@/data/content";
 import { HeroScene, industryScenes, projectScenes } from "@/components/iso/scenes";
 import { ISO_PALETTES, IsoPaletteProvider } from "@/components/iso/primitives";

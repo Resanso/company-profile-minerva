@@ -68,6 +68,7 @@ export const ui: Content["ui"] = {
       vision: "Visi & misi",
       whyUs: "Mengapa Future Tech",
       team: "Tim",
+      businessModel: "Model bisnis",
       updates: "Ekosistem & kabar terbaru",
       ecosystem: "Ekosistem & pengakuan",
       news: "Berita & pencapaian",
@@ -102,14 +103,19 @@ export const ui: Content["ui"] = {
   },
   home: {
     hero: {
-      eyebrow: "Future Tech Industries",
+      eyebrow: "Future Tech Industries / Kecerdasan Industri",
       titleStrong: "Menanamkan kecerdasan",
       titleMuted: "ke dalam operasi industri.",
-      lead: "Kami menghubungkan peralatan, kendaraan dan manusia di lokasi Anda ke satu gambaran operasional yang live, agar tim Anda melihat risiko dan penyimpangan lebih awal dan bertindak selagi masih ada waktu.",
+      lead: "Kami menghubungkan aset industri, data operasional dan kecerdasan rekayasa agar organisasi memahami operasi yang kompleks dan bertindak dengan lebih yakin.",
       primary: { label: "Jadwalkan briefing", href: "/contact" },
-      secondary: { label: "Lihat cara kerja MINERVA", href: "/minerva" },
-      image: { src: "/demoday/operator-cameras.jpg", alt: "Operator di kabin forklift saat uji coba IntegrateX, dengan kamera kabin dan speaker ARGUS" },
+      secondary: { label: "Jelajahi teknologi kami", href: "/technology" },
+      /** Metadata row at the foot of the hero, split on " · ". */
+      meta: "Kecerdasan Industri · Sistem Rekayasa",
+      pause: "Jeda video latar",
+      play: "Putar video latar",
     },
+    /** Large scroll-lit statement after the partner strips. */
+    statement: "Kami menghubungkan peralatan, kendaraan dan manusia di lokasi Anda ke satu gambaran operasional yang live, agar tim Anda melihat risiko dan penyimpangan lebih awal dan bertindak selagi masih ada waktu.",
     teaser: {
       label: "Proyek terbaru",
       title: "Keselamatan forklift ARGUS untuk GMF AeroAsia",
@@ -250,6 +256,8 @@ export const ui: Content["ui"] = {
     postureTitle: "Bagaimana MINERVA ditempatkan di lokasi Anda, dan siapa pemilik datanya",
     fieldEyebrow: "MINERVA di lapangan",
     fieldTitle: "Di mana MINERVA telah diserahkan",
+    /** Ditampilkan di mana pun public/minerva/argus-live.webp muncul. */
+    argusNote: "Tampilan langsung dengan data simulasi. ARGUS sudah terbukti pada forklift sungguhan.",
     argusDemo: {
       label: "ARGUS",
       status: "Terbukti di lapangan",
@@ -361,8 +369,6 @@ export const ui: Content["ui"] = {
     eyebrow: "Tentang kami",
     title: "Satu tim, bertanggung jawab atas setiap lapisan",
     pillarsEyebrow: "Apa yang kami lakukan",
-    visionEyebrow: "Visi",
-    visionTitle: "Dari data industri menuju kecerdasan industri",
     whyEyebrow: "Mengapa Future Tech",
     whyTitle: "Mengapa bermitra dengan Future Tech",
     teamEyebrow: "Tim",

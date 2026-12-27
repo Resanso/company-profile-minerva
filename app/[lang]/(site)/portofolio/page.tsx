@@ -52,8 +52,8 @@ export default async function HackathonWinnerPage({ params }: LangParams) {
 
         {/* Pull quote */}
         <Reveal>
-          <blockquote className="my-14 border-l-2 border-accent pl-8">
-            <p className="type-title font-light leading-snug text-ink-strong">&ldquo;{a.quote}&rdquo;</p>
+          <blockquote className="my-14 border-t border-line-strong pt-8">
+            <p className="type-title text-ink-strong">&ldquo;{a.quote}&rdquo;</p>
             <footer className="type-eyebrow mt-6 text-ink-subtle">{a.quoteBy}</footer>
           </blockquote>
         </Reveal>
@@ -64,12 +64,12 @@ export default async function HackathonWinnerPage({ params }: LangParams) {
 
         {/* Other winners */}
         <section className="mt-16">
-          <h2 className="type-title font-light">{a.othersTitle}</h2>
+          <h2 className="type-title">{a.othersTitle}</h2>
           <RevealGroup className="mt-8 grid grid-cols-1 gap-px bg-line sm:grid-cols-2">
             {a.others.map((o) => (
               <RevealItem key={o.name} surface="bg-surface" className="p-8">
                 <p className="type-eyebrow text-ink-subtle">{o.place}</p>
-                <h3 className="mt-4 text-lg">{o.name}</h3>
+                <h3 className="mt-4 type-item">{o.name}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-ink-muted">{o.description}</p>
               </RevealItem>
             ))}
@@ -78,7 +78,7 @@ export default async function HackathonWinnerPage({ params }: LangParams) {
 
         {/* Attendees */}
         <section className="mt-16">
-          <h2 className="type-title font-light">{a.supportTitle}</h2>
+          <h2 className="type-title">{a.supportTitle}</h2>
           <RevealGroup className="mt-8 border-t border-line">
             {a.support.map(([name, role]) => (
               <RevealItem

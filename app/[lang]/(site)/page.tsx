@@ -1,17 +1,19 @@
 import { pageContext, pageMetadata, type LangParams } from "@/lib/page";
-import { SectionHeader } from "@/components/ui/section";
+import { ScrollStatement, Section, SectionHeader } from "@/components/ui/section";
 import { Action } from "@/components/ui/action";
 import { HomeHero } from "@/components/home/HomeHero";
 import { LatestProject } from "@/components/home/LatestProject";
-import { TechnologyTabs } from "@/components/home/TechnologyTabs";
+import { FeaturedProject } from "@/components/home/FeaturedProject";
+import { TechnologyIndex } from "@/components/home/TechnologyIndex";
 import { NewsSection } from "@/components/home/NewsSection";
 import { ExploreSection } from "@/components/home/ExploreSection";
 import { PartnersBar } from "@/components/PartnersBar";
 import { PressStrip } from "@/components/PressSection";
 import { MinervaFlagshipSection } from "@/components/MinervaFlagshipSection";
 import { IndustriesSection } from "@/components/IndustriesSection";
+import { BusinessModel } from "@/components/home/BusinessModel";
 import { HowWeWorkSection } from "@/components/home/HowWeWorkSection";
-import { ProjectCard, RecognitionCard, ResearchCard } from "@/components/projects/ProjectCard";
+import { RecognitionCard, ResearchCard } from "@/components/projects/ProjectCard";
 import { RevealGroup, RevealItem } from "@/components/motion";
 
 export async function generateMetadata({ params }: LangParams) {
@@ -20,9 +22,9 @@ export async function generateMetadata({ params }: LangParams) {
 }
 
 /**
- * Home — a Siemens-style hub rather than the whole profile on one page.
- * Order follows the brief's credibility progression in compressed form:
- * claim (hero) → proof in the field (projects, right after the hero) →
+ * Home — a hub rather than the whole profile on one page: film hero, then
+ * numbered bands that alternate dark and light. Order follows the brief's
+ * credibility progression: claim (hero) → proof in the field →
  * technology → product → where it applies → what's happening → the company.
  * Each block hands off to its own page for depth.
  */
@@ -42,40 +44,50 @@ export default async function HomePage({ params }: LangParams) {
 
       <PressStrip c={c} />
 
+      {/* ── What we do, in one sentence ──────────────────────────── */}
+      <Section tone="light">
+        <ScrollStatement text={h.statement} className="max-w-[24ch] leading-[1.08] md:max-w-[30ch]" />
+      </Section>
+
       {/* ── Proven in the field ──────────────────────────────────── */}
-      <section id="projects" className="bg-deep py-20 text-on-deep md:py-28">
-        <div className="mx-auto w-full max-w-7xl px-6 lg:px-10">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <SectionHeader tone="deep" eyebrow={h.proven.eyebrow} title={h.proven.title} lead={h.proven.lead} align="start" />
-            <Action href="/projects" variant="onDeep" size="sm">
+      <Section id="projects" tone="deep">
+        <SectionHeader
+          tone="deep"
+          index="01"
+          eyebrow={h.proven.eyebrow}
+          title={h.proven.title}
+          lead={h.proven.lead}
+          action={
+            <Action href="/projects" variant="onDeep" size="sm" arrow className="-mt-1 shrink-0">
               {c.ui.common.allProjects}
             </Action>
-          </div>
-          <RevealGroup className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {c.projects.map((project) => (
-              <RevealItem key={project.slug}>
-                <ProjectCard project={project} c={c} tone="deep" />
-              </RevealItem>
-            ))}
-            {/* Recognition completes the row: the project + the hackathon win. */}
-            <RevealItem>
-              <RecognitionCard c={c} />
-            </RevealItem>
-            {/* The founding team's 2024 research — generic, confidential. */}
-            <RevealItem>
-              <ResearchCard c={c} />
-            </RevealItem>
-          </RevealGroup>
+          }
+        />
+        <div className="mt-14 space-y-24 md:mt-20">
+          {c.projects.map((project) => (
+            <FeaturedProject key={project.slug} c={c} project={project} />
+          ))}
         </div>
-      </section>
+        {/* The hackathon win, and the founding team's 2024 research (generic, confidential). */}
+        <RevealGroup className="mt-20 grid grid-cols-1 gap-px border border-line-on-deep bg-line-on-deep md:mt-28 md:grid-cols-2">
+          <RevealItem surface="bg-deep">
+            <RecognitionCard c={c} />
+          </RevealItem>
+          <RevealItem surface="bg-deep">
+            <ResearchCard c={c} />
+          </RevealItem>
+        </RevealGroup>
+      </Section>
 
-      <TechnologyTabs c={c} />
+      <TechnologyIndex c={c} />
 
       <MinervaFlagshipSection c={c} variant="spotlight" />
 
       <HowWeWorkSection c={c} />
 
-      <IndustriesSection c={c} />
+      <BusinessModel c={c} index="05" />
+
+      <IndustriesSection c={c} tone="alt" />
 
       <NewsSection c={c} />
 

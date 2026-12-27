@@ -1,5 +1,5 @@
 import type { Content } from "@/data/content";
-import { Section } from "@/components/ui/section";
+import { Section, SectionHeader } from "@/components/ui/section";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion";
 import { SHOW_FACILITY_PHOTOS } from "@/lib/flags";
 
@@ -7,11 +7,10 @@ import { SHOW_FACILITY_PHOTOS } from "@/lib/flags";
 export function ProfileHistory({ c }: { c: Content }) {
   const t = c.ui.about;
   return (
-    <Section id="profile" tone="light" className="border-t border-line">
-      <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1.1fr_1fr]">
-        <Reveal>
-          <p className="type-eyebrow text-accent">{t.profileEyebrow}</p>
-          <h2 className="type-headline mt-4 text-ink-strong">{c.profile.title}</h2>
+    <Section id="profile" tone="light">
+      <SectionHeader eyebrow={t.profileEyebrow} title={c.profile.title} />
+      <div className="mt-14 grid grid-cols-1 gap-14 lg:grid-cols-[1.1fr_1fr]">
+        <Reveal className="[&>p:first-child]:mt-0">
           {c.profile.paragraphs.map((p) => (
             <p key={p.slice(0, 24)} className="mt-6 max-w-2xl leading-relaxed text-ink-muted">
               {p}
@@ -57,10 +56,7 @@ export function ValuesRows({ c }: { c: Content }) {
   const t = c.ui.about;
   return (
     <Section id="values" tone="light">
-      <Reveal>
-        <p className="type-eyebrow text-accent">{t.valuesEyebrow}</p>
-        <h2 className="type-headline mt-4 text-ink-strong">{t.valuesTitle}</h2>
-      </Reveal>
+      <SectionHeader eyebrow={t.valuesEyebrow} title={t.valuesTitle} />
       <RevealGroup as="ol" className="mt-12">
         {c.values.map((v, i) => (
           <RevealItem
@@ -68,7 +64,7 @@ export function ValuesRows({ c }: { c: Content }) {
             key={v.title}
             className="grid grid-cols-[4rem_1fr] gap-x-6 gap-y-3 border-t border-line py-10 md:grid-cols-[8rem_20rem_1fr] md:gap-x-10"
           >
-            <span className="font-orbitron text-5xl leading-none text-accent md:text-7xl">{String(i + 1).padStart(2, "0")}</span>
+            <span className="type-eyebrow pt-2 text-accent">{String(i + 1).padStart(2, "0")}</span>
             <h3 className="type-title text-ink-strong">{v.title}</h3>
             <p className="col-start-2 max-w-xl text-lg leading-relaxed text-ink-muted md:col-start-3">{v.text}</p>
           </RevealItem>

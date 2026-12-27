@@ -18,7 +18,7 @@ export function ProjectRecord({ project, c }: { project: Project; c: Content }) 
   return (
     <>
       {(parties || timeline) && (
-        <Section tone="light" className="border-t border-line">
+        <Section tone="light">
           <div className={cn("grid grid-cols-1 gap-16", video ? "lg:grid-cols-[15rem_1.3fr_1fr] lg:gap-12 xl:gap-16" : "lg:grid-cols-[1.3fr_1fr]")}>
             {video && (
               <figure className="mx-auto w-full max-w-[18rem] lg:max-w-none">
@@ -43,7 +43,7 @@ export function ProjectRecord({ project, c }: { project: Project; c: Content }) 
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={p.logo} alt={p.name} className="max-h-10 max-w-full object-contain grayscale" />
                         ) : (
-                          <span className="text-sm font-semibold text-ink-strong">{p.name}</span>
+                          <span className="text-sm font-medium text-ink-strong">{p.name}</span>
                         )}
                       </div>
                       <div>
@@ -69,7 +69,7 @@ export function ProjectRecord({ project, c }: { project: Project; c: Content }) 
                       <span className={cn("font-mono text-sm", m.highlight ? "text-accent" : "text-ink-muted")}>
                         {m.date}
                       </span>
-                      <span className={cn(m.highlight ? "font-semibold text-ink-strong" : "text-ink-strong")}>
+                      <span className={cn(m.highlight ? "text-ink-strong" : "text-ink-muted")}>
                         {m.label}
                       </span>
                     </RevealItem>
@@ -86,7 +86,7 @@ export function ProjectRecord({ project, c }: { project: Project; c: Content }) 
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1fr_1.4fr]">
             <Reveal>
               <p className="type-eyebrow text-accent-on-deep">{t.resultsEyebrow}</p>
-              <p className="mt-6 font-orbitron text-7xl leading-none tracking-wide text-teal md:text-8xl">
+              <p className="mt-6 text-7xl leading-none tracking-[-0.05em] text-teal md:text-9xl">
                 {results.verdict}
               </p>
               <p className="type-lead mt-8 max-w-md text-on-deep">{t.resultsTitle}</p>
@@ -101,7 +101,7 @@ export function ProjectRecord({ project, c }: { project: Project; c: Content }) 
                       <th
                         key={h}
                         scope="col"
-                        className={cn("type-eyebrow py-3 font-semibold text-on-deep-muted", i === 2 && "text-right")}
+                        className={cn("type-eyebrow py-3 font-normal text-on-deep-muted", i === 2 && "text-right")}
                       >
                         {h}
                       </th>

@@ -1,20 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  MotionConfig,
-  animate,
-  motion,
-  useInView,
-  useReducedMotion,
-  type Variants,
-} from "motion/react";
+import { MotionConfig, animate, motion, useInView, type Variants } from "motion/react";
+import { useReducedMotion } from "@/components/motion/use-reduced-motion";
 import { cn } from "@/lib/utils";
 
 /**
- * Motion primitives. The vocabulary is deliberately small and quiet —
- * short rises, blur-in words, lines that draw, numbers that count — and every
- * piece honours prefers-reduced-motion via MotionConfig.
+ * Motion primitives. The vocabulary is deliberately small: content rises,
+ * headlines lift out of a mask, images uncover, lines draw, numbers count.
+ * Everything plays once and honours prefers-reduced-motion via MotionConfig.
  */
 
 /** Ease used across the site: fast start, long settle (matches the CSS token). */
@@ -28,7 +22,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
 export function Reveal({
   children,
   delay = 0,
-  y = 12,
+  y = 20,
   className,
 }: {
   children: React.ReactNode;
@@ -42,7 +36,7 @@ export function Reveal({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 0.6, ease: EASE_OUT, delay }}
+      transition={{ duration: 0.7, ease: EASE_OUT, delay }}
     >
       {children}
     </motion.div>
@@ -55,8 +49,8 @@ const groupVariants: Variants = {
 };
 
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 12 },
-  shown: { opacity: 1, y: 0, transition: { duration: 0.55, ease: EASE_OUT } },
+  hidden: { opacity: 0, y: 20 },
+  shown: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE_OUT } },
 };
 
 /** Container whose RevealItem children rise in sequence. */
@@ -121,10 +115,11 @@ export function RevealItem({
 }
 
 /**
- * Headline whose words sharpen in one after another (opacity + 4px blur).
- * Changing `text` replays it — used for carousel slides.
+ * Headline whose words rise out of a mask in sequence, once. CSS only, so it
+ * paints before hydration. Changing `text` replays it. Screen readers get
+ * the plain sentence.
  */
-export function BlurWords({
+export function MaskWords({
   text,
   className,
   delay = 0,
@@ -135,21 +130,51 @@ export function BlurWords({
 }) {
   const words = text.split(" ");
   return (
-    <span key={text} className={className} aria-label={text}>
-      {words.map((word, i) => (
-        <motion.span
-          key={`${word}-${i}`}
-          aria-hidden
-          className="inline-block whitespace-pre"
-          initial={{ opacity: 0, filter: "blur(4px)" }}
-          animate={{ opacity: 1, filter: "blur(0px)" }}
-          transition={{ duration: 0.4, ease: EASE_OUT, delay: delay + i * 0.05 }}
-        >
-          {word}
-          {i < words.length - 1 ? " " : ""}
-        </motion.span>
-      ))}
+    <span key={text} className={className}>
+      <span className="sr-only">{text}</span>
+      <span aria-hidden>
+        {words.map((word, i) => (
+          <span key={`${word}-${i}`}>
+            {/* The padding keeps descenders inside the mask. */}
+            <span className="-mb-[0.18em] inline-block overflow-hidden pb-[0.18em] align-bottom">
+              <span className="mask-word inline-block" style={{ animationDelay: `${(delay + i * 0.05).toFixed(2)}s` }}>
+                {word}
+              </span>
+            </span>{" "}
+          </span>
+        ))}
+      </span>
     </span>
+  );
+}
+
+/**
+ * Uncovers its image from the bottom edge up while the image settles from
+ * 1.04 to 1, once. The parent sets the aspect ratio through `className`.
+ */
+export function ImageReveal({ children, className }: { children: React.ReactNode; className?: string }) {
+  return (
+    <motion.div
+      className={cn("relative overflow-hidden", className)}
+      initial="hidden"
+      whileInView="shown"
+      viewport={{ once: true, amount: 0.15 }}
+    >
+      <motion.div
+        className="absolute inset-0 overflow-hidden"
+        variants={{
+          hidden: { clipPath: "inset(100% 0% 0% 0%)" },
+          shown: { clipPath: "inset(0% 0% 0% 0%)", transition: { duration: 0.8, ease: EASE_OUT } },
+        }}
+      >
+        <motion.div
+          className="absolute inset-0"
+          variants={{ hidden: { scale: 1.04 }, shown: { scale: 1, transition: { duration: 1.2, ease: EASE_OUT } } }}
+        >
+          {children}
+        </motion.div>
+      </motion.div>
+    </motion.div>
   );
 }
 
@@ -164,7 +189,8 @@ export function CountUp({ value, className }: { value: string; className?: strin
   // Only count plain quantities: "5G" is a name, not a number to animate.
   const match = value.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/);
   const target = match && !/^[A-Za-z]/.test(match[3]) ? parseFloat(match[2]) : null;
-  const [shown, setShown] = useState(target === null || reduced ? value : `${match![1]}0${match![3]}`);
+  // Starts at the real value, so the HTML, no-JS and reduced motion are all correct.
+  const [shown, setShown] = useState(value);
 
   useEffect(() => {
     if (!inView || target === null || reduced || !match) return;

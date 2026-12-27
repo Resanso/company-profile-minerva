@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useInView, useReducedMotion } from "motion/react";
+import { useInView } from "motion/react";
+import { useReducedMotion } from "@/components/motion/use-reduced-motion";
 
 /**
  * Project film player. Browsers only autoplay muted video, so the film

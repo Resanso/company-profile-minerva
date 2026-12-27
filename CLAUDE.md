@@ -1,6 +1,6 @@
 # Future Tech / MINERVA — Company Profile Site
 
-Codebase knowledge for working in this repo. Last updated 2026-12-05.
+Codebase knowledge for working in this repo. Last updated 2026-12-27.
 
 ## What this is
 
@@ -19,7 +19,7 @@ A bilingual (English / Bahasa Indonesia) multi-page company-profile website for 
 
 The company vision (Future Tech Industries — deep tech for security, food and resource systems; `visionMission` in `data/*/about.ts`) is deliberately broader than the site. **Decision (Oct 2026): the site keeps its industrial-intelligence positioning**; the broader vision appears only on `/about`. Don't add security/food/climate industries or copy elsewhere unless asked.
 
-Structure and layout follow **siemens.com** (hub home page, mega menu, depth on sub-pages); motion follows **hire.ada4career.com** (quiet rises, blur-in words, live dots, step walkthrough).
+Structure follows **siemens.com** (hub home page, mega menu, depth on sub-pages). Since Dec 2026 the visual direction follows **palantir.com** as a reference, not a template: film hero, regular-weight headlines, ruled layouts, charcoal and off-white, small mono labels.
 
 Project facts (IntegrateX use cases) come from the IntegrateX proposal PDF at `../../GMF Use Case/Future Tech MINERVA Project IntegrateX Impactto Komdigi Ericsson.pdf`. Budget figures are intentionally never shown.
 
@@ -31,7 +31,7 @@ Project facts (IntegrateX use cases) come from the IntegrateX proposal PDF at `.
 - **Tailwind CSS 4** via `@tailwindcss/postcss`; tokens in `app/globals.css` under `@theme inline` (no tailwind.config).
 - **motion** (`motion/react`) for animation. **lucide-react** icons. `cn()` in `lib/utils.ts`; `class-variance-authority` for `Action` variants.
 - **Prisma 6** + PostgreSQL (Neon), only for contact submissions.
-- Fonts: Inter (body) + Orbitron (headings, `type-*`), via `next/font/google` in `app/[lang]/layout.tsx`.
+- Fonts via `next/font/google` in `app/[lang]/layout.tsx`: Inter with the optical-size axis (body and headlines, regular weight), IBM Plex Mono (labels, `type-eyebrow`), Orbitron only for product names (`font-minerva`, not preloaded).
 - Use **pnpm** (`pnpm-lock.yaml` is the newer lockfile). Scripts: `dev`, `build`, `start`, `lint`. No test suite.
 - Don't run `pnpm build` while `pnpm dev` is running: they share `.next` and the dev server starts returning 404s. Stop dev (or `rm -rf .next`) first.
 
@@ -52,13 +52,13 @@ Project facts (IntegrateX use cases) come from the IntegrateX proposal PDF at `.
 
 | Path | Content |
 |---|---|
-| `/` | Hub: `HomeHero` (white, photo-led: tagline "Engineering intelligence into industrial operations.", IntegrateX operator photo, At-a-glance stats UC-2 / 8/8 / #1) → latest-project strip → partners (labelled logos) → press strip → **Proven in the field** → technology tabs → MINERVA spotlight (ARGUS + FLUX panels) → industries → news → explore tiles |
+| `/` | Hub, numbered bands: `HomeHero` (film, tagline, no stats bar) → latest-project bar → partners → press strip → `ScrollStatement` → 01 Proven (`FeaturedProject`, recognition + 2024 research) → 02 `TechnologyIndex` → 03 MINERVA spotlight → 04 `HowWeWorkSection` → 05 `BusinessModel` (`#business-model`) → 06 industries → 07 news → 08 explore → closing CTA in `Footer`. Adding a band means renumbering the `index` props |
 | `/technology` | Hero with the isometric 7-stage chain scene → challenge (03) → principles, interactive chain, foundation (04–05) → implementation (08) → applications (09) |
 | `/minerva` | Statement → **ARGUS** (annotated photo; tested / in development / where it fits) → **FLUX** (annotated twin, status line, 7 capabilities as numbered rows) → what works today (graded) → deployment & data posture → projects running it |
 | `/product/[id]` | Retired: redirects to `/minerva` (`next.config.ts`) |
 | `/projects` | Project cards → capability maturity table (`MaturityTable`, `capabilityMaturity`) → hackathon recognition |
 | `/projects/[slug]` | Case study: stage + highlights → facts + challenge → `ProjectRecord` (parties with logos and roles, timeline, **PASS + KPI table + footnote**) → objectives → how it works (`AnnotatedImage` + numbered steps; iso walkthrough only if no `howItWorks`) → solution-fit table → capabilities/stack/built/handed over → scope note → gallery → more projects |
-| `/industries` | 5 sector cards with status badge (proven / working prototype / target sector) and application line → applications. Target sectors must not suggest a project exists. `mining-smelting` → `mining-metals` and `fmcg` → `manufacturing` redirect |
+| `/industries` | 6 sector cards (no "Target sector" badge) and application line → applications. Target sectors must not suggest a project exists. `mining-smelting` → `mining-metals` and `fmcg` → `manufacturing` redirect |
 | `/industries/[slug]` | Industry depth: summary + scene → challenges → problem → capability → how → assets & data sources + use cases → proof (projects) or "where to start" + PoC-to-deployment path → other industries |
 | `/about` | Who we are → **profile + 7-step dated history** (`ProfileHistory`; dates match `/news`) → vision/mission + closing → **values** as typographic rows → why Future Tech → team (3, with photos) → ecosystem grouped by hackathon / Garuda Spark / IntegrateX |
 | `/news` | News & milestones (replaced the old roadmap — past/current events only, no targets) → press coverage (`#media`) |
@@ -73,7 +73,8 @@ Project facts (IntegrateX use cases) come from the IntegrateX proposal PDF at `.
 - `data/en/*.ts` — English source of truth: `ui.ts` (all interface copy), `about.ts` (vision/mission, `profile`, `history`, `values`, team), `partners.ts` (`partners` strip + grouped `ecosystem`, free-text labels), `products.ts` (`minerva` statement + `today`, `argus`, `flux`, `minervaApps`, `dataPosture`), `profile.ts`, `technology.ts` (home `technologyTopics` link to an `app`), `projects.ts` (projects incl. `parties`/`timeline`/`results`/`built`/`handedOver`/`howItWorks`, `capabilities`, `capabilityMaturity`, `hackathonRecognition`), `news.ts`, `hackathon.ts`.
 - `data/id/*.ts` — Indonesian. `data/id/localize.ts` copies each English record and overrides only text fields by slug/id/index, so structural fields (slugs, stages, hrefs, images, capability ids) stay single-sourced; a missing translation throws at load.
 - `data/content.ts` — `enContent`, `type Content`, `getContent(lang)`, `getProject(lang, slug)`. `idContent` is typed `Content`, so a missing key is a compile error.
-- `data/en/industries.ts` — 5 sectors with `status` and `application` plus depth fields (summary, challenges, approach, assets, useCases, firstStep). Claims nothing beyond linked projects.
+- `data/en/industries.ts` — 6 sectors with `status` and `application` plus depth fields (summary, challenges, approach, assets, useCases, firstStep). Claims nothing beyond linked projects.
+- `data/en/business.ts` — business model: 3 revenue streams, 5-stage lifecycle, closing. It is the *intended* commercial architecture: write "may include", never prices, customers, contracts or subscription counts. MINERVA INTEL is not described because no company material supports it (Dec 2026).
 - `data/press.ts` — verified press coverage (hackathon 2025 + GSIH launch Aug 2026), shared by both locales (original headlines). Media call the team **"Future of Tech"**. Only add an article after opening it and confirming the mention.
 - `data/navigation.ts` — `buildNavigation(content)` drives the mega menu, mobile menu and footer.
 - **`ui.ts` must contain strings only** (it is passed to client components). Templates use `{placeholder}`; fill with `fill()` from `lib/i18n.ts`.
@@ -86,18 +87,19 @@ Project facts (IntegrateX use cases) come from the IntegrateX proposal PDF at `.
 
 ## Design system (`app/globals.css`, `components/ui/section.tsx`)
 
-- Square corners, no shadows, no decorative gradients, nothing scales on hover; elevation = 1px hairlines.
-- Palette ("Industrial Editorial", Dec 2026 profile): `deep` navy #07182C, `accent` forge blue #01357E, `signal` #0873BF, `teal`/`accent-on-deep` #0ED5C4. MINERVA red/green (`minerva-*`) only inside product UI; `accent-green` only for a **Pilot** stage chip. Other tokens: `surface(-alt/-sunken)`, `ink(-strong/-muted/-subtle)`, `on-deep(-muted)`, `line(-strong/-on-deep)`. No glassmorphism, glows, background grids, icons in rounded squares, boxes joined by arrows, gradient text, or mono caption lines under images.
-- Type utilities: `type-display`, `type-headline`, `type-title`, `type-stat`, `type-lead`, `type-eyebrow`; `rule-accent(-on-deep)`, `lattice`, `scrollbar-hide`, `font-minerva`, `shimmer`.
-- Primitives: `Section`, `Band`, `Eyebrow`, `SectionHeader`, `Lattice` + `Cell`, `Stat` (section.tsx); `PageHero` (page-hero.tsx); `Action`/`ActionButton` (action.tsx — press nudges 1px); `Link` (link.tsx).
+- Square corners, no shadows, no decorative gradients (the hero scrim is the only one), nothing scales on hover; elevation = 1px hairlines.
+- Palette: `deep` charcoal #0B0F14, `deep-soft`, `surface-alt` off-white #F3F4F3, ink greys; brand blue `accent` #01357E, `signal` and `teal`/`accent-on-deep` used sparingly for labels and markers. MINERVA red/green only inside product UI. No glassmorphism, glows, background grids, icons in boxes, watermark numerals, thick accent side bars, or gradient text.
+- Type: `type-hero` (home only), `type-display`, `type-headline`, `type-title`, `type-item` (**every** item title in a grid or list), `type-stat`, `type-lead`, `type-eyebrow` (mono label; also item numbers "01"). Headlines are sentence case, weight 400: don't add `font-light` or `font-semibold`.
+- Primitives: `Section`, `SectionHeader` (hairline + label row, optional `index`, `lead`, `action`), `SectionLabel` (same row without a headline), `ScrollStatement`, `Lattice` + `Cell`, `Eyebrow` (section.tsx); `PageHero`; `Action` (variants solid / light / accent / outline / onDeep / quiet; use the `arrow` prop, never a typed "→"); `Link`. Content width is `max-w-site`.
+- App screens are shown whole (`object-contain`), never cropped; only photos may fill a frame (`object-cover`). `argus-live.webp` is the ARGUS live view in simulation mode, cropped so no client name shows: keep `ui.minerva.argusNote` next to it.
 - Stage chips: `StageBadge` in `components/projects/ProjectCard.tsx`. Maturity chips: `MaturityBadge` (proven = solid, prototype = outlined, development/target = dashed).
 - Diagrams are annotated real images: `AnnotatedImage` (teal numbered dots, white leader lines, navy plates; positions in % in the data; plates in the lower half anchor by their bottom; on mobile the plates become a list). Each dot must point at something visible — check after changing a photo.
 
 ## Motion (`components/motion/index.tsx`)
 
-`MotionProvider` (reducedMotion="user"), `useAutoStep`, `Reveal`, `RevealGroup` + `RevealItem` (stagger; `as="li"` for lists; **`surface="bg-…"` for items on a lattice** so the background doesn't fade and expose grey lattice lines), `BlurWords`, `CountUp` (skips values like "5G"), `LiveDot`, `DrawLine`, `EASE_OUT`. CSS: `animate-rise`, `.shimmer`, `pulse-travel` keyframes. Rule: quiet and functional — only live/in-progress states loop; everything respects reduced motion.
+`MotionProvider` (reducedMotion="user"), `useAutoStep`, `Reveal`, `RevealGroup` + `RevealItem` (stagger; `as="li"` for lists; **`surface="bg-…"` for items on a lattice** so the background doesn't fade and expose grey lattice lines), `MaskWords` (CSS mask reveal, runs before hydration), `ImageReveal`, `CountUp` (skips values like "5G"), `LiveDot`, `DrawLine`, `EASE_OUT`. CSS: `.hero-rise` / `.mask-word` (above the fold, so they never delay LCP), `.scroll-ink` (scroll-driven), `animate-rise`, `.shimmer`, `pulse-travel` keyframes. Rule: quiet and functional — only live/in-progress states loop; everything respects reduced motion.
 
-Signature interactions: mega menu panel rise, `TechnologyTabs` (shared-layout indicator), chain detail cross-fade (`TechnologySection`), annotation plates rising in, `ProjectWalkthrough` (only for projects without `howItWorks`). `RevealGroup as="ol|ul"` renders the list itself.
+Signature interactions: mega menu panel rise, transparent nav over the film (`--nav-h`), `TechnologyIndex` (numbered disclosure list with synced image), chain detail cross-fade (`TechnologySection`), annotation plates rising in, `ProjectWalkthrough` (only for projects without `howItWorks`). `RevealGroup as="ol|ul"` renders the list itself.
 
 ## Isometric scenes (`components/iso/`)
 
@@ -106,6 +108,7 @@ ADA-style line-art engine. `primitives.tsx`: projection (`useIso`), `IsoStage`, 
 ## Brand & media
 
 - Logo: `public/brand/future-tech-logo.png` (transparent) and `future-tech-logo-on-dark.png` (white wordmark) via `FutureTechMark` (`onDark`, size with a height class).
+- Hero film: `components/home/HeroVideo.tsx` + `public/video/` (20 s silent loop: `hero.webm`, `hero.mp4`, `hero-portrait.mp4` for phones, posters). Encoded from the master in `../../Brand Film/Hero Video` (never edit the masters), **without** the closing logo and one shot not cleared for the web. The poster is the LCP; no video under reduced motion, save-data or 2G.
 - `public/demoday/*.jpg` (IntegrateX Demo Day, 2000×1125, EXIF stripped) and `public/minerva/flux-*.webp` (anonymised FLUX screens; never take new screenshots of the live app). Operator faces appear in `alert-phone.jpg` and `forklift-presenter.jpg`: consent still to be confirmed. `public/pilot/*` is no longer used.
 
 ## Analytics (Google Analytics 4)

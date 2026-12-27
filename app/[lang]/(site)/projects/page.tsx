@@ -31,7 +31,7 @@ export default async function ProjectsPage({ params }: LangParams) {
       />
 
       <Section tone="deep" className="pt-0 md:pt-0">
-        <RevealGroup className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <RevealGroup className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {c.projects.map((project) => (
             <RevealItem key={project.slug}>
               <ProjectCard project={project} c={c} tone="deep" />
@@ -44,7 +44,7 @@ export default async function ProjectsPage({ params }: LangParams) {
       </Section>
 
       <Section id="capabilities" tone="light">
-        <SectionHeader eyebrow={t.matrixEyebrow} title={t.matrixTitle} lead={t.matrixLead} align="start" />
+        <SectionHeader eyebrow={t.matrixEyebrow} title={t.matrixTitle} lead={t.matrixLead} />
         <div className="mt-14">
           <MaturityTable c={c} />
         </div>

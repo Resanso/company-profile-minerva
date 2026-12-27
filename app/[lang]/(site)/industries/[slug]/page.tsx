@@ -82,12 +82,12 @@ export default async function IndustryPage({ params }: Params) {
 
       {/* ── Challenges ───────────────────────────────────────────── */}
       <Section tone="light">
-        <SectionHeader eyebrow={t.challengesEyebrow} title={t.challengesTitle} align="start" />
+        <SectionHeader eyebrow={t.challengesEyebrow} title={t.challengesTitle} />
         <RevealGroup className="mt-14 grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-3">
           {industry.challenges.map((item, i) => (
             <RevealItem key={item.title} surface="bg-surface" className="p-8">
-              <p className="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="mt-5 text-xl">{item.title}</h3>
+              <p className="type-eyebrow text-accent">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="mt-5 type-item">{item.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-ink-muted">{item.description}</p>
             </RevealItem>
           ))}
@@ -96,12 +96,12 @@ export default async function IndustryPage({ params }: Params) {
 
       {/* ── How MINERVA applies: problem → capability ────────────── */}
       <Section tone="alt">
-        <SectionHeader eyebrow={t.approachEyebrow} title={t.approachTitle} align="start" />
+        <SectionHeader eyebrow={t.approachEyebrow} title={t.approachTitle} />
         <RevealGroup className="mt-14 border-t border-line-strong">
           {industry.approach.map((row) => (
             <RevealItem
               key={row.capability}
-              className="grid grid-cols-1 gap-4 border-b border-line py-8 md:grid-cols-[1fr_auto_1.4fr] md:items-center md:gap-10"
+              className="grid grid-cols-1 gap-4 border-b border-line py-8 md:grid-cols-[1fr_15rem_1.4fr] md:items-center md:gap-10"
             >
               <div>
                 <p className="type-eyebrow text-ink-subtle">{t.problem}</p>
@@ -127,7 +127,7 @@ export default async function IndustryPage({ params }: Params) {
         <div className="grid grid-cols-1 gap-x-16 gap-y-14 lg:grid-cols-[1fr_1.5fr]">
           <Reveal>
             <Eyebrow>{t.assetsEyebrow}</Eyebrow>
-            <h2 className="type-title mt-5 font-light">{t.assetsTitle}</h2>
+            <h2 className="type-title mt-5">{t.assetsTitle}</h2>
             <ul className="mt-8 flex flex-wrap gap-2">
               {industry.assets.map((a) => (
                 <li key={a} className="border border-line bg-surface-alt px-3 py-2 text-sm text-ink">
@@ -135,17 +135,17 @@ export default async function IndustryPage({ params }: Params) {
                 </li>
               ))}
             </ul>
-            <p className="mt-8 border-l-2 border-accent pl-5 text-sm leading-relaxed text-ink-muted">{t.assetsNote}</p>
+            <p className="mt-8 border-t border-line-strong pt-5 text-sm leading-relaxed text-ink-muted">{t.assetsNote}</p>
           </Reveal>
 
           <div>
             <Eyebrow>{t.useCasesEyebrow}</Eyebrow>
-            <h2 className="type-title mt-5 font-light">{t.useCasesTitle}</h2>
+            <h2 className="type-title mt-5">{t.useCasesTitle}</h2>
             <RevealGroup className="mt-8 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-3">
-              {industry.useCases.map((u) => (
+              {industry.useCases.map((u, i) => (
                 <RevealItem key={u.title} surface="bg-surface" className="p-6">
-                  <span aria-hidden className="block h-0.5 w-8 bg-signal" />
-                  <h3 className="mt-5 text-lg">{u.title}</h3>
+                  <p className="type-eyebrow text-accent">{String(i + 1).padStart(2, "0")}</p>
+                  <h3 className="mt-5 type-item">{u.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-ink-muted">{u.description}</p>
                 </RevealItem>
               ))}
@@ -158,7 +158,7 @@ export default async function IndustryPage({ params }: Params) {
       <Section tone="deep">
         {proven.length > 0 && (
           <div className="mb-20">
-            <SectionHeader tone="deep" eyebrow={t.provenEyebrow} title={t.provenTitle} align="start" />
+            <SectionHeader tone="deep" eyebrow={t.provenEyebrow} title={t.provenTitle} />
             <RevealGroup className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
               {proven.map((p) => (
                 <RevealItem key={p.slug}>
@@ -169,18 +169,18 @@ export default async function IndustryPage({ params }: Params) {
           </div>
         )}
 
-        <SectionHeader tone="deep" eyebrow={t.startEyebrow} title={t.pathTitle} lead={industry.firstStep} align="start" />
+        <SectionHeader tone="deep" eyebrow={t.startEyebrow} title={t.pathTitle} lead={industry.firstStep} />
         <RevealGroup className="mt-12 grid grid-cols-1 gap-px border border-line-on-deep bg-line-on-deep sm:grid-cols-2 lg:grid-cols-4">
           {t.path.map((step, i) => (
             <RevealItem key={step.title} surface="bg-deep" className="p-6">
-              <p className="font-mono text-xs text-accent-on-deep">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="mt-4 text-lg text-on-deep">{step.title}</h3>
+              <p className="type-eyebrow text-accent-on-deep">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="mt-4 type-item text-on-deep">{step.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-on-deep-muted">{step.description}</p>
             </RevealItem>
           ))}
         </RevealGroup>
         <div className="mt-12">
-          <Action href="/contact" variant="accent">
+          <Action href="/contact" variant="light" arrow>
             {t.discuss}
           </Action>
         </div>
@@ -188,7 +188,7 @@ export default async function IndustryPage({ params }: Params) {
 
       {/* ── Other industries ─────────────────────────────────────── */}
       <div className="border-t border-line">
-        <div className="mx-auto max-w-7xl px-6 pt-16 lg:px-10">
+        <div className="mx-auto max-w-site px-6 pt-16 lg:px-10">
           <Eyebrow>{t.otherIndustries}</Eyebrow>
         </div>
         <IndustriesSection c={c} header={false} exclude={industry.slug} tone="light" />

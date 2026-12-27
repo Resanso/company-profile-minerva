@@ -1,4 +1,5 @@
 import type { Content } from "@/data/content";
+import { ArrowRight } from "lucide-react";
 import { Link } from "@/components/ui/link";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { PartnerLogo } from "@/components/PartnerLogo";
@@ -12,8 +13,8 @@ export function EcosystemSection({ c }: { c: Content }) {
   const t = c.ui.about;
 
   return (
-    <Section id="ecosystem" tone="light" className="border-t border-line">
-      <SectionHeader eyebrow={t.ecosystemEyebrow} title={t.ecosystemTitle} lead={t.ecosystemLead} align="start" />
+    <Section id="ecosystem" tone="light">
+      <SectionHeader eyebrow={t.ecosystemEyebrow} title={t.ecosystemTitle} lead={t.ecosystemLead} />
 
       <RevealGroup as="ol" className="mt-14">
         {c.ecosystem.map((group) => (
@@ -23,10 +24,11 @@ export function EcosystemSection({ c }: { c: Content }) {
             className="grid grid-cols-1 gap-8 border-t border-line py-10 lg:grid-cols-[22rem_1fr] lg:gap-12"
           >
             <div>
-              <h3 className="text-xl text-ink-strong">
+              <h3 className="type-item text-ink-strong">
                 {group.href ? (
                   <Link href={group.href} className="transition-colors hover:text-accent">
-                    {group.title} →
+                    {group.title}
+                    <ArrowRight aria-hidden strokeWidth={1.5} className="ml-2 inline h-4 w-4" />
                   </Link>
                 ) : (
                   group.title

@@ -23,8 +23,8 @@ export default async function MinervaPage({ params }: LangParams) {
       <MinervaTodaySection c={c} />
 
       <Section id="in-the-field" tone="light">
-        <SectionHeader eyebrow={t.fieldEyebrow} title={t.fieldTitle} align="start" />
-        <RevealGroup className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <SectionHeader eyebrow={t.fieldEyebrow} title={t.fieldTitle} />
+        <RevealGroup className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
           {c.projects.map((project) => (
             <RevealItem key={project.slug}>
               <ProjectCard project={project} c={c} />

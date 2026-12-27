@@ -14,7 +14,7 @@ export function ProjectFilm({ film, c, lang }: { film: Film; c: Content; lang: s
   const t = c.ui.project;
   return (
     <section className="border-b border-line-on-deep bg-deep py-16 text-on-deep md:py-24">
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-10 px-6 lg:grid-cols-[18rem_1fr] lg:gap-16 lg:px-10">
+      <div className="mx-auto grid w-full max-w-site grid-cols-1 gap-10 px-6 lg:grid-cols-[18rem_1fr] lg:gap-16 lg:px-10">
         <Reveal>
           <p className="type-eyebrow text-accent-on-deep">{t.filmEyebrow}</p>
           <h2 className="type-title mt-5 text-on-deep">{t.filmTitle}</h2>

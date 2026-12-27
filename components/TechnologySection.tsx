@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { Content } from "@/data/content";
-import { Section, SectionHeader, Lattice, Cell, Eyebrow } from "@/components/ui/section";
+import { Section, SectionHeader, Lattice, Cell, Eyebrow, SectionLabel } from "@/components/ui/section";
 import { EASE_OUT, RevealGroup, RevealItem, Reveal } from "@/components/motion";
 import { cn } from "@/lib/utils";
 
@@ -32,13 +32,13 @@ export function TechnologySection({
     <>
       {/* ── Principles ──────────────────────────────────────────────── */}
       <Section tone="light">
-        <Eyebrow>{t.principlesEyebrow}</Eyebrow>
+        <SectionLabel>{t.principlesEyebrow}</SectionLabel>
         <RevealGroup>
           <Lattice cols={3} className="mt-8">
             {principles.map((principle) => (
               <RevealItem key={principle.title} surface="bg-surface">
                 <Cell>
-                  <h3 className="text-xl">{principle.title}</h3>
+                  <h3 className="type-item">{principle.title}</h3>
                   <p className="mt-4 text-sm leading-relaxed text-ink-muted">{principle.description}</p>
                 </Cell>
               </RevealItem>
@@ -131,7 +131,7 @@ export function TechnologySection({
                     {t.stage} {stage.index} — {stage.label}
                   </Eyebrow>
 
-                  <p className="type-title mt-6 max-w-xl font-light leading-snug text-ink-strong">
+                  <p className="type-title mt-6 max-w-xl text-ink-strong">
                     {stage.headline}
                   </p>
 
@@ -174,7 +174,7 @@ export function TechnologySection({
                     className="absolute left-0 top-0 h-0.5 w-0 bg-accent transition-all duration-300 group-hover:w-full"
                   />
                   <p className="type-eyebrow text-accent">{layer.index}</p>
-                  <h3 className="mt-5 text-xl">{layer.title}</h3>
+                  <h3 className="mt-5 type-item">{layer.title}</h3>
                   <p className="mt-4 text-sm leading-relaxed text-ink-muted">{layer.description}</p>
                 </Cell>
               </RevealItem>
@@ -183,7 +183,7 @@ export function TechnologySection({
         </RevealGroup>
 
         {/* Positioning note — brief non-negotiable #7 */}
-        <Reveal className="mt-14 border-l-2 border-accent py-1 pl-6">
+        <Reveal className="mt-14 border-t border-line-strong pt-5">
           <p className="max-w-2xl leading-relaxed">
             <span className="font-medium text-ink-strong">{t.fiveGStrong}</span>{" "}
             <span className="text-ink-muted">{t.fiveGRest}</span>

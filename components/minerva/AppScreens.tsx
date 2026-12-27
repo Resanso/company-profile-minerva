@@ -1,25 +1,25 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
+import { useReducedMotion } from "@/components/motion/use-reduced-motion";
 import { useAutoStep } from "@/components/motion";
-import { cn } from "@/lib/utils";
 
 /** Real screens per application, in the order of its `steps` captions. */
 const SCREENS = {
   argus: [
-    { src: "/minerva/argus-map.webp", pos: "object-left-top" },
-    { src: "/minerva/argus-zone.webp", pos: "object-center" },
-    { src: "/minerva/argus-alerts.webp", pos: "object-left-top" },
-    { src: "/minerva/argus-alert-detail.webp", pos: "object-left-top" },
-    { src: "/minerva/argus-recording.webp", pos: "object-center" },
-    { src: "/minerva/argus-cabin.webp", pos: "object-center" },
+    { src: "/minerva/argus-live.webp" },
+    { src: "/minerva/argus-zone.webp" },
+    { src: "/minerva/argus-alerts.webp" },
+    { src: "/minerva/argus-alert-detail.webp" },
+    { src: "/minerva/argus-recording.webp" },
+    { src: "/minerva/argus-cabin.webp" },
   ],
   flux: [
-    { src: "/minerva/flux-twin.webp", pos: "object-center" },
-    { src: "/minerva/flux-sim.webp", pos: "object-center" },
-    { src: "/minerva/flux-pm2.webp", pos: "object-top" },
-    { src: "/minerva/flux-ai.webp", pos: "object-top" },
+    { src: "/minerva/flux-twin.webp" },
+    { src: "/minerva/flux-sim.webp" },
+    { src: "/minerva/flux-pm2.webp" },
+    { src: "/minerva/flux-ai.webp" },
   ],
 } as const;
 
@@ -27,9 +27,9 @@ const STEP_MS = 4200;
 
 /**
  * An application's real screens, cross-fading one by one while the panel is
- * on screen, with a slow settle on the active image, a progress strip
- * (click to jump) and the caption for each screen. ARGUS shows the live
- * system from IntegrateX UC-2; FLUX shows its anonymised screens.
+ * on screen. Screens are shown whole, never cropped, with a progress strip
+ * (click to jump) and the caption for each screen. ARGUS opens on its
+ * live view with simulated data, then screens from the field test; FLUX shows its anonymised screens.
  * Under reduced motion it stays on the chosen screen.
  */
 export function AppScreens({
@@ -65,16 +65,10 @@ export function AppScreens({
             alt={steps[i]}
             aria-hidden={i !== step}
             loading={i === 0 ? "eager" : "lazy"}
-            className={cn("absolute inset-0 h-full w-full object-cover", s.pos)}
+            className="absolute inset-0 h-full w-full object-contain"
             initial={false}
-            animate={{
-              opacity: i === step ? 1 : 0,
-              scale: i === step && !reduced ? 1 : 1.04,
-            }}
-            transition={{
-              opacity: { duration: 0.7, ease: "easeOut" },
-              scale: { duration: i === step ? STEP_MS / 1000 + 0.7 : 0.7, ease: "linear" },
-            }}
+            animate={{ opacity: i === step ? 1 : 0 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
           />
         ))}
       </div>

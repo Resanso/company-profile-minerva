@@ -12,9 +12,9 @@ export default function NotFound() {
 
   return (
     <div className="flex min-h-screen items-center bg-surface">
-      <div className="mx-auto w-full max-w-7xl px-6 py-24 lg:px-10">
+      <div className="mx-auto w-full max-w-site px-6 py-24 lg:px-10">
         <p className="type-eyebrow text-accent">{t.notFound.eyebrow}</p>
-        <h1 className="type-display rule-accent mt-6 max-w-3xl">{t.notFound.title}</h1>
+        <h1 className="type-display mt-6 max-w-3xl">{t.notFound.title}</h1>
         <p className="type-lead mt-10 max-w-xl text-ink-muted">{t.notFound.lead}</p>
         <div className="mt-12 flex flex-col gap-4 sm:flex-row">
           <Action href="/" variant="solid">

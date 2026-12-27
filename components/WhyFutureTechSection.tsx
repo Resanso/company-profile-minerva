@@ -14,7 +14,7 @@ export function WhyFutureTechSection({ c }: { c: Content }) {
       <SectionHeader
         eyebrow={c.ui.about.whyEyebrow}
         title={c.ui.about.whyTitle}
-        align="start"
+       
       />
 
       <RevealGroup>
@@ -23,7 +23,7 @@ export function WhyFutureTechSection({ c }: { c: Content }) {
             <RevealItem key={item.index} surface="bg-surface">
               <Cell>
                 <p className="type-eyebrow text-accent">{item.index}</p>
-                <h3 className="mt-5 text-lg">{item.title}</h3>
+                <h3 className="mt-5 type-item">{item.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-ink-muted">{item.description}</p>
               </Cell>
             </RevealItem>
@@ -31,7 +31,7 @@ export function WhyFutureTechSection({ c }: { c: Content }) {
         </Lattice>
       </RevealGroup>
 
-      <p className="type-title mx-auto mt-16 max-w-3xl text-center font-light leading-snug text-ink-strong">
+      <p className="type-title mt-16 max-w-3xl text-ink-strong">
         {c.whyFutureTechPositioning}
       </p>
     </Section>

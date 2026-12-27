@@ -36,21 +36,22 @@ export function IndustriesSection({
     <Section id="industries" tone={tone}>
       {header && (
         <SectionHeader
+          index="06"
           eyebrow={c.ui.home.industries.eyebrow}
           title={c.ui.home.industries.title}
           lead={c.ui.home.industries.lead}
         />
       )}
 
-      <RevealGroup className={cn("grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3", header && "mt-16")}>
+      <RevealGroup className={cn("grid grid-cols-1 gap-px border border-line-strong bg-line-strong md:grid-cols-2 lg:grid-cols-3", header && "mt-14 md:mt-20")}>
         {items.map((industry) => {
           const proven = (industry.projectSlugs ?? [])
             .map((slug) => c.projects.find((p) => p.slug === slug))
             .filter((p) => p !== undefined);
 
           return (
-            <RevealItem key={industry.slug} className="h-full">
-              <article className="group relative flex h-full flex-col border border-line-strong bg-surface transition-colors hover:border-ink-strong">
+            <RevealItem key={industry.slug} surface="bg-surface">
+              <article className="group relative flex h-full flex-col bg-surface transition-colors duration-300 hover:bg-surface-alt">
                 <div className="relative overflow-hidden border-b border-line bg-surface">
                   <SceneLoop
                     kind="industry"
@@ -69,7 +70,7 @@ export function IndustriesSection({
 
                 <div className="flex flex-1 flex-col p-6 md:p-8">
                   {industry.status !== "target" && <MaturityBadge level={industry.status} c={c} className="mb-5 self-start" />}
-                  <h3 className="text-xl">
+                  <h3 className="text-[clamp(1.5rem,2vw,1.875rem)] leading-[1.1] tracking-[-0.035em]">
                     <Link
                       href={`/industries/${industry.slug}`}
                       className="after:absolute after:inset-0 focus-visible:outline-none"
@@ -77,8 +78,8 @@ export function IndustriesSection({
                       {industry.name}
                     </Link>
                   </h3>
-                  <p className="mt-2 text-sm font-medium text-ink-strong">{industry.application}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-muted">{industry.problem}</p>
+                  <p className="mt-4 text-ink-strong">{industry.application}</p>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{industry.problem}</p>
                   <ul className="mt-5 flex flex-wrap gap-2">
                     {industry.capability.slice(0, 3).map((cap) => (
                       <li key={cap} className="border border-line px-2.5 py-1 text-xs text-ink">
@@ -99,7 +100,7 @@ export function IndustriesSection({
                         <span className="text-ink-strong">· {p.shortTitle}</span>
                       </Link>
                     ))}
-                    <span className="flex items-center gap-2 text-[0.9375rem] font-semibold text-accent">
+                    <span className="flex items-center gap-2 text-[0.9375rem] font-medium text-ink-strong">
                       {c.ui.industry.explore}
                       <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </span>
@@ -109,6 +110,8 @@ export function IndustriesSection({
             </RevealItem>
           );
         })}
+        {/* Five sectors on a detail page: close the last lattice cell. */}
+        {items.length % 2 === 1 && <div aria-hidden className="hidden bg-surface md:block" />}
       </RevealGroup>
     </Section>
   );

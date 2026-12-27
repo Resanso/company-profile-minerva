@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
+import { useReducedMotion } from "@/components/motion/use-reduced-motion";
 import type { PipelineStep } from "@/data/en/projects";
 import type { Content } from "@/data/content";
 import { projectScenes } from "@/components/iso/scenes";
-import { BlurWords, EASE_OUT } from "@/components/motion";
+import { MaskWords, EASE_OUT } from "@/components/motion";
 import { cn } from "@/lib/utils";
 
 const STEP_MS = 4500;
@@ -136,7 +137,7 @@ export function ProjectWalkthrough({
                 {step.step} — {step.label}
               </p>
               <p className="mt-3 max-w-2xl text-lg font-light leading-snug text-on-deep">
-                <BlurWords text={step.description} />
+                <MaskWords text={step.description} />
               </p>
             </motion.div>
           </AnimatePresence>

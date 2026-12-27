@@ -1,10 +1,12 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/components/motion/use-reduced-motion";
 import type { Content } from "@/data/content";
 import { Link } from "@/components/ui/link";
-import { Reveal, EASE_OUT } from "@/components/motion";
+import { SectionHeader } from "@/components/ui/section";
+import { EASE_OUT } from "@/components/motion";
 import { FutureTechMark } from "@/components/brand/FutureTechMark";
 import { cn } from "@/lib/utils";
 
@@ -30,12 +32,9 @@ export function ExploreSection({ c }: { c: Content }) {
   const reduced = useReducedMotion();
 
   return (
-    <section id="explore" className="bg-deep py-20 text-on-deep md:py-28">
-      <div className="mx-auto w-full max-w-7xl px-6 lg:px-10">
-        <Reveal>
-          <p className="type-eyebrow text-accent-on-deep">{t.eyebrow}</p>
-          <p className="type-headline mt-5 max-w-3xl">{t.title}</p>
-        </Reveal>
+    <section id="explore" className="bg-surface-alt pb-20 pt-20 md:py-32">
+      <div className="mx-auto w-full max-w-site px-6 lg:px-10">
+        <SectionHeader index="08" eyebrow={t.eyebrow} title={t.title} />
 
         <motion.ul
           initial={reduced ? false : "hidden"}
@@ -48,7 +47,7 @@ export function ExploreSection({ c }: { c: Content }) {
             return (
               <motion.li
                 key={tile.href}
-                className="bg-deep"
+                className="bg-deep text-on-deep"
                 variants={{
                   hidden: { clipPath: "inset(0 0 100% 0)" },
                   shown: { clipPath: "inset(0 0 0% 0)", transition: { duration: 0.9, delay: 0.1 + i * 0.08, ease: EASE_OUT } },
@@ -108,7 +107,7 @@ export function ExploreSection({ c }: { c: Content }) {
                       <span className="font-mono text-[0.6875rem] tabular-nums text-teal">0{i + 1}</span>
                       <span className="type-eyebrow text-on-deep-muted">{tile.eyebrow}</span>
                     </span>
-                    <span className="mt-3 text-lg leading-snug text-on-deep sm:mt-4 sm:text-xl">{tile.title}</span>
+                    <span className="mt-3 text-lg leading-snug tracking-[-0.02em] text-on-deep sm:mt-4 sm:text-2xl sm:leading-[1.12]">{tile.title}</span>
                     <span className="mt-4 sm:mt-auto sm:pt-6">
                       <ArrowRight
                         aria-hidden

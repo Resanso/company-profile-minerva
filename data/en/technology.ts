@@ -211,7 +211,7 @@ export const technologyTopics: TechnologyTopic[] = [
     title: "Ask the plant a question in plain language",
     description:
       "A conversational interface over operational data, so knowledge is reachable without navigating the full system.",
-    href: "/minerva#architecture",
+    href: "/minerva#flux",
     app: "flux",
   },
 ];

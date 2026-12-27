@@ -68,7 +68,7 @@ export function ProjectCard({
       className={cn(
         "group flex h-full flex-col border transition-colors",
         deep
-          ? "border-line-on-deep bg-deep-soft/60 hover:border-on-deep-muted"
+          ? "border-line-on-deep bg-deep hover:border-on-deep-muted"
           : "border-line bg-surface hover:border-ink-strong",
       )}
     >
@@ -100,7 +100,7 @@ export function ProjectCard({
         <p className={cn("type-eyebrow mt-5", deep ? "text-on-deep-muted" : "text-ink-subtle")}>
           {project.program}
         </p>
-        <h3 className={cn("mt-3 text-xl leading-snug", deep ? "text-on-deep" : "text-ink-strong")}>
+        <h3 className={cn("mt-3 text-2xl leading-[1.12] tracking-[-0.03em]", deep ? "text-on-deep" : "text-ink-strong")}>
           {project.title}
         </h3>
         <p className={cn("mt-2 text-sm", deep ? "text-on-deep-muted" : "text-ink-muted")}>{project.site}</p>
@@ -113,7 +113,7 @@ export function ProjectCard({
         >
           {project.highlights.map((h) => (
             <div key={h.label}>
-              <dd className={cn("font-minerva text-2xl", deep ? "text-on-deep" : "text-ink-strong")}>
+              <dd className={cn("text-3xl tracking-[-0.04em]", deep ? "text-on-deep" : "text-ink-strong")}>
                 <CountUp value={h.value} />
               </dd>
               <dt className={cn("mt-1 text-xs leading-snug", deep ? "text-on-deep-muted" : "text-ink-muted")}>
@@ -139,7 +139,7 @@ export function ProjectCard({
 
         <span
           className={cn(
-            "mt-auto flex items-center gap-2 pt-8 text-[0.9375rem] font-semibold",
+            "mt-auto flex items-center gap-2 pt-8 text-[0.9375rem] font-medium",
             deep ? "text-accent-on-deep" : "text-accent",
           )}
         >
@@ -171,10 +171,10 @@ export function RecognitionCard({ c, tone = "deep" }: { c: Content; tone?: "ligh
     <Link
       href={r.href}
       className={cn(
-        "group flex h-full flex-col border transition-colors",
+        "group flex h-full flex-col transition-colors",
         deep
-          ? "border-line-on-deep bg-deep-soft/60 hover:border-on-deep-muted"
-          : "border-line bg-surface hover:border-ink-strong",
+          ? "bg-deep hover:bg-deep-soft"
+          : "border border-line bg-surface hover:border-ink-strong",
       )}
     >
       <div className="relative aspect-[16/9] overflow-hidden bg-deep">
@@ -198,7 +198,7 @@ export function RecognitionCard({ c, tone = "deep" }: { c: Content; tone?: "ligh
         <p className={cn("type-eyebrow mt-5", deep ? "text-on-deep-muted" : "text-ink-subtle")}>
           {t.recognitionProgram}
         </p>
-        <h3 className={cn("mt-3 text-xl leading-snug", deep ? "text-on-deep" : "text-ink-strong")}>{r.title}</h3>
+        <h3 className={cn("mt-3 text-2xl leading-[1.12] tracking-[-0.03em]", deep ? "text-on-deep" : "text-ink-strong")}>{r.title}</h3>
         <p className={cn("mt-2 text-sm leading-relaxed", deep ? "text-on-deep-muted" : "text-ink-muted")}>
           {r.description}
         </p>
@@ -211,7 +211,7 @@ export function RecognitionCard({ c, tone = "deep" }: { c: Content; tone?: "ligh
         >
           {stats.map((s) => (
             <div key={s.label}>
-              <dd className={cn("font-minerva text-2xl", deep ? "text-on-deep" : "text-ink-strong")}>
+              <dd className={cn("text-3xl tracking-[-0.04em]", deep ? "text-on-deep" : "text-ink-strong")}>
                 <CountUp value={s.value} />
               </dd>
               <dt className={cn("mt-1 text-xs leading-snug", deep ? "text-on-deep-muted" : "text-ink-muted")}>
@@ -227,7 +227,7 @@ export function RecognitionCard({ c, tone = "deep" }: { c: Content; tone?: "ligh
 
         <span
           className={cn(
-            "mt-auto flex items-center gap-2 pt-8 text-[0.9375rem] font-semibold",
+            "mt-auto flex items-center gap-2 pt-8 text-[0.9375rem] font-medium",
             deep ? "text-accent-on-deep" : "text-accent",
           )}
         >
@@ -251,21 +251,21 @@ export function ResearchCard({ c }: { c: Content }) {
   return (
     <Link
       href="/about#profile"
-      className="group flex h-full flex-col border border-line-on-deep bg-deep-soft/60 transition-colors hover:border-on-deep-muted"
+      className="group flex h-full flex-col bg-deep transition-colors hover:bg-deep-soft"
     >
       <div className="relative aspect-[16/9] overflow-hidden border-b border-line-on-deep bg-deep">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/about/research-2024.jpg" alt={t.imageAlt} className="h-full w-full object-cover" />
-        <p className="absolute left-0 top-0 bg-deep px-3 py-2 font-orbitron text-sm font-medium text-on-deep">{t.year}</p>
+        <p className="absolute left-0 top-0 bg-deep type-eyebrow px-3 py-2 text-on-deep-muted">{t.year}</p>
       </div>
       <div className="flex flex-1 flex-col p-6 md:p-8">
         <span className="type-eyebrow self-start border border-dashed border-on-deep-muted px-2 py-1 text-[0.6875rem] text-on-deep-muted">
           {t.tag}
         </span>
-        <h3 className="mt-5 text-xl leading-snug text-on-deep">{t.title}</h3>
+        <h3 className="mt-5 text-2xl leading-[1.12] tracking-[-0.03em] text-on-deep">{t.title}</h3>
         <p className="mt-2 text-sm leading-relaxed text-on-deep-muted">{t.text}</p>
         <p className="mt-6 border-t border-line-on-deep pt-5 text-xs leading-relaxed text-on-deep-muted">{t.note}</p>
-        <span className="mt-auto inline-flex items-center gap-2 pt-8 text-[0.9375rem] font-semibold text-accent-on-deep">
+        <span className="mt-auto inline-flex items-center gap-2 pt-8 text-[0.9375rem] font-medium text-accent-on-deep">
           {t.link}
           <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-1" />
         </span>

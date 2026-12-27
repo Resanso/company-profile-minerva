@@ -1,58 +1,49 @@
-"use client";
-
-import { motion, useReducedMotion } from "motion/react";
 import type { Content } from "@/data/content";
 import { Action } from "@/components/ui/action";
-import { BlurWords, EASE_OUT } from "@/components/motion";
-
-const rise = (delay: number) => ({
-  initial: { opacity: 0, y: 12 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, ease: EASE_OUT, delay },
-});
+import { MaskWords } from "@/components/motion";
+import { HeroVideo } from "@/components/home/HeroVideo";
 
 /**
- * Home hero: one real IntegrateX field photo, full bleed under a navy tint,
- * and the tagline over it.
- * The only motion is a slow settle of the photo and the text rising in.
+ * Home hero: the brand film full bleed behind the masthead (the section is
+ * pulled up under the transparent Navbar), headline and actions as HTML on
+ * the lower left, and a hairline metadata row at the foot.
  */
 export function HomeHero({ t }: { t: Content["ui"]["home"]["hero"] }) {
-  const reduced = useReducedMotion();
-
   return (
-    <section id="home" data-analytics-area="hero" className="relative isolate overflow-hidden bg-deep text-white">
-      <div className="relative isolate overflow-hidden">
-        <motion.img
-          src={t.image.src}
-          alt={t.image.alt}
-          className="absolute inset-0 -z-10 h-full w-full object-cover object-[62%_center]"
-          initial={{ scale: reduced ? 1 : 1.08 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: reduced ? 0 : 14, ease: "linear" }}
-        />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-deep/70 md:bg-deep/65" />
+    <section
+      id="home"
+      data-analytics-area="hero"
+      className="relative isolate -mt-[var(--nav-h)] flex min-h-[100svh] flex-col overflow-hidden bg-deep text-white"
+    >
+      <HeroVideo labels={{ pause: t.pause, play: t.play }} />
 
-        <div className="mx-auto flex min-h-[38rem] w-full max-w-7xl flex-col px-6 md:min-h-[42rem] lg:px-10">
-          <div className="mt-auto max-w-3xl pb-16 pt-24 md:pb-20">
-            <motion.p {...rise(0)} className="type-eyebrow text-accent-on-deep">
-              {t.eyebrow}
-            </motion.p>
-            <h1 className="mt-6 font-orbitron text-[clamp(2.25rem,5.2vw,4.25rem)] font-medium leading-[1.06] text-white">
-              <BlurWords text={`${t.titleStrong} ${t.titleMuted}`} />
-            </h1>
-            <motion.p {...rise(0.4)} className="type-lead mt-8 max-w-xl text-white/80">
-              {t.lead}
-            </motion.p>
-            <motion.div {...rise(0.5)} className="mt-10 flex flex-col gap-4 sm:flex-row">
-              <Action href={t.primary.href} variant="accent">
-                {t.primary.label}
-              </Action>
-              <Action href={t.secondary.href} variant="onDeep">
-                {t.secondary.label}
-              </Action>
-            </motion.div>
+      <div className="mx-auto flex w-full max-w-site flex-1 flex-col justify-end px-6 pb-10 pt-[calc(var(--nav-h)+2rem)] md:pb-14 lg:px-10">
+        <p className="hero-rise type-eyebrow text-white/85">{t.eyebrow}</p>
+        <h1 className="type-hero mt-5 text-white md:mt-7">
+          <MaskWords text={`${t.titleStrong} ${t.titleMuted}`} delay={0.1} />
+        </h1>
+        <div
+          style={{ animationDelay: "0.35s" }}
+          className="hero-rise mt-7 flex flex-col gap-8 md:mt-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16"
+        >
+          <p className="type-lead max-w-xl text-white/85">{t.lead}</p>
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+            <Action href={t.primary.href} variant="light" arrow>
+              {t.primary.label}
+            </Action>
+            <Action href={t.secondary.href} variant="onDeep">
+              {t.secondary.label}
+            </Action>
           </div>
         </div>
+      </div>
+
+      <div className="mx-auto w-full max-w-site px-6 lg:px-10">
+        <ul className="type-eyebrow flex min-h-16 flex-wrap items-center gap-x-10 gap-y-2 border-t border-white/25 py-4 pr-14 text-white/75 md:gap-x-20">
+          {t.meta.split(" · ").map((m) => (
+            <li key={m}>{m}</li>
+          ))}
+        </ul>
       </div>
     </section>
   );

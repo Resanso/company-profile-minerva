@@ -1,45 +1,55 @@
+import { ArrowRight } from "lucide-react";
 import { Link } from "@/components/ui/link";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /**
- * Actions in this system are square, generously padded and set in semibold —
- * the enterprise button, not the rounded product button.
+ * Actions are square and set at regular weight; hover inverts them.
  *
  *   solid   — primary action on a light band
- *   accent  — the one action per page that should carry colour
+ *   light   — primary action on a dark band or over film
+ *   accent  — the one action per page that should carry colour (forms)
  *   outline — secondary action on a light band
- *   onDeep  — outlined action sitting on the deep navy band
- *   quiet   — inline text action with an arrow
+ *   onDeep  — secondary action on a dark band
+ *   quiet   — inline text action
  *
- * Pressing nudges the action down 1px — tactile feedback without scaling.
+ * `arrow` adds a small arrow that moves on hover. Pressing nudges the action
+ * down 1px — tactile feedback without scaling.
  */
 const action = cva(
-  "inline-flex items-center justify-center gap-2 rounded-none text-[1.0625rem] font-semibold leading-none transition-[color,background-color,border-color,transform] duration-150 active:translate-y-px disabled:pointer-events-none disabled:opacity-50",
+  "group/action inline-flex items-center justify-center gap-3 rounded-none border text-[0.9375rem] font-medium leading-none tracking-[-0.01em] transition-[color,background-color,border-color,transform] duration-200 active:translate-y-px disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        solid: "bg-deep text-on-deep hover:bg-deep-soft",
-        accent: "bg-accent text-white hover:bg-accent-hover",
-        outline:
-          "border border-ink-strong bg-transparent text-ink-strong hover:bg-ink-strong hover:text-white",
-        onDeep:
-          "border border-white/70 bg-transparent text-white hover:bg-white hover:text-deep",
-        quiet:
-          "px-0 py-0 text-accent underline-offset-4 hover:text-accent-hover hover:underline",
+        solid: "border-ink-strong bg-ink-strong text-white hover:bg-transparent hover:text-ink-strong",
+        light: "border-white bg-white text-deep hover:bg-transparent hover:text-white focus-visible:outline-white",
+        accent: "border-accent bg-accent text-white hover:border-accent-hover hover:bg-accent-hover",
+        outline: "border-ink-strong bg-transparent text-ink-strong hover:bg-ink-strong hover:text-white",
+        onDeep: "border-white/45 bg-transparent text-white hover:border-white hover:bg-white hover:text-deep focus-visible:outline-white",
+        quiet: "border-transparent text-accent underline-offset-4 hover:text-accent-hover hover:underline",
       },
       size: {
-        md: "px-8 py-4",
-        sm: "px-6 py-3 text-[0.9375rem]",
+        md: "min-h-12 px-6 py-3.5",
+        sm: "min-h-10 px-4 py-2.5 text-sm",
       },
     },
     compoundVariants: [
-      { variant: "quiet", size: "md", class: "px-0 py-0" },
-      { variant: "quiet", size: "sm", class: "px-0 py-0" },
+      { variant: "quiet", size: "md", class: "min-h-0 px-0 py-0" },
+      { variant: "quiet", size: "sm", class: "min-h-0 px-0 py-0" },
     ],
     defaultVariants: { variant: "solid", size: "md" },
   },
 );
+
+function Arrow() {
+  return (
+    <ArrowRight
+      aria-hidden
+      strokeWidth={1.5}
+      className="h-4 w-4 transition-transform duration-300 group-hover/action:translate-x-1"
+    />
+  );
+}
 
 type ActionVariants = VariantProps<typeof action>;
 
@@ -48,10 +58,12 @@ export function Action({
   external,
   variant,
   size,
+  arrow,
   className,
   children,
   ...rest
 }: ActionVariants & {
+  arrow?: boolean;
   href: string;
   external?: boolean;
   className?: string;
@@ -69,6 +81,7 @@ export function Action({
         {...rest}
       >
         {children}
+        {arrow && <Arrow />}
       </a>
     );
   }
@@ -76,6 +89,7 @@ export function Action({
   return (
     <Link href={href} className={classes} {...rest}>
       {children}
+      {arrow && <Arrow />}
     </Link>
   );
 }

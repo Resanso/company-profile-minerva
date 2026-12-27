@@ -21,7 +21,7 @@ export function ApplicationsSection({ c }: { c: Content }) {
             <RevealItem key={app.index} surface="bg-deep">
               <Cell tone="deep" className="flex h-full flex-col">
                 <p className="type-eyebrow text-accent-on-deep">{app.index}</p>
-                <h3 className="mt-5 text-xl text-on-deep">{app.title}</h3>
+                <h3 className="mt-5 type-item text-on-deep">{app.title}</h3>
 
                 <dl className="mt-8 flex flex-1 flex-col gap-6 text-sm leading-relaxed">
                   <div>

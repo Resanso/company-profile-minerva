@@ -19,6 +19,10 @@ type UI = Content["ui"];
  * full-width panel: an intro column, grouped links and an optional featured
  * card. Panels open on hover or click, close on Escape, outside click, link
  * click or route change. Below lg the same data renders as an accordion sheet.
+ *
+ * On the home page it lies over the hero film: transparent at the top, a dark
+ * tint once the page moves, and solid when a menu is open or the hero is past.
+ * Its height is --nav-h (globals.css); HomeHero pulls itself up by the same.
  */
 export function Navbar({
   lang,
@@ -69,6 +73,15 @@ export function Navbar({
     return () => window.removeEventListener("keydown", onKey);
   }, [openIndex]);
 
+  // 0 = at the top, 1 = moving over the hero, 2 = past the hero.
+  const [scroll, setScroll] = useState(0);
+  useEffect(() => {
+    const onScroll = () => setScroll(window.scrollY < 16 ? 0 : window.scrollY < window.innerHeight - 72 ? 1 : 2);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const cancelClose = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
   };
@@ -85,32 +98,28 @@ export function Navbar({
     (item.href === "/minerva" && path.startsWith("/product/")) ||
     (item.href === "/about" && path === "/news");
 
+  const overFilm = path === "/" && scroll < 2 && openIndex === null && !mobileOpen;
+
   const openItem = openIndex === null ? null : navigation[openIndex];
 
   return (
     <header className="sticky top-0 z-50" onMouseLeave={scheduleClose} data-analytics-area="header">
-      {/* Utility strip */}
-      <div className="hidden bg-deep text-on-deep md:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-end gap-8 px-6 py-2 text-[0.8125rem] lg:px-10">
-          <span className="text-on-deep-muted">{ui.common.tagline}</span>
-          <Link href="/news" className="text-on-deep transition-colors hover:text-accent-on-deep">
-            {ui.common.news}
-          </Link>
-          <Link href="/contact" className="text-on-deep transition-colors hover:text-accent-on-deep">
-            {ui.common.contactUs}
-          </Link>
-          <LanguageToggle lang={lang} pathname={pathname} label={ui.common.language} tone="deep" />
-        </div>
-      </div>
-
-      {/* Masthead */}
-      <div className="relative border-b border-line bg-surface">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
-          <Link href="/" className="flex items-center" aria-label="Future Tech — home">
-            <FutureTechMark />
+      <div
+        className={cn(
+          "relative border-b transition-colors duration-300",
+          !overFilm
+            ? "border-line bg-surface"
+            : scroll === 0
+              ? "border-transparent bg-transparent"
+              : "border-white/15 bg-deep/85",
+        )}
+      >
+        <div className="mx-auto flex h-[calc(var(--nav-h)-1px)] max-w-site items-center justify-between gap-6 px-6 lg:px-10">
+          <Link href="/" className="flex shrink-0 items-center" aria-label="Future Tech — home">
+            <FutureTechMark onDark={overFilm} />
           </Link>
 
-          <nav aria-label="Main" className="hidden h-10 items-stretch gap-1 lg:flex">
+          <nav aria-label="Main" className="hidden h-full items-stretch gap-7 lg:flex xl:gap-9">
             {navigation.map((item, i) => {
               const open = openIndex === i;
               return (
@@ -130,38 +139,45 @@ export function Navbar({
                     setOpenIndex(i);
                   }}
                   className={cn(
-                    "flex items-center gap-1.5 border-b-2 px-4 text-[0.9375rem] transition-colors",
-                    open || isActive(item)
-                      ? "border-accent text-ink-strong"
-                      : "border-transparent text-ink hover:text-accent",
+                    "group/nav relative flex items-center text-[0.9375rem] tracking-[-0.01em] transition-colors duration-200",
+                    overFilm ? "text-white focus-visible:outline-white" : "text-ink-strong",
                   )}
                 >
                   {item.label}
-                  <ChevronDown
+                  <span
                     aria-hidden
-                    className={cn("h-4 w-4 transition-transform duration-200", open && "rotate-180")}
+                    className={cn(
+                      "absolute inset-x-0 bottom-5 h-px origin-left bg-current transition-transform duration-300 ease-out",
+                      open || isActive(item) ? "scale-x-100" : "scale-x-0 group-hover/nav:scale-x-100",
+                    )}
                   />
                 </button>
               );
             })}
           </nav>
 
-          <div className="hidden lg:block">
-            <Action href="/contact" variant="solid" size="sm">
+          <div className="flex items-center gap-3 lg:gap-6">
+            <Link
+              href="/news"
+              className={cn(
+                "hidden text-[0.9375rem] tracking-[-0.01em] underline-offset-[6px] hover:underline xl:block",
+                overFilm ? "text-white" : "text-ink-strong",
+              )}
+            >
+              {ui.common.news}
+            </Link>
+            <LanguageToggle lang={lang} pathname={pathname} label={ui.common.language} tone={overFilm ? "deep" : "light"} />
+            <Action href="/contact" variant={overFilm ? "light" : "solid"} size="sm" className="hidden lg:inline-flex">
               {ui.common.requestBriefing}
             </Action>
-          </div>
-
-          <div className="flex items-center gap-4 lg:hidden">
-            <LanguageToggle lang={lang} pathname={pathname} label={ui.common.language} className="md:hidden" />
             <button
               type="button"
-              className="text-ink-strong"
+              className={cn("-mr-2 grid h-11 w-11 place-items-center lg:hidden", overFilm ? "text-white" : "text-ink-strong")}
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label={mobileOpen ? ui.common.closeMenu : ui.common.openMenu}
               aria-expanded={mobileOpen}
             >
-              {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {mobileOpen ? <X strokeWidth={1.5} className="h-6 w-6" /> : <Menu strokeWidth={1.5} className="h-6 w-6" />}
             </button>
           </div>
         </div>
@@ -212,8 +228,8 @@ function LanguageToggle({
       role="group"
       aria-label={label}
       className={cn(
-        "flex items-center border p-0.5 text-[0.75rem] font-semibold",
-        deep ? "border-line-on-deep" : "border-line",
+        "flex items-center border font-mono text-[0.6875rem] font-medium",
+        deep ? "border-white/35" : "border-line-strong",
         className,
       )}
     >
@@ -231,13 +247,13 @@ function LanguageToggle({
               document.cookie = `${LOCALE_COOKIE}=${l}; path=/; max-age=31536000; samesite=lax`;
             }}
             className={cn(
-              "px-2 py-0.5 transition-colors duration-200",
+              "grid min-h-7 place-items-center px-2 transition-colors duration-200",
               active
                 ? deep
                   ? "bg-on-deep text-deep"
                   : "bg-deep text-on-deep"
                 : deep
-                  ? "text-on-deep-muted hover:text-on-deep"
+                  ? "text-white/80 hover:text-white"
                   : "text-ink-muted hover:text-ink-strong",
             )}
           >
@@ -251,14 +267,14 @@ function LanguageToggle({
 
 function MegaPanel({ item, onNavigate }: { item: NavItem; onNavigate: () => void }) {
   return (
-    <div className="mx-auto grid max-w-7xl animate-rise grid-cols-[minmax(0,17rem)_1fr_auto] gap-12 px-10 py-10">
+    <div className="mx-auto grid max-w-site animate-rise grid-cols-[minmax(0,17rem)_1fr_auto] gap-12 px-10 py-10">
       <div className="border-r border-line pr-10">
         <p className="type-eyebrow text-accent">{item.label}</p>
         <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-muted">{item.intro}</p>
         <Link
           href={item.href}
           onClick={onNavigate}
-          className="group mt-6 inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-ink-strong transition-colors hover:text-accent"
+          className="group mt-6 inline-flex items-center gap-2 text-[0.9375rem] font-medium text-ink-strong transition-colors hover:text-accent"
         >
           {item.overviewLabel}
           <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -336,7 +352,7 @@ function MobileSheet({
   return (
     <div
       data-analytics-area="mobile_menu"
-      className="absolute inset-x-0 top-full h-[100dvh] animate-rise overflow-y-auto border-t border-line bg-surface pb-48 lg:hidden"
+      className="absolute inset-x-0 top-full h-[calc(100dvh-var(--nav-h))] animate-rise overflow-y-auto overscroll-contain border-t border-line bg-surface lg:hidden"
     >
       <nav aria-label="Main" className="flex flex-col">
         {navigation.map((item, i) => {
@@ -347,7 +363,7 @@ function MobileSheet({
                 type="button"
                 aria-expanded={open}
                 onClick={() => setExpanded(open ? null : i)}
-                className="flex w-full items-center justify-between px-6 py-5 text-left text-xl font-light text-ink-strong"
+                className="flex w-full items-center justify-between px-6 py-5 text-left text-2xl tracking-tight text-ink-strong"
               >
                 {item.label}
                 <ChevronDown
@@ -360,7 +376,7 @@ function MobileSheet({
                   <Link
                     href={item.href}
                     onClick={onNavigate}
-                    className="inline-flex items-center gap-2 font-semibold text-ink-strong"
+                    className="inline-flex items-center gap-2 font-medium text-ink-strong"
                   >
                     {item.overviewLabel}
                     <ArrowRight aria-hidden className="h-4 w-4" />
@@ -385,8 +401,11 @@ function MobileSheet({
           );
         })}
       </nav>
-      <div className="px-6 py-8">
-        <Action href="/contact" variant="accent" className="w-full" onClick={onNavigate}>
+      <div className="px-6 pb-12 pt-8">
+        <Link href="/news" onClick={onNavigate} className="mb-8 inline-block text-ink-strong underline underline-offset-4">
+          {ui.common.news}
+        </Link>
+        <Action href="/contact" variant="solid" arrow className="w-full" onClick={onNavigate}>
           {ui.common.requestBriefing}
         </Action>
       </div>

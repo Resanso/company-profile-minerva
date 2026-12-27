@@ -16,7 +16,7 @@ export function ImplementationSection({ c }: { c: Content }) {
 
   return (
     <Section id="implementation" tone="light">
-      <SectionHeader eyebrow={t.eyebrow} title={t.title} align="start" />
+      <SectionHeader eyebrow={t.eyebrow} title={t.title} />
 
       <div className="mt-16 grid grid-cols-1 gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.1fr] lg:items-start">
         {/* Architecture chain */}
@@ -71,8 +71,8 @@ export function ImplementationSection({ c }: { c: Content }) {
             </div>
           </div>
           <div className="mt-8">
-            <Action href="/projects/integratex-forklift-safety" variant="quiet">
-              {t.caseStudy} →
+            <Action href="/projects/integratex-forklift-safety" variant="quiet" arrow>
+              {t.caseStudy}
             </Action>
           </div>
         </Reveal>

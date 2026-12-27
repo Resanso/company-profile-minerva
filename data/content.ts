@@ -16,6 +16,7 @@ import { flowStages, foundationLayers, technologyPrinciples, technologyTopics } 
 import { projects, capabilities, capabilityMaturity, hackathonRecognition } from "@/data/en/projects";
 import { news } from "@/data/en/news";
 import { hackathonArticle } from "@/data/en/hackathon";
+import { businessModel } from "@/data/en/business";
 import { idContent } from "@/data/id";
 
 /**
@@ -54,6 +55,7 @@ export const enContent = {
   hackathonRecognition,
   news,
   hackathonArticle,
+  businessModel,
 };
 
 export type Content = typeof enContent;

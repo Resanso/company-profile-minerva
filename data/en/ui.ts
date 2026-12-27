@@ -72,6 +72,7 @@ export const ui = {
       vision: "Vision & mission",
       whyUs: "Why Future Tech",
       team: "Team",
+      businessModel: "Business model",
       updates: "Ecosystem & updates",
       ecosystem: "Ecosystem & recognition",
       news: "News & milestones",
@@ -106,14 +107,19 @@ export const ui = {
   },
   home: {
     hero: {
-      eyebrow: "Future Tech Industries",
+      eyebrow: "Future Tech Industries / Industrial Intelligence",
       titleStrong: "Engineering intelligence",
       titleMuted: "into industrial operations.",
-      lead: "We connect the equipment, vehicles and people on your site to one live operational picture, so your teams spot risk and deviation sooner and act while there is still time.",
+      lead: "We connect industrial assets, operational data and engineering intelligence to help organizations understand complex operations and act with greater confidence.",
       primary: { label: "Request a briefing", href: "/contact" },
-      secondary: { label: "See how MINERVA works", href: "/minerva" },
-      image: { src: "/demoday/operator-cameras.jpg", alt: "Operator in the forklift cab during the IntegrateX trial, with the ARGUS cabin camera and speakers" },
+      secondary: { label: "Explore our technology", href: "/technology" },
+      /** Metadata row at the foot of the hero, split on " · ". */
+      meta: "Industrial Intelligence · Engineering Systems",
+      pause: "Pause background video",
+      play: "Play background video",
     },
+    /** Large scroll-lit statement after the partner strips. */
+    statement: "We connect the equipment, vehicles and people on your site to one live operational picture, so your teams spot risk and deviation sooner and act while there is still time.",
     teaser: {
       label: "Latest project",
       title: "ARGUS forklift safety for GMF AeroAsia",
@@ -255,6 +261,8 @@ export const ui = {
     fieldEyebrow: "MINERVA in the field",
     fieldTitle: "Where MINERVA has been delivered",
     /** Real screens for ARGUS and FLUX (AppScreens); one caption per screen. */
+    /** Shown wherever public/minerva/argus-live.webp appears. */
+    argusNote: "Live view shown with simulated data. ARGUS is proven on a real forklift.",
     argusDemo: {
       label: "ARGUS",
       status: "Field-proven",
@@ -367,8 +375,6 @@ export const ui = {
     eyebrow: "About us",
     title: "One team, answerable for every layer",
     pillarsEyebrow: "What we do",
-    visionEyebrow: "Vision",
-    visionTitle: "From industrial data to industrial intelligence",
     whyEyebrow: "Why Future Tech",
     whyTitle: "Why partner with Future Tech",
     teamEyebrow: "Team",

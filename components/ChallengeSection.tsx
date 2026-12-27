@@ -14,7 +14,7 @@ export function ChallengeSection({ c }: { c: Content }) {
 
   return (
     <Section id="challenge" tone="alt">
-      <SectionHeader eyebrow={t.eyebrow} title={t.title} align="start" />
+      <SectionHeader eyebrow={t.eyebrow} title={t.title} />
 
       <div className="mt-16 grid grid-cols-1 items-center gap-8 lg:grid-cols-[1fr_auto_1fr]">
         <div>
@@ -52,8 +52,8 @@ export function ChallengeSection({ c }: { c: Content }) {
         </div>
       </div>
 
-      <Reveal className="mt-16 border-l-2 border-accent py-1 pl-6">
-        <p className="type-title max-w-3xl font-light leading-snug text-ink-strong">{transition}</p>
+      <Reveal className="mt-16 border-t border-line-strong pt-5">
+        <p className="type-title max-w-3xl text-ink-strong">{transition}</p>
       </Reveal>
     </Section>
   );

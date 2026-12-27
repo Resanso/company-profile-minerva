@@ -12,7 +12,7 @@ export function MaturityTable({ c }: { c: Content }) {
           <thead>
             <tr className="border-b border-line-strong">
               {[t.layer, t.capability, t.maturity].map((h) => (
-                <th key={h} scope="col" className="type-eyebrow py-4 pr-6 font-semibold text-ink-subtle">
+                <th key={h} scope="col" className="type-eyebrow py-4 pr-6 font-normal text-ink-subtle">
                   {h}
                 </th>
               ))}
@@ -26,7 +26,7 @@ export function MaturityTable({ c }: { c: Content }) {
                     <th
                       scope="rowgroup"
                       rowSpan={group.items.length}
-                      className="py-4 pr-6 align-top font-orbitron text-sm font-normal tracking-wide text-accent"
+                      className="py-4 pr-6 align-top text-sm font-normal text-accent"
                     >
                       {group.layer}
                     </th>

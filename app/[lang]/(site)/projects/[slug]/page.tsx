@@ -81,7 +81,7 @@ export default async function ProjectPage({ params }: Params) {
 
       {/* ── Proof points ─────────────────────────────────────────── */}
       <section className="border-b border-line-on-deep bg-deep text-on-deep">
-        <RevealGroup className="mx-auto grid max-w-7xl grid-cols-1 gap-px bg-line-on-deep sm:grid-cols-3">
+        <RevealGroup className="mx-auto grid max-w-site grid-cols-1 gap-px bg-line-on-deep sm:grid-cols-3">
           {project.highlights.map((h) => (
             <RevealItem key={h.label} surface="bg-deep" className="px-6 py-10 lg:px-10">
               <p className="type-stat text-on-deep">
@@ -115,8 +115,8 @@ export default async function ProjectPage({ params }: Params) {
             <RevealGroup className="mt-6 grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-3">
               {project.challenges.map((item, i) => (
                 <RevealItem key={item.title} surface="bg-surface" className="p-6">
-                  <p className="font-mono text-xs text-accent">{String(i + 1).padStart(2, "0")}</p>
-                  <h3 className="mt-4 text-lg">{item.title}</h3>
+                  <p className="type-eyebrow text-accent">{String(i + 1).padStart(2, "0")}</p>
+                  <h3 className="mt-4 type-item">{item.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-ink-muted">{item.description}</p>
                 </RevealItem>
               ))}
@@ -129,18 +129,18 @@ export default async function ProjectPage({ params }: Params) {
 
       {/* ── Objectives ───────────────────────────────────────────── */}
       <Section tone="alt">
-        <SectionHeader eyebrow={project.objectivesLabel} title={project.shortTitle} align="start" />
+        <SectionHeader eyebrow={project.objectivesLabel} title={project.shortTitle} />
         <RevealGroup>
           {/* Column count follows the item count so the lattice never ends in an empty cell. */}
           <Lattice
             cols={project.objectives.length === 4 ? 4 : 3}
             className={project.objectives.length === 5 ? "mt-12 lg:grid-cols-5" : "mt-12"}
           >
-            {project.objectives.map((item) => (
+            {project.objectives.map((item, i) => (
               <RevealItem key={item.title} surface="bg-surface">
                 <Cell className="h-full">
-                  <span aria-hidden className="block h-0.5 w-8 bg-signal" />
-                  <h3 className="mt-6 text-lg">{item.title}</h3>
+                  <p className="type-eyebrow text-accent">{String(i + 1).padStart(2, "0")}</p>
+                  <h3 className="mt-6 type-item">{item.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-ink-muted">{item.description}</p>
                 </Cell>
               </RevealItem>
@@ -151,7 +151,7 @@ export default async function ProjectPage({ params }: Params) {
 
       {/* ── How it works ─────────────────────────────────────────── */}
       <Section tone="light">
-        <SectionHeader eyebrow={t.howItWorks} title={t.howItWorksTitle} align="start" />
+        <SectionHeader eyebrow={t.howItWorks} title={t.howItWorksTitle} />
         {project.howItWorks ? (
           <>
             <Reveal className="mt-12">
@@ -160,9 +160,9 @@ export default async function ProjectPage({ params }: Params) {
             <RevealGroup as="ol" className="mt-14 grid grid-cols-1 gap-x-10 md:grid-cols-2 lg:grid-cols-3">
               {project.pipeline.map((step) => (
                 <RevealItem as="li" key={step.step} className="grid grid-cols-[3.5rem_1fr] gap-x-4 border-t border-line py-6">
-                  <span className="font-orbitron text-3xl leading-none text-accent">{step.step}</span>
+                  <span className="type-eyebrow pt-1.5 text-accent">{step.step}</span>
                   <div>
-                    <h3 className="text-lg text-ink-strong">{step.label}</h3>
+                    <h3 className="type-item text-ink-strong">{step.label}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-ink-muted">{step.description}</p>
                   </div>
                 </RevealItem>
@@ -179,14 +179,14 @@ export default async function ProjectPage({ params }: Params) {
       {/* ── Solution fit ─────────────────────────────────────────── */}
       {project.fit && (
         <Section tone="alt">
-          <SectionHeader eyebrow={t.fitEyebrow} title={t.fitTitle} align="start" />
+          <SectionHeader eyebrow={t.fitEyebrow} title={t.fitTitle} />
           <Reveal className="mt-12">
             <div className="-mx-6 overflow-x-auto px-6 lg:mx-0 lg:px-0">
               <table className="w-full min-w-[42rem] border-collapse bg-surface text-left text-sm">
                 <thead>
                   <tr className="border-b border-line-strong">
                     {[t.requirement, t.capability, t.how].map((h) => (
-                      <th key={h} scope="col" className="type-eyebrow px-5 py-4 font-semibold text-ink-subtle">
+                      <th key={h} scope="col" className="type-eyebrow px-5 py-4 font-normal text-ink-subtle">
                         {h}
                       </th>
                     ))}
@@ -274,7 +274,7 @@ export default async function ProjectPage({ params }: Params) {
         </RevealGroup>
 
         {project.scopeNote && (
-          <Reveal className="mt-14 border-l-2 border-accent py-1 pl-6">
+          <Reveal className="mt-14 border-t border-line-strong pt-5">
             <p className="type-eyebrow text-ink-subtle">{t.scopeNote}</p>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-muted">{project.scopeNote}</p>
           </Reveal>
@@ -297,13 +297,18 @@ export default async function ProjectPage({ params }: Params) {
       )}
 
       {/* ── More projects ────────────────────────────────────────── */}
+      {others.length > 0 && (
       <Section tone="deep">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionHeader tone="deep" eyebrow={t.related} title={c.ui.projectsPage.title} align="start" />
-          <Action href="/contact" variant="accent">
-            {t.discuss}
-          </Action>
-        </div>
+        <SectionHeader
+          tone="deep"
+          eyebrow={t.related}
+          title={c.ui.projectsPage.title}
+          action={
+            <Action href="/contact" variant="onDeep" size="sm" arrow className="shrink-0">
+              {t.discuss}
+            </Action>
+          }
+        />
         <RevealGroup className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
           {others.map((p) => (
             <RevealItem key={p.slug}>
@@ -312,6 +317,7 @@ export default async function ProjectPage({ params }: Params) {
           ))}
         </RevealGroup>
       </Section>
+      )}
     </>
   );
 }

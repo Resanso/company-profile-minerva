@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/motion";
 import { cn } from "@/lib/utils";
 
 /**
@@ -32,11 +33,11 @@ export function Section({
       id={id}
       className={cn(
         toneSurface[tone],
-        "py-20 md:py-28",
+        "py-20 md:py-32",
         className,
       )}
     >
-      <div className="mx-auto w-full max-w-7xl px-6 lg:px-10">{children}</div>
+      <div className="mx-auto w-full max-w-site px-6 lg:px-10">{children}</div>
     </section>
   );
 }
@@ -83,60 +84,95 @@ export function Eyebrow({
 }
 
 /**
- * Centred section opener: eyebrow, light-weight headline, lead paragraph.
- * `align="start"` switches to the left-aligned variant used on denser pages.
+ * Section opener: a hairline with the technical label (optionally numbered,
+ * "01 / Technology") and an action at its right end, then the headline with
+ * the lead beside it. Sized by its own container, so it also works in a column.
  */
 export function SectionHeader({
+  index,
   eyebrow,
   title,
   lead,
+  action,
   tone = "light",
-  align = "center",
   className,
 }: {
+  index?: string;
   eyebrow?: string;
   title: React.ReactNode;
   lead?: React.ReactNode;
+  action?: React.ReactNode;
   tone?: Tone;
-  align?: "center" | "start";
   className?: string;
 }) {
-  const centred = align === "center";
-
+  const deep = tone === "deep";
   return (
-    <header
-      className={cn(
-        centred ? "mx-auto max-w-4xl text-center" : "max-w-4xl",
-        className,
-      )}
-    >
-      {eyebrow && (
-        <Eyebrow tone={tone} className={cn("mb-5", centred && "mx-auto")}>
-          {eyebrow}
-        </Eyebrow>
-      )}
-
-      <h2
+    <header className={cn("@container w-full min-w-0", className)}>
+      <div
         className={cn(
-          "type-headline",
-          tone === "deep" ? "text-on-deep" : "text-ink-strong",
+          "flex min-h-9 items-start justify-between gap-6 border-t pt-4",
+          deep ? "border-line-on-deep" : "border-line-strong",
         )}
       >
-        {title}
-      </h2>
-
-      {lead && (
-        <p
+        <Eyebrow tone={tone}>
+          {index && (
+            <span className={deep ? "text-on-deep-muted" : "text-ink-subtle"}>
+              {index}
+              <span className="px-2">/</span>
+            </span>
+          )}
+          {eyebrow}
+        </Eyebrow>
+        {action}
+      </div>
+      <Reveal className="mt-10 grid grid-cols-1 gap-x-12 gap-y-6 md:mt-16 @4xl:grid-cols-12">
+        <h2
           className={cn(
-            "type-lead mt-6",
-            centred && "mx-auto",
-            tone === "deep" ? "text-on-deep-muted" : "text-ink-muted",
+            "type-headline max-w-[18ch]",
+            lead ? "@4xl:col-span-8" : "@4xl:col-span-10",
+            deep ? "text-on-deep" : "text-ink-strong",
           )}
         >
-          {lead}
-        </p>
-      )}
+          {title}
+        </h2>
+        {lead && (
+          <p
+            className={cn(
+              "type-lead max-w-md @4xl:col-span-4 @4xl:self-end @4xl:pb-1.5",
+              deep ? "text-on-deep-muted" : "text-ink-muted",
+            )}
+          >
+            {lead}
+          </p>
+        )}
+      </Reveal>
     </header>
+  );
+}
+
+/** Opener for a section with no headline of its own: the same ruled label row. */
+export function SectionLabel({ tone = "light", children }: { tone?: Tone; children: React.ReactNode }) {
+  return (
+    <div className={cn("border-t pt-4", tone === "deep" ? "border-line-on-deep" : "border-line-strong")}>
+      <Eyebrow tone={tone}>{children}</Eyebrow>
+    </div>
+  );
+}
+
+/**
+ * One large statement that darkens word by word as it scrolls past
+ * (.scroll-ink in globals.css; plain text where unsupported).
+ */
+export function ScrollStatement({ text, className }: { text: string; className?: string }) {
+  const words = text.split(" ");
+  return (
+    <p className={cn("scroll-ink type-headline text-ink-strong", className)}>
+      {words.map((w, i) => (
+        <span key={i} style={{ "--p": (i / words.length).toFixed(3) } as React.CSSProperties}>
+          {w}{" "}
+        </span>
+      ))}
+    </p>
   );
 }
 
@@ -199,7 +235,7 @@ export function Cell({
 }
 
 /**
- * Proof figure: a large light numeral over a caption and supporting sentence.
+ * Proof figure: a large numeral over a caption and supporting sentence.
  * Used only where the number is attributable — never for decoration.
  */
 export function Stat({

@@ -71,12 +71,12 @@ export function PressSection({
 
   return (
     <Section id="media" tone="light">
-      {header && <SectionHeader eyebrow={t.eyebrow} title={t.title} lead={t.lead} align="start" />}
+      {header && <SectionHeader eyebrow={t.eyebrow} title={t.title} lead={t.lead} />}
       <div className={cn("space-y-16", header && "mt-14")}>
         {groups.map((g) => (
           <div key={g.key}>
             <Reveal className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-              <h3 className="type-title font-light">{g.title}</h3>
+              <h3 className="type-title">{g.title}</h3>
               <span className="font-mono text-sm text-ink-subtle">{fill(t.articles, { n: g.items.length })}</span>
             </Reveal>
             {g.key === "hackathon" && (
@@ -108,12 +108,12 @@ export function PressStrip({ c }: { c: Content }) {
   const names = [...pressOutlets, ...pressOutlets];
   return (
     <Link href="/news#media" className="group block border-b border-line bg-surface py-6" aria-label={`${t.coveredBy}: ${pressOutlets.join(", ")}`}>
-      <div className="mx-auto flex max-w-7xl items-center gap-8 px-6 lg:px-10">
+      <div className="mx-auto flex max-w-site items-center gap-8 px-6 lg:px-10">
         <span className="type-eyebrow shrink-0 text-ink-subtle">{t.coveredBy}</span>
         <div className="relative flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]">
           <div aria-hidden className="flex w-max animate-[press-marquee_40s_linear_infinite] gap-12 group-hover:[animation-play-state:paused] motion-reduce:animate-none">
             {names.map((n, i) => (
-              <span key={`${n}-${i}`} className="whitespace-nowrap font-orbitron text-lg text-ink-muted transition-colors group-hover:text-ink-strong">
+              <span key={`${n}-${i}`} className="whitespace-nowrap text-lg tracking-tight text-ink-muted transition-colors group-hover:text-ink-strong">
                 {n}
               </span>
             ))}

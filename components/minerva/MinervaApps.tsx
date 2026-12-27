@@ -1,7 +1,7 @@
 import type { Content } from "@/data/content";
 import { AnnotatedImage } from "@/components/AnnotatedImage";
 import { MaturityBadge } from "@/components/MaturityBadge";
-import { Section } from "@/components/ui/section";
+import { Section, SectionHeader } from "@/components/ui/section";
 import { Action } from "@/components/ui/action";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion";
 
@@ -9,8 +9,8 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/motion";
 function AppHeader({ app }: { app: Content["minervaApps"][number] }) {
   return (
     <Reveal>
-      <h2 className="font-minerva text-4xl tracking-wide text-ink-strong md:text-5xl">{app.name}</h2>
-      <p className="type-title mt-4 max-w-3xl font-light text-ink-strong">{app.tagline}</p>
+      <h2 className="border-t border-line-strong pt-8 font-minerva text-4xl tracking-wide text-ink-strong md:text-6xl">{app.name}</h2>
+      <p className="type-title mt-4 max-w-3xl text-ink-strong">{app.tagline}</p>
       <p className="type-lead mt-4 max-w-2xl text-ink-muted">{app.summary}</p>
     </Reveal>
   );
@@ -21,7 +21,7 @@ export function ArgusSection({ c }: { c: Content }) {
   const t = c.ui.minerva;
   const a = c.argus;
   return (
-    <Section id="argus" tone="light" className="scroll-mt-24 border-t border-line">
+    <Section id="argus" tone="light" className="scroll-mt-24">
       <AppHeader app={a} />
       <Reveal className="mt-14">
         <AnnotatedImage image={a.photo} />
@@ -52,8 +52,8 @@ export function ArgusSection({ c }: { c: Content }) {
           <p className="type-eyebrow text-ink-subtle">{t.argusFit}</p>
           <p className="mt-5 border-t border-line pt-3 leading-relaxed text-ink-strong">{a.whereItFits}</p>
           <div className="mt-8">
-            <Action href="/projects/integratex-forklift-safety" variant="quiet">
-              {t.argusProject} →
+            <Action href="/projects/integratex-forklift-safety" variant="quiet" arrow>
+              {t.argusProject}
             </Action>
           </div>
         </div>
@@ -82,10 +82,10 @@ export function FluxSection({ c }: { c: Content }) {
             key={cap.title}
             className="grid grid-cols-[3.5rem_1fr] gap-x-6 gap-y-5 border-t border-line py-8 md:grid-cols-[5rem_1fr_1fr] md:gap-x-10"
           >
-            <span className="type-stat text-3xl text-ink-subtle md:text-4xl">{String(i + 1).padStart(2, "0")}</span>
+            <span className="type-eyebrow pt-1.5 text-ink-subtle">{String(i + 1).padStart(2, "0")}</span>
             <div>
               <div className="flex flex-wrap items-center gap-3">
-                <h3 className="text-xl text-ink-strong">{cap.title}</h3>
+                <h3 className="type-item text-ink-strong">{cap.title}</h3>
                 <MaturityBadge level="prototype" c={c} />
               </div>
               <p className="mt-3 max-w-md leading-relaxed text-ink-muted">{cap.text}</p>
@@ -112,11 +112,8 @@ export function MinervaTodaySection({ c }: { c: Content }) {
   return (
     <>
       <Section id="today" tone="light" className="scroll-mt-24">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.4fr]">
-          <Reveal>
-            <p className="type-eyebrow text-accent">{t.todayEyebrow}</p>
-            <h2 className="type-headline mt-4 text-ink-strong">{t.todayTitle}</h2>
-          </Reveal>
+        <SectionHeader eyebrow={t.todayEyebrow} title={t.todayTitle} />
+        <div className="mt-14">
           <RevealGroup as="ul">
             {c.minerva.today.map((row) => (
               <RevealItem
@@ -133,10 +130,7 @@ export function MinervaTodaySection({ c }: { c: Content }) {
       </Section>
 
       <Section id="data" tone="deep" className="scroll-mt-24">
-        <Reveal>
-          <p className="type-eyebrow text-accent-on-deep">{t.postureEyebrow}</p>
-          <h2 className="type-headline mt-4 text-on-deep">{t.postureTitle}</h2>
-        </Reveal>
+        <SectionHeader tone="deep" eyebrow={t.postureEyebrow} title={t.postureTitle} />
         <RevealGroup as="ol" className="mt-12">
           {c.dataPosture.map((row, i) => (
             <RevealItem
@@ -144,8 +138,8 @@ export function MinervaTodaySection({ c }: { c: Content }) {
               key={row.title}
               className="grid grid-cols-[3rem_1fr] gap-x-6 gap-y-2 border-t border-line-on-deep py-6 md:grid-cols-[4rem_18rem_1fr]"
             >
-              <span className="font-mono text-sm text-teal">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="text-lg text-on-deep">{row.title}</h3>
+              <span className="type-eyebrow pt-1.5 text-accent-on-deep">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="type-item text-on-deep">{row.title}</h3>
               <p className="col-start-2 leading-relaxed text-on-deep-muted md:col-start-3">{row.text}</p>
             </RevealItem>
           ))}

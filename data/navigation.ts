@@ -121,6 +121,7 @@ export function buildNavigation(c: Content): NavItem[] {
             { label: n.company.vision, href: "/about#vision" },
             { label: n.company.whyUs, href: "/about#why-us" },
             { label: n.company.team, href: "/about#team" },
+            { label: n.company.businessModel, href: "/#business-model" },
           ],
         },
         {

@@ -4,6 +4,7 @@
  * so a missing or misshapen translation is a compile error.
  */
 import type { Content } from "@/data/content";
+import { businessModel } from "@/data/id/business";
 import { ui } from "@/data/id/ui";
 import { visionMission, team, profile, history, values } from "@/data/id/about";
 import { partners, ecosystem } from "@/data/id/partners";
@@ -53,4 +54,5 @@ export const idContent: Content = {
   hackathonRecognition,
   news,
   hackathonArticle,
+  businessModel,
 };
