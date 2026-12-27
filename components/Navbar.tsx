@@ -7,6 +7,7 @@ import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { Link } from "@/components/ui/link";
 import { Action } from "@/components/ui/action";
 import { FutureTechMark } from "@/components/brand/FutureTechMark";
+import { MinervaWordmark } from "@/components/brand/MinervaWordmark";
 import type { NavItem } from "@/data/navigation";
 import type { Content } from "@/data/content";
 import { LOCALE_COOKIE, locales, localeNames, switchLocalePath, type Locale } from "@/lib/i18n";
@@ -143,7 +144,7 @@ export function Navbar({
                     overFilm ? "text-white focus-visible:outline-white" : "text-ink-strong",
                   )}
                 >
-                  {item.label}
+                  {item.href === "/minerva" ? <MinervaWordmark /> : item.label}
                   <span
                     aria-hidden
                     className={cn(
@@ -267,9 +268,14 @@ function LanguageToggle({
 
 function MegaPanel({ item, onNavigate }: { item: NavItem; onNavigate: () => void }) {
   return (
-    <div className="mx-auto grid max-w-site animate-rise grid-cols-[minmax(0,17rem)_1fr_auto] gap-12 px-10 py-10">
+    <div
+      className={cn(
+        "mx-auto grid max-w-site animate-rise gap-12 px-10 py-10",
+        item.featured ? "grid-cols-[minmax(0,17rem)_1fr_auto]" : "grid-cols-[minmax(0,17rem)_1fr]",
+      )}
+    >
       <div className="border-r border-line pr-10">
-        <p className="type-eyebrow text-accent">{item.label}</p>
+        {item.href === "/minerva" ? <MinervaWordmark className="h-4 text-ink-strong" /> : <p className="type-eyebrow text-accent">{item.label}</p>}
         <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-muted">{item.intro}</p>
         <Link
           href={item.href}
@@ -365,7 +371,7 @@ function MobileSheet({
                 onClick={() => setExpanded(open ? null : i)}
                 className="flex w-full items-center justify-between px-6 py-5 text-left text-2xl tracking-tight text-ink-strong"
               >
-                {item.label}
+                {item.href === "/minerva" ? <MinervaWordmark className="my-[0.4375rem] h-[1.125rem]" /> : item.label}
                 <ChevronDown
                   aria-hidden
                   className={cn("h-5 w-5 text-ink-subtle transition-transform duration-200", open && "rotate-180")}

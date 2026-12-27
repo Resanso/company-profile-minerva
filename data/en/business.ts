@@ -1,87 +1,44 @@
 /**
- * How Future Tech earns: three revenue streams and the lifecycle they follow.
- * Intended commercial architecture, not signed contracts — no prices,
- * customers, counts or returns. Structures are always "may include".
+ * What a client buys, in three parts, and how an engagement grows. Written for
+ * a buyer who skims: one sentence and three short points per part. Intended
+ * commercial architecture, not signed contracts — no prices, customers, counts
+ * or returns; payment is always "may include" unless it is project work.
  */
 export const businessModel = {
-  eyebrow: "Business model / Commercial architecture",
-  title: "From engineering projects to enduring industrial intelligence",
-  lead: "Future Tech combines industrial engineering, scalable software platforms and lifecycle services to deliver value throughout the operational technology lifecycle.",
-  labels: {
-    receive: "What you receive",
-    structure: "Commercial structure",
-    role: "Role in the model",
-    products: "Products",
-    streams: "Revenue streams along the way",
-  },
+  eyebrow: "Business model",
+  title: "We build it, you run on it, we keep it improving",
+  lead: "Start with one project. Continue with the platform and support once it is in use.",
+  payLabel: "How you pay",
   streams: [
     {
-      name: "Engineering & integration",
-      revenue: "Project-based revenue",
-      title: "Engineering the foundation",
-      text: "We design and integrate the technical infrastructure required to turn complex industrial environments into connected, intelligent systems.",
-      receive: [
-        "Site assessment and solution architecture",
-        "Sensor, equipment, PLC and historian integration",
-        "Connectivity and edge infrastructure",
-        "Digital twin and industrial AI engineering",
-        "Commissioning and deployment",
-      ],
-      structure: "Project-based engagements, with scope set by your operational requirements.",
-      role: "Opens the door: it connects the site and puts a working system on it.",
-      products: [] as { name: string; note: string }[],
+      name: "Build",
+      text: "We connect your site and put a working system on it.",
+      points: ["Site assessment and design", "Sensors, PLCs and data connected", "Digital twin and AI, deployed"],
+      pay: "Per project, with an agreed scope",
     },
     {
-      name: "Platform & application licensing",
-      revenue: "Recurring software revenue",
-      title: "Intelligence as a platform",
-      text: "Our technology layer connects operational data, industrial assets and intelligent applications, providing a scalable foundation for site-level and enterprise-wide intelligence.",
-      receive: [
-        "Access to the MINERVA platform",
-        "The applications your use case needs",
-        "One data foundation, shared across applications",
-      ],
-      structure:
-        "Commercial structures may include annual subscriptions and site, application or enterprise licences, depending on deployment scope and infrastructure.",
-      role: "Creates continuity: the software stays in use after the project ends.",
-      products: [
-        { name: "MINERVA", note: "The industrial intelligence platform" },
-        { name: "ARGUS", note: "Safety and visibility · Field-proven" },
-        { name: "FLUX", note: "Process intelligence · Prototype, ready to pilot" },
-      ],
+      name: "Run",
+      text: "Your team works with MINERVA and the applications it needs.",
+      points: ["MINERVA, the platform", "ARGUS, for safety around vehicles", "FLUX, for process teams · ready to pilot"],
+      pay: "May include a yearly subscription or licence",
     },
     {
-      name: "Lifecycle & operational services",
-      revenue: "Recurring + expansion revenue",
-      title: "Intelligence that evolves with your operation",
-      text: "We support the evolution of deployed systems, helping industrial organisations maintain, optimise and expand their operational intelligence capabilities.",
-      receive: [
-        "Maintenance, updates and technical support",
-        "System monitoring and optimisation",
-        "Model and application updates",
-        "Expansion to more assets, lines and sites",
-      ],
-      structure:
-        "Commercial structures may include maintenance and support agreements, managed services and expansion projects, agreed per deployment.",
-      role: "Extends the value: each deployment becomes the base for the next one.",
-      products: [],
+      name: "Support",
+      text: "We look after the system and extend it when you are ready.",
+      points: ["Maintenance and technical support", "Monitoring and model updates", "Expansion to more lines and sites"],
+      pay: "May include a support agreement or managed service",
     },
   ],
   lifecycle: {
     eyebrow: "Engagement lifecycle",
-    title: "From the first use case to enterprise-scale intelligence",
-    lead: "Every engagement starts with a defined operational problem. Solutions are validated before broader deployment, allowing customers to scale based on demonstrated value.",
+    title: "Start small. Expand once it is proven.",
     stages: [
-      { name: "Assess", text: "Understand the operating environment, existing infrastructure, assets and the problem to solve." },
-      { name: "Pilot", text: "Prove one use case within an agreed scope, measured against agreed success criteria." },
-      { name: "Deploy", text: "Integrate the required systems and introduce the solution into daily operation." },
-      { name: "Operate", text: "Provide platform access and the technical or operational services that apply." },
-      { name: "Expand", text: "Extend to additional assets, processes, production lines or sites." },
+      { name: "Assess", scope: "One problem", text: "We study your site and agree on the problem to solve." },
+      { name: "Pilot", scope: "One use case", text: "We test one use case against criteria you agree to." },
+      { name: "Deploy", scope: "One site", text: "The system goes into your daily operation." },
+      { name: "Operate", scope: "In daily use", text: "Your team uses it, with our support." },
+      { name: "Expand", scope: "More sites", text: "We extend it to more assets, lines or sites." },
     ],
-  },
-  closing: {
-    title: "Built for the first deployment. Designed for every deployment after.",
-    text: "Start with one operational challenge. Prove its value. Expand intelligence across your industrial environment.",
-    cta: "Discuss an industrial engagement",
+    cta: "Discuss your first project",
   },
 };

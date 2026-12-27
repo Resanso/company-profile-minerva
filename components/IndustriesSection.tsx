@@ -39,7 +39,6 @@ export function IndustriesSection({
           index="06"
           eyebrow={c.ui.home.industries.eyebrow}
           title={c.ui.home.industries.title}
-          lead={c.ui.home.industries.lead}
         />
       )}
 

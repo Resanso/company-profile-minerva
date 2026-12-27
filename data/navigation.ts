@@ -76,7 +76,7 @@ export function buildNavigation(c: Content): NavItem[] {
         },
         {
           title: n.minerva.capabilities,
-          links: c.minervaApps.map((a) => ({ label: `${a.name} · ${a.tagline}`, href: `/minerva#${a.id}` })),
+          links: c.minervaApps.map((a) => ({ label: a.name, href: `/minerva#${a.id}`, description: a.tagline })),
         },
       ],
     },

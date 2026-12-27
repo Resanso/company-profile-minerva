@@ -159,7 +159,6 @@ export const ui = {
     industries: {
       eyebrow: "Industries",
       title: "Built for sites where people, machines and process meet",
-      lead: "Proven in aviation MRO, ready to pilot in mining and metals, and looking for a first partner in four more sectors.",
       link: "Explore industries",
     },
     news: {

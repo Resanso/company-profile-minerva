@@ -155,7 +155,6 @@ export const ui: Content["ui"] = {
     industries: {
       eyebrow: "Industri",
       title: "Dibangun untuk lokasi tempat manusia, mesin dan proses bertemu",
-      lead: "Terbukti di aviasi MRO, siap dipilotkan di pertambangan dan logam, dan mencari mitra pertama di empat sektor lain.",
       link: "Jelajahi industri",
     },
     news: {
