@@ -34,8 +34,8 @@ const action = cva(
       },
     },
     compoundVariants: [
-      { variant: "quiet", size: "md", class: "min-h-0 px-0 py-0" },
-      { variant: "quiet", size: "sm", class: "min-h-0 px-0 py-0" },
+      { variant: "quiet", size: "md", class: "relative min-h-0 px-0 py-0 before:absolute before:inset-x-0 before:-inset-y-3" },
+      { variant: "quiet", size: "sm", class: "relative min-h-0 px-0 py-0 before:absolute before:inset-x-0 before:-inset-y-3" },
     ],
     defaultVariants: { variant: "solid", size: "md" },
   },

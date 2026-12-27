@@ -141,10 +141,14 @@ export function Navbar({
                   }}
                   className={cn(
                     "group/nav relative flex items-center text-[0.9375rem] tracking-[-0.01em] transition-colors duration-200",
-                    overFilm ? "text-white focus-visible:outline-white" : "text-ink-strong",
+                    // The button is as tall as the bar, so the focus ring goes on the label.
+                    "focus-visible:outline-none",
+                    overFilm ? "text-white" : "text-ink-strong",
                   )}
                 >
-                  {item.href === "/minerva" ? <MinervaWordmark /> : item.label}
+                  <span className="outline-offset-[6px] outline-current group-focus-visible/nav:outline-2">
+                    {item.href === "/minerva" ? <MinervaWordmark /> : item.label}
+                  </span>
                   <span
                     aria-hidden
                     className={cn(
@@ -189,6 +193,8 @@ export function Navbar({
             <div
               aria-hidden
               className="fixed inset-0 -z-10 hidden animate-[rise_0.2s_ease-out] bg-deep/30 lg:block"
+              // Inside <header>, so the header's own mouseleave never fires here.
+              onMouseEnter={scheduleClose}
               onClick={() => setOpenIndex(null)}
             />
             <div
@@ -248,7 +254,7 @@ function LanguageToggle({
               document.cookie = `${LOCALE_COOKIE}=${l}; path=/; max-age=31536000; samesite=lax`;
             }}
             className={cn(
-              "grid min-h-7 place-items-center px-2 transition-colors duration-200",
+              "grid min-h-10 min-w-10 place-items-center px-2 lg:min-h-7 lg:min-w-0 transition-colors duration-200",
               active
                 ? deep
                   ? "bg-on-deep text-deep"
@@ -382,7 +388,7 @@ function MobileSheet({
                   <Link
                     href={item.href}
                     onClick={onNavigate}
-                    className="inline-flex items-center gap-2 font-medium text-ink-strong"
+                    className="inline-flex items-center gap-2 py-2 font-medium text-ink-strong"
                   >
                     {item.overviewLabel}
                     <ArrowRight aria-hidden className="h-4 w-4" />
@@ -390,10 +396,10 @@ function MobileSheet({
                   {item.groups.map((group) => (
                     <div key={group.title}>
                       <p className="type-eyebrow text-ink-subtle">{group.title}</p>
-                      <ul className="mt-3 space-y-3">
+                      <ul className="mt-2">
                         {group.links.map((link) => (
                           <li key={link.href + link.label}>
-                            <Link href={link.href} onClick={onNavigate} className="text-ink">
+                            <Link href={link.href} onClick={onNavigate} className="block py-2.5 text-ink">
                               {link.label}
                             </Link>
                           </li>
@@ -408,7 +414,7 @@ function MobileSheet({
         })}
       </nav>
       <div className="px-6 pb-12 pt-8">
-        <Link href="/news" onClick={onNavigate} className="mb-8 inline-block text-ink-strong underline underline-offset-4">
+        <Link href="/news" onClick={onNavigate} className="mb-6 inline-block py-2 text-ink-strong underline underline-offset-4">
           {ui.common.news}
         </Link>
         <Action href="/contact" variant="solid" arrow className="w-full" onClick={onNavigate}>

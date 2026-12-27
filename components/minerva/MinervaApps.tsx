@@ -122,7 +122,7 @@ export function MinervaTodaySection({ c }: { c: Content }) {
                 className="flex flex-col gap-3 border-t border-line py-5 sm:flex-row sm:items-center sm:justify-between"
               >
                 <span className="text-lg text-ink-strong">{row.label}</span>
-                <MaturityBadge level={row.maturity} c={c} className="shrink-0" />
+                <MaturityBadge level={row.maturity} c={c} className="shrink-0 self-start sm:self-auto" />
               </RevealItem>
             ))}
           </RevealGroup>

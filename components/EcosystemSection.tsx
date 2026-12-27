@@ -26,7 +26,7 @@ export function EcosystemSection({ c }: { c: Content }) {
             <div>
               <h3 className="type-item text-ink-strong">
                 {group.href ? (
-                  <Link href={group.href} className="transition-colors hover:text-accent">
+                  <Link href={group.href} className="-my-2 inline-block py-2 transition-colors hover:text-accent">
                     {group.title}
                     <ArrowRight aria-hidden strokeWidth={1.5} className="ml-2 inline h-4 w-4" />
                   </Link>

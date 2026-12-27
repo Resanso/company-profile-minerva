@@ -6,7 +6,7 @@ import type { Content } from "@/data/content";
 import { currentLanguage, track } from "@/lib/analytics";
 
 const FIELD =
-  "w-full border border-line bg-surface px-4 py-3 text-[0.9375rem] text-ink placeholder:text-ink-subtle focus:border-accent focus:outline-none";
+  "w-full border border-line bg-surface px-4 py-3 text-base md:text-[0.9375rem] text-ink placeholder:text-ink-subtle focus:border-accent focus:outline-none";
 
 const LABEL = "mb-2 block text-sm font-medium text-ink-strong";
 
@@ -60,7 +60,7 @@ export function ContactForm({ t }: { t: Content["ui"]["contact"] }) {
             <dd>
               <a
                 href="mailto:minervaenergyid@gmail.com"
-                className="text-ink transition-colors hover:text-accent"
+                className="-my-2 inline-block py-2 text-ink transition-colors hover:text-accent"
               >
                 minervaenergyid@gmail.com
               </a>
@@ -72,7 +72,7 @@ export function ContactForm({ t }: { t: Content["ui"]["contact"] }) {
             <dd>
               <a
                 href="tel:+6282312872177"
-                className="text-ink transition-colors hover:text-accent"
+                className="-my-2 inline-block py-2 text-ink transition-colors hover:text-accent"
               >
                 +62 823-1287-2177
               </a>

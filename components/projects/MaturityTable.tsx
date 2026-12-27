@@ -1,18 +1,24 @@
 import type { Content } from "@/data/content";
 import { MaturityBadge } from "@/components/MaturityBadge";
 import { Reveal } from "@/components/motion";
+import { cn } from "@/lib/utils";
 
 /** Capability maturity by layer (company profile capability table). */
 export function MaturityTable({ c }: { c: Content }) {
   const t = c.ui.projectsPage;
   return (
     <Reveal>
-      <div className="-mx-6 overflow-x-auto px-6 lg:mx-0 lg:px-0">
-        <table className="w-full min-w-[36rem] border-collapse text-left">
+      {/* On a phone the label sits under the capability, so nothing scrolls sideways. */}
+      <div>
+        <table className="w-full border-collapse text-left">
           <thead>
             <tr className="border-b border-line-strong">
-              {[t.layer, t.capability, t.maturity].map((h) => (
-                <th key={h} scope="col" className="type-eyebrow py-4 pr-6 font-normal text-ink-subtle">
+              {[t.layer, t.capability, t.maturity].map((h, i) => (
+                <th
+                  key={h}
+                  scope="col"
+                  className={cn("type-eyebrow py-4 pr-6 font-normal text-ink-subtle", i === 2 && "hidden md:table-cell")}
+                >
                   {h}
                 </th>
               ))}
@@ -31,8 +37,13 @@ export function MaturityTable({ c }: { c: Content }) {
                       {group.layer}
                     </th>
                   )}
-                  <td className="py-4 pr-6 text-ink-strong">{item.name}</td>
-                  <td className="py-4">
+                  <td className="py-4 text-ink-strong md:pr-6">
+                    {item.name}
+                    <span className="mt-2 block md:hidden">
+                      <MaturityBadge level={item.maturity} c={c} />
+                    </span>
+                  </td>
+                  <td className="hidden py-4 md:table-cell">
                     <MaturityBadge level={item.maturity} c={c} />
                   </td>
                 </tr>

@@ -49,12 +49,12 @@ export function Footer({ navigation, ui }: { navigation: NavItem[]; ui: Content[
                 <br />
                 <a
                   href="mailto:minervaenergyid@gmail.com"
-                  className="transition-colors hover:text-on-deep"
+                  className="inline-block py-1.5 transition-colors hover:text-on-deep md:py-0"
                 >
                   minervaenergyid@gmail.com
                 </a>
                 <br />
-                <a href="tel:+6282312872177" className="transition-colors hover:text-on-deep">
+                <a href="tel:+6282312872177" className="inline-block py-1.5 transition-colors hover:text-on-deep md:py-0">
                   +62 823-1287-2177
                 </a>
               </address>
@@ -62,15 +62,15 @@ export function Footer({ navigation, ui }: { navigation: NavItem[]; ui: Content[
 
             {navigation.map((item) => (
               <nav key={item.href} aria-label={item.label}>
-                <Link href={item.href} className="type-eyebrow text-on-deep hover:text-accent-on-deep">
+                <Link href={item.href} className="type-eyebrow inline-block py-3 text-on-deep hover:text-accent-on-deep md:py-0">
                   {item.label}
                 </Link>
-                <ul className="mt-5 space-y-3 text-sm">
+                <ul className="mt-2 text-sm md:mt-5 md:space-y-3">
                   {item.groups[0].links.slice(0, 6).map((link) => (
                     <li key={link.href + link.label}>
                       <Link
                         href={link.href}
-                        className="text-on-deep-muted transition-colors hover:text-on-deep"
+                        className="block py-2 text-on-deep-muted transition-colors hover:text-on-deep md:inline md:py-0"
                       >
                         {link.label}
                       </Link>
@@ -87,10 +87,10 @@ export function Footer({ navigation, ui }: { navigation: NavItem[]; ui: Content[
               {f.rights}
             </p>
             <div className="flex shrink-0 gap-6 whitespace-nowrap">
-              <Link href="/news" className="hover:text-on-deep">
+              <Link href="/news" className="py-2 hover:text-on-deep md:py-0">
                 {ui.common.news}
               </Link>
-              <Link href="/contact" className="hover:text-on-deep">
+              <Link href="/contact" className="py-2 hover:text-on-deep md:py-0">
                 {ui.common.contactUs}
               </Link>
             </div>

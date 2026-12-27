@@ -94,8 +94,8 @@ export function IndustriesSection({
                         href={`/projects/${p.slug}`}
                         className="relative z-10 inline-flex items-center gap-2 self-start text-sm text-accent transition-colors hover:text-accent-hover"
                       >
-                        <span aria-hidden className="h-2 w-2 bg-accent" />
-                        <span className="type-eyebrow">{t.proven}</span>
+                        <span aria-hidden className="h-2 w-2 shrink-0 bg-accent" />
+                        <span className="type-eyebrow whitespace-nowrap">{t.proven}</span>
                         <span className="text-ink-strong">· {p.shortTitle}</span>
                       </Link>
                     ))}

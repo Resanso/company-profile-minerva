@@ -111,9 +111,9 @@ export function ProjectRecord({ project, c }: { project: Project; c: Content }) 
                 <tbody>
                   {results.rows.map((row) => (
                     <tr key={row.id} className="border-b border-line-on-deep">
-                      <td className="py-4 pr-4 font-mono text-sm text-teal">{row.id}</td>
+                      <td className="whitespace-nowrap py-4 pr-4 font-mono text-sm text-teal">{row.id}</td>
                       <td className="py-4 pr-4 text-on-deep">{row.measured}</td>
-                      <td className="py-4 text-right font-mono text-on-deep">
+                      <td className="whitespace-nowrap py-4 text-right font-mono text-on-deep">
                         {row.result}
                         {row.note && <span className="text-teal"> *</span>}
                       </td>

@@ -54,7 +54,7 @@ export function AppScreens({
     <div ref={ref} className="flex flex-col overflow-hidden bg-minerva-navy text-[#cbd5e1]">
       <div className="flex h-9 shrink-0 items-center gap-2.5 border-b border-white/10 px-3">
         <span className="font-minerva text-[0.8125rem] tracking-wider text-white">{label}</span>
-        <span className="truncate font-mono text-[0.625rem] uppercase tracking-wider text-teal">{status}</span>
+        <span className="truncate font-mono text-[0.6875rem] uppercase tracking-wider text-teal">{status}</span>
       </div>
 
       <div className="relative aspect-[16/10] overflow-hidden bg-black">
@@ -82,7 +82,7 @@ export function AppScreens({
               aria-label={s}
               aria-current={i === step ? "step" : undefined}
               onClick={() => setStep(i)}
-              className="relative h-6 flex-1"
+              className="relative h-6 flex-1 before:absolute before:inset-x-0 before:-inset-y-2.5"
             >
               <span className="absolute inset-x-0 top-2.5 h-0.5 overflow-hidden bg-white/15">
                 <motion.span

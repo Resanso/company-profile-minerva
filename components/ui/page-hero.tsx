@@ -44,14 +44,14 @@ export function PageHero({
           <nav aria-label="Breadcrumb" className="mb-14 md:mb-24">
             <ol className={cn("flex flex-wrap gap-2 text-sm", deep ? "text-on-deep-muted" : "text-ink-muted")}>
               <li>
-                <Link href="/" className={deep ? "hover:text-on-deep" : "hover:text-accent"}>
+                <Link href="/" className={cn("-my-2 inline-block py-2", deep ? "hover:text-on-deep" : "hover:text-accent")}>
                   {homeLabel}
                 </Link>
               </li>
               {breadcrumb.map((crumb) => (
                 <li key={crumb.href} className="flex gap-2">
                   <span aria-hidden>/</span>
-                  <Link href={crumb.href} className={deep ? "hover:text-on-deep" : "hover:text-accent"}>
+                  <Link href={crumb.href} className={cn("-my-2 inline-block py-2", deep ? "hover:text-on-deep" : "hover:text-accent")}>
                     {crumb.label}
                   </Link>
                 </li>

@@ -109,8 +109,6 @@ export const ui: Content["ui"] = {
       lead: "Kami menghubungkan aset industri, data operasional dan kecerdasan rekayasa agar organisasi memahami operasi yang kompleks dan bertindak dengan lebih yakin.",
       primary: { label: "Jadwalkan briefing", href: "/contact" },
       secondary: { label: "Jelajahi teknologi kami", href: "/technology" },
-      /** Metadata row at the foot of the hero, split on " · ". */
-      meta: "Kecerdasan Industri · Sistem Rekayasa",
       pause: "Jeda video latar",
       play: "Putar video latar",
     },

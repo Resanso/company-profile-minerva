@@ -113,8 +113,6 @@ export const ui = {
       lead: "We connect industrial assets, operational data and engineering intelligence to help organizations understand complex operations and act with greater confidence.",
       primary: { label: "Request a briefing", href: "/contact" },
       secondary: { label: "Explore our technology", href: "/technology" },
-      /** Metadata row at the foot of the hero, split on " · ". */
-      meta: "Industrial Intelligence · Engineering Systems",
       pause: "Pause background video",
       play: "Play background video",
     },
