@@ -18,7 +18,7 @@ export function NewsSection({ c, header = true }: { c: Content; header?: boolean
       <div className="mx-auto w-full max-w-site px-6 lg:px-10">
         {header && (
           <SectionHeader
-            index="07"
+            index="06"
             eyebrow={t.eyebrow}
             title={t.title}
             lead={t.lead}

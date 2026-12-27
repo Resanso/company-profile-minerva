@@ -82,9 +82,11 @@ export function ContactForm({ t }: { t: Content["ui"]["contact"] }) {
           <div className="grid grid-cols-1 gap-1 border-b border-line py-6 sm:grid-cols-[8rem_1fr]">
             <dt className="type-eyebrow text-ink-subtle">{t.office}</dt>
             <dd className="text-ink-muted">
-              Jl. Cempaka I Blok C2 No. 10, Poris Gaga
+              Garuda Spark Innovation Hub (GSIH)
               <br />
-              Cipondoh, Kota Tangerang
+              Biomedical Campus, BSD City
+              <br />
+              Sampora, Cisauk, Tangerang
               <br />
               Banten, Indonesia
             </dd>

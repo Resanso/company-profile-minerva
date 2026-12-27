@@ -34,7 +34,7 @@ export function ExploreSection({ c }: { c: Content }) {
   return (
     <section id="explore" className="bg-surface-alt pb-20 pt-20 md:py-32">
       <div className="mx-auto w-full max-w-site px-6 lg:px-10">
-        <SectionHeader index="08" eyebrow={t.eyebrow} title={t.title} />
+        <SectionHeader index="07" eyebrow={t.eyebrow} title={t.title} />
 
         <motion.ul
           initial={reduced ? false : "hidden"}

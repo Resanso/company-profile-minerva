@@ -123,8 +123,8 @@ export function getOrganizationSchema() {
     telephone: '+62-823-1287-2177',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Jl. Cempaka I Blok C2 No. 10, Poris Gaga, Cipondoh',
-      addressLocality: 'Kota Tangerang',
+      streetAddress: 'Garuda Spark Innovation Hub, Biomedical Campus, BSD City, Sampora, Cisauk',
+      addressLocality: 'Kabupaten Tangerang',
       addressRegion: 'Banten',
       addressCountry: 'ID',
     },

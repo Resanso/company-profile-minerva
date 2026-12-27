@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MotionProvider } from "@/components/motion";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { getContent } from "@/data/content";
 import { buildNavigation } from "@/data/navigation";
 import { isLocale, type Locale } from "@/lib/i18n";
@@ -20,6 +21,7 @@ export default async function SiteLayout({
 
   return (
     <MotionProvider>
+      <PageTransition />
       <div className="bg-surface">
         <Navbar lang={locale} navigation={navigation} ui={content.ui} />
         <main>{children}</main>

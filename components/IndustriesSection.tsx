@@ -36,7 +36,7 @@ export function IndustriesSection({
     <Section id="industries" tone={tone}>
       {header && (
         <SectionHeader
-          index="06"
+          index="05"
           eyebrow={c.ui.home.industries.eyebrow}
           title={c.ui.home.industries.title}
         />

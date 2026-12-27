@@ -12,7 +12,6 @@ import { PressStrip } from "@/components/PressSection";
 import { MinervaFlagshipSection } from "@/components/MinervaFlagshipSection";
 import { IndustriesSection } from "@/components/IndustriesSection";
 import { BusinessModel } from "@/components/home/BusinessModel";
-import { HowWeWorkSection } from "@/components/home/HowWeWorkSection";
 import { RecognitionCard, ResearchCard } from "@/components/projects/ProjectCard";
 import { RevealGroup, RevealItem } from "@/components/motion";
 
@@ -83,9 +82,7 @@ export default async function HomePage({ params }: LangParams) {
 
       <MinervaFlagshipSection c={c} variant="spotlight" />
 
-      <HowWeWorkSection c={c} />
-
-      <BusinessModel c={c} index="05" />
+      <BusinessModel c={c} index="04" />
 
       <IndustriesSection c={c} tone="alt" />
 

@@ -52,7 +52,7 @@ Project facts (IntegrateX use cases) come from the IntegrateX proposal PDF at `.
 
 | Path | Content |
 |---|---|
-| `/` | Hub, numbered bands: `HomeHero` (film, tagline, no stats bar) → latest-project bar → partners → press strip → `ScrollStatement` → 01 Proven (`FeaturedProject`, recognition + 2024 research) → 02 `TechnologyIndex` → 03 MINERVA spotlight → 04 `HowWeWorkSection` → 05 `BusinessModel` (`#business-model`) → 06 industries → 07 news → 08 explore → closing CTA in `Footer`. Adding a band means renumbering the `index` props |
+| `/` | Hub, numbered bands: `HomeHero` (film, tagline, no stats bar) → latest-project bar → partners → press strip → `ScrollStatement` → 01 Proven (`FeaturedProject`, recognition + 2024 research) → 02 `TechnologyIndex` → 03 MINERVA spotlight → 04 `BusinessModel` ("How we work", `#business-model`) → 05 industries → 06 news → 07 explore → closing CTA in `Footer`. Adding a band means renumbering the `index` props |
 | `/technology` | Hero with the isometric 7-stage chain scene → challenge (03) → principles, interactive chain, foundation (04–05) → implementation (08) → applications (09) |
 | `/minerva` | Statement → **ARGUS** (annotated photo; tested / in development / where it fits) → **FLUX** (annotated twin, status line, 7 capabilities as numbered rows) → what works today (graded) → deployment & data posture → projects running it |
 | `/product/[id]` | Retired: redirects to `/minerva` (`next.config.ts`) |
@@ -74,7 +74,7 @@ Project facts (IntegrateX use cases) come from the IntegrateX proposal PDF at `.
 - `data/id/*.ts` — Indonesian. `data/id/localize.ts` copies each English record and overrides only text fields by slug/id/index, so structural fields (slugs, stages, hrefs, images, capability ids) stay single-sourced; a missing translation throws at load.
 - `data/content.ts` — `enContent`, `type Content`, `getContent(lang)`, `getProject(lang, slug)`. `idContent` is typed `Content`, so a missing key is a compile error.
 - `data/en/industries.ts` — 6 sectors with `status` and `application` plus depth fields (summary, challenges, approach, assets, useCases, firstStep). Claims nothing beyond linked projects.
-- `data/en/business.ts` — business model for buyers: 3 parts (build / run / support, one sentence + 3 points + how you pay), 5-stage lifecycle. Keep it short. It is the *intended* commercial architecture: write "may include", never prices, customers, contracts or subscription counts. MINERVA INTEL is not described because no company material supports it (Dec 2026).
+- `data/en/business.ts` — how we work + business model in one band: 5 engagement stages, then 3 parts (build / run / support, one sentence + how you pay). Keep it short. It is the *intended* commercial architecture: write "may include", never prices, customers, contracts or subscription counts. MINERVA INTEL is not described because no company material supports it (Dec 2026).
 - `data/press.ts` — verified press coverage (hackathon 2025 + GSIH launch Aug 2026), shared by both locales (original headlines). Media call the team **"Future of Tech"**. Only add an article after opening it and confirming the mention.
 - `data/navigation.ts` — `buildNavigation(content)` drives the mega menu, mobile menu and footer.
 - **`ui.ts` must contain strings only** (it is passed to client components). Templates use `{placeholder}`; fill with `fill()` from `lib/i18n.ts`.
@@ -99,7 +99,9 @@ Project facts (IntegrateX use cases) come from the IntegrateX proposal PDF at `.
 
 `MotionProvider` (reducedMotion="user"), `useAutoStep`, `Reveal`, `RevealGroup` + `RevealItem` (stagger; `as="li"` for lists; **`surface="bg-…"` for items on a lattice** so the background doesn't fade and expose grey lattice lines), `MaskWords` (CSS mask reveal, runs before hydration), `ImageReveal`, `CountUp` (skips values like "5G"), `LiveDot`, `DrawLine`, `EASE_OUT`. CSS: `.hero-rise` / `.mask-word` (above the fold, so they never delay LCP), `.scroll-ink` (scroll-driven), `animate-rise`, `.shimmer`, `pulse-travel` keyframes. Rule: quiet and functional — only live/in-progress states loop; everything respects reduced motion.
 
-Signature interactions: mega menu panel rise, transparent nav over the film (`--nav-h`), `TechnologyIndex` (numbered disclosure list with synced image), chain detail cross-fade (`TechnologySection`), annotation plates rising in, `ProjectWalkthrough` (only for projects without `howItWorks`). `RevealGroup as="ol|ul"` renders the list itself.
+**Page transition** (`components/motion/PageTransition.tsx`, mounted in the site layout, after palantir.com): a slanted charcoal panel (`deep`, thin teal edges) with the logo wipes across on every internal link click (caught on `window`, no per-link wiring), about 1 s in total. Skipped for reduced motion, back/forward, anchors on the same page and the language toggle.
+
+Signature interactions: `CapabilityExplorer` (/industries/[slug]: problem list + a two-beat figure, problem → capability; figures in `CapabilityFigure`, chosen per row by `visuals` in `data/en/industries.ts`; schematic, never add values), `FragmentedDataDiagram` (/technology challenge: scattered sources and plant pieces join into one model; loops on screen), mega menu panel rise, transparent nav over the film (`--nav-h`), `TechnologyIndex` (numbered disclosure list with synced image), chain detail cross-fade (`TechnologySection`), annotation plates rising in, `ProjectWalkthrough` (only for projects without `howItWorks`). `RevealGroup as="ol|ul"` renders the list itself.
 
 ## Isometric scenes (`components/iso/`)
 
@@ -126,6 +128,6 @@ Dec 2026 clean-up removed Lanyard, ErrorBoundary, the old contact components and
 ## Known gaps
 
 - `/og-image.jpg` (default OG image in `lib/seo.ts`) doesn't exist.
-- Contact details are hard-coded in `ContactForm`, `Footer`, `lib/seo.ts` (office: Jl. Cempaka I Blok C2 No. 10, Poris Gaga, Cipondoh, Kota Tangerang, Banten; email is still the Gmail address until a company domain exists).
+- Contact details are hard-coded in `ContactForm`, `Footer`, `lib/seo.ts` (operational office: Garuda Spark Innovation Hub, Biomedical Campus BSD, street name still to be added; the registered seat stays Kota Tangerang; email is still the Gmail address until a company domain exists).
 - Rate limiting is in-memory; `sanitizeString` HTML-escapes before storing.
 - No sitemap/robots routes yet.

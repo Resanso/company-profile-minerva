@@ -8,8 +8,9 @@ import { Action } from "@/components/ui/action";
 import { MaturityBadge } from "@/components/MaturityBadge";
 import { SceneLoop } from "@/components/iso/SceneLoop";
 import { ProjectCard } from "@/components/projects/ProjectCard";
+import { CapabilityExplorer } from "@/components/industries/CapabilityExplorer";
 import { IndustriesSection } from "@/components/IndustriesSection";
-import { DrawLine, Reveal, RevealGroup, RevealItem } from "@/components/motion";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion";
 
 type Params = { params: Promise<{ lang: string; slug: string }> };
 
@@ -97,29 +98,7 @@ export default async function IndustryPage({ params }: Params) {
       {/* ── How MINERVA applies: problem → capability ────────────── */}
       <Section tone="alt">
         <SectionHeader eyebrow={t.approachEyebrow} title={t.approachTitle} />
-        <RevealGroup className="mt-14 border-t border-line-strong">
-          {industry.approach.map((row) => (
-            <RevealItem
-              key={row.capability}
-              className="grid grid-cols-1 gap-4 border-b border-line py-8 md:grid-cols-[1fr_15rem_1.4fr] md:items-center md:gap-10"
-            >
-              <div>
-                <p className="type-eyebrow text-ink-subtle">{t.problem}</p>
-                <p className="mt-2 text-lg text-ink-strong">{row.problem}</p>
-              </div>
-              <div className="flex items-center gap-3 md:flex-col md:gap-2">
-                <DrawLine axis="x" className="h-px w-10 bg-accent md:hidden" />
-                <span className="type-eyebrow whitespace-nowrap border border-accent bg-surface px-3 py-2 text-accent">
-                  {row.capability}
-                </span>
-              </div>
-              <div>
-                <p className="type-eyebrow text-ink-subtle">{t.how}</p>
-                <p className="mt-2 leading-relaxed text-ink">{row.how}</p>
-              </div>
-            </RevealItem>
-          ))}
-        </RevealGroup>
+        <CapabilityExplorer approach={industry.approach} visuals={industry.visuals} labels={{ problem: t.problem }} />
       </Section>
 
       {/* ── Assets + use cases ───────────────────────────────────── */}

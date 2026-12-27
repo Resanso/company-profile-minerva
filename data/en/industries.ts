@@ -19,6 +19,20 @@ export interface IndustryApproach {
   how: string;
 }
 
+/** Animated figure per approach row (components/industries/CapabilityFigure). */
+export type CapabilityVisual =
+  | "twin"
+  | "condition"
+  | "process"
+  | "agent"
+  | "compare"
+  | "vision"
+  | "tracking"
+  | "command"
+  | "monitoring"
+  | "energy"
+  | "states";
+
 /**
  * Honest grading (handover §3.7): "proven" = a project ran here; "prototype"
  * = a working prototype exists for it; "target" = no project yet — the page
@@ -41,6 +55,8 @@ export interface Industry {
   summary: string;
   challenges: IndustryText[];
   approach: IndustryApproach[];
+  /** One figure per approach row, same order. */
+  visuals: CapabilityVisual[];
   /** Typical assets and data sources MINERVA connects to here. */
   assets: string[];
   useCases: IndustryText[];
@@ -75,6 +91,7 @@ export const industries: Industry[] = [
         description: "Each machine and shift keeps its own records, so no one has a single, current picture of the line.",
       },
     ],
+    visuals: ["twin", "condition", "process", "agent"],
     approach: [
       {
         capability: "Digital Twin",
@@ -140,6 +157,7 @@ export const industries: Industry[] = [
         description: "Process values, lab results and shift notes live apart, so building one view takes hours of manual work.",
       },
     ],
+    visuals: ["twin", "condition", "compare"],
     approach: [
       {
         capability: "Digital Twin",
@@ -200,6 +218,7 @@ export const industries: Industry[] = [
         description: "Operational, safety and maintenance information sits in separate systems, limiting proactive supervision.",
       },
     ],
+    visuals: ["vision", "tracking", "command"],
     approach: [
       {
         capability: "AI-assisted Operations",
@@ -259,6 +278,7 @@ export const industries: Industry[] = [
         description: "Long-lived equipment needs maintenance prioritised on condition to make the most of limited crews.",
       },
     ],
+    visuals: ["monitoring", "condition", "energy"],
     approach: [
       {
         capability: "Equipment Monitoring",
@@ -318,6 +338,7 @@ export const industries: Industry[] = [
         description: "Compressed air, steam, cooling and power are significant costs but rarely measured per line.",
       },
     ],
+    visuals: ["states", "process", "energy"],
     approach: [
       {
         capability: "Production Monitoring",
@@ -377,6 +398,7 @@ export const industries: Industry[] = [
         description: "Crane and vehicle breakdowns ripple through the whole schedule.",
       },
     ],
+    visuals: ["tracking", "condition", "vision"],
     approach: [
       {
         capability: "Asset Tracking",
